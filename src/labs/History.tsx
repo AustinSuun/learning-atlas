@@ -195,3 +195,10 @@ function DateExercise({first}: {first: number}) {
 
 export function ChronologyLab() { return <DateExercise first={0}/> }
 export function CenturyLab() { return <DateExercise first={1}/> }
+
+export const activities = {
+  'history-corroborate': EvidenceLab,
+  'history-verdict': VerdictLab,
+  'history-era': ChronologyLab,
+  'history-century': CenturyLab,
+}

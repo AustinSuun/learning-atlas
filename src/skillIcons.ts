@@ -1,6 +1,27 @@
+import {ArrowDown01, ArrowDownUp, ArrowLeftRight, Boxes, Calculator, ChartNoAxesCombined, CircleDashed, CircleEqual, CirclePlus, Columns3, Copy, CornerDownRight, Cuboid, Diff, GitFork, Grid2x2, Grip, ListOrdered, Minus, Scaling, RulerDimensionLine, SquareDashed, Table, Tally5, Timer, X, ZoomIn} from 'lucide-react'
 import {Activity, AlignLeft, Atom, AudioLines, Binary, Blocks, BookOpen, Box, Brain, Briefcase, Braces, ChartColumn, Clock3, Coins, Compass, Divide, Dices, Equal, Feather, Flame, FlaskConical, Focus, Globe, Hammer, Hash, HeartPulse, Hexagon, Languages, Leaf, Lightbulb, Magnet, MessageSquareText, Microscope, Move, Music, Network, Palette, PenLine, Percent, Pi, Plus, Ruler, Shapes, Sigma, Square, Table2, Thermometer, Triangle, TrendingUp, Waves, Waypoints, Zap } from 'lucide-react'
 import type { Point as Lesson } from './model'
 import {areas} from './subjects'
+
+// 同一段里相邻的基础课需靠轮廓也能区分。
+const math:Record<string, [typeof Hash,string]>={
+  'math-pair':[Copy,'#ae6a28'], 'math-pattern':[Boxes,'#9164b7'],
+  'math-digits':[ArrowDown01,'#3866c9'], 'math-place-value':[Columns3,'#7956b1'],
+  'math-carry':[CirclePlus,'#24798c'], 'math-solid':[Cuboid,'#7563b9'],
+  'math-compare':[ArrowDownUp,'#bd6a38'], 'math-split':[GitFork,'#188668'],
+  'math-borrow':[Minus,'#217695'], 'math-money':[Coins,'#bc761c'],
+  'math-flat':[Grid2x2,'#9b59b6'], 'math-tally':[Tally5,'#c05757'],
+  'math-difference':[Diff,'#4465bf'], 'math-hundreds':[ListOrdered,'#6759aa'],
+  'math-written-add':[Calculator,'#298881'],'math-written-sub':[Minus,'#2565b3'],
+  'math-groups':[Grip,'#ac6823'], 'math-tables':[X,'#2570b5'],
+  'math-cycle':[CircleDashed,'#ad4e82'], 'math-minutes':[Timer,'#4863b3'],
+  'math-direction':[Compass,'#07857c'], 'math-corner':[CornerDownRight,'#8755b3'],
+  'math-balance':[CircleEqual,'#8755b3'], 'math-large':[ZoomIn,'#6469ad'],
+  'math-grid':[Table,'#5d66c3'], 'math-lines':[ArrowLeftRight,'#217695'],
+  'math-chart':[ChartNoAxesCombined,'#237c9c'], 'math-symmetry':[SquareDashed,'#9b59b6'],
+  'math-scale':[Scaling,'#297e85'],
+  'math-length':[RulerDimensionLine,'#b4721f']
+}
 
 const symbols:[RegExp,typeof Hash,string][]=[
   [/点数|点数与总数/,Hash,'#2565b3'],[/加法与减法/,Plus,'#21769a'],[/十进制|数位|凑十/,Binary,'#6060ba'],
@@ -25,6 +46,8 @@ const symbols:[RegExp,typeof Hash,string][]=[
   [/劳动|工艺|制作/,Hammer,'#ab7331'],[/观点|论证/,AlignLeft,'#4a68ae']
 ]
 export function symbol(l:Lesson){
+  const personal=math[l.id]
+  if(personal)return {Icon:personal[0],color:personal[1]}
   const item=symbols.find(([re])=>re.test(l.title))
   return item?{Icon:item[1],color:item[2]}:{Icon:areas[l.subject].icon,color:areas[l.subject].color}
 }

@@ -129,7 +129,7 @@ export const chemistryBasics: Lesson[] = [
   },
   {
     id: 'chemistry-reuse', subject: 'chemistry', stage: '初中', grade: 9, unit: '材料与环境',
-    title: '按相同使用次数比较两种包装', aliases: ['资源循环', '生命周期', '绿色化学', '材料回收'], needs: ['chemistry-material', 'math-rate'], minutes: 5,
+    title: '按相同使用次数比较两种包装', aliases: ['资源循环', '生命周期', '绿色化学', '材料回收'], needs: ['chemistry-material', 'math-mean'], minutes: 5,
     hook: '一只耐用的杯子生产时用料较多，重复使用多少次后才更节省？',
     body: '先选同一种服务作比较，比如各装一次相同容量的饮料。把制造阶段的影响分摊到实际使用次数，再加每次清洗等产生的影响。运输、回收和报废也可能改变结果。\n比较时要说明只看哪一个指标。原料用量、耗水和碳排放有不同单位，不能随意加成一个分数。',
     example: '假想数据中，一次性杯每次对应 6 个排放单位。耐用杯制造共 50 单位，清洗每次 1 单位。用 10 次时平均 50 ÷ 10 + 1 = 6，与一次性杯相同。再多用才会低于它。',

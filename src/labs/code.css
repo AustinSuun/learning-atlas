@@ -1,0 +1,212 @@
+.code-lab {
+  container-type: inline-size;
+  --cl-ink: #1f3868;
+  --cl-blue: #2e55cc;
+  --cl-line: #d0ddf1;
+  color: #344866;
+  font-variant-numeric: tabular-nums;
+}
+.lab .code-lab p {margin: 10px 0 14px; font-size: 15px; line-height: 1.65}
+.code-lab button, .code-lab select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 12px;
+  color: #224598;
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+  border: 1px solid #b8cbea;
+  border-radius: 9px;
+  touch-action: manipulation;
+  gap: 5px;
+}
+.code-lab :is(button, select, input):focus-visible {
+  outline: 3px solid #173b9b;
+  outline-offset: 3px;
+  position: relative;
+  z-index: 2;
+}
+.code-lab button:hover:enabled {border-color: var(--cl-blue); box-shadow: 0 0 0 2px #2d51bb18}
+.cl-switch, .cl-chips, .cl-ledger, .cl-pixels, .cl-sunset, .cl-state, .cl-readings, .cl-settings {
+  display: grid;
+  gap: 6px;
+}
+.cl-switch {grid-template-columns: repeat(2, minmax(0, 1fr))}
+.cl-switch button[aria-pressed=true], .cl-chips button[aria-pressed=true] {
+  color: #103eab;
+  border-color: #315eda;
+  background: #e9f0ff;
+  box-shadow: inset 0 0 0 1px #315eda;
+}
+.cl-walk, .cl-monitor, .cl-coords, .cl-paint, .cl-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cl-walk {justify-content: center; flex-wrap: wrap; margin-top: 13px}
+.code-lab .cl-next {color: #fff; background: var(--cl-blue); border-color: var(--cl-blue)}
+.code-lab .cl-next:hover {background: #1b44b8}
+.cl-note {
+  margin-top: 12px;
+  border-radius: 9px;
+  padding: 10px 13px;
+  color: #29446f;
+  background: #eaf1ff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.cl-note[data-success=true] {background: #e2f4ec; color: #13563f}
+.cl-note b, .code-lab .cl-unit {display: inline-block}
+.cl-ocean, .cl-monitor, .cl-paint {
+  margin-top: 12px;
+  border: 1px solid var(--cl-line);
+  border-radius: 12px;
+  background: #fff;
+}
+.cl-ocean {overflow: hidden}
+.cl-boat {display: block; width: 100%; margin: auto}
+.cl-ledger {grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; padding-block: 10px}
+.cl-ledger > div + div {border-left: 1px solid var(--cl-line)}
+.cl-ledger b {color: var(--cl-ink); font-size: 22px; margin-left: 10px}
+.cl-ledger > div:last-child b {color: #194cc4}
+.cl-monitor {
+  gap: clamp(14px, 8cqi, 46px);
+  justify-content: center;
+  padding: 10px 8px;
+  background: radial-gradient(ellipse at 35% 30%, #f0f9ff, white 70%);
+}
+.cl-fan {width: 30%; max-width: 116px}
+.cl-monitor > div {display: grid; justify-items: center; gap: 3px; font-size: 14px}
+.cl-monitor strong {color: var(--cl-ink); font-size: 32px; line-height: 1.3}
+.cl-monitor b {padding: 2px 11px; border-radius: 8px; color: #425676; background: #e9eef5}
+.cl-monitor b[data-on=true] {background: #def5ee; color: #096754}
+.cl-readings {margin-top: 10px; grid-template-columns: repeat(6, minmax(0, 1fr))}
+.cl-readings > div {
+  display: grid;
+  text-align: center;
+  padding: 6px 0;
+  background: white;
+  color: #4c5d79;
+  border: 1px solid var(--cl-line);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cl-readings b {font-size: 17px; color: var(--cl-ink)}
+.cl-readings > div[aria-current=step] {border-color: var(--cl-blue); box-shadow: inset 0 0 0 1px var(--cl-blue); background: #eaf1ff}
+.cl-paint {flex-wrap: wrap; justify-content: space-evenly; padding: 13px 9px; gap: 12px}
+.cl-pixels, .cl-sunset {grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0}
+.cl-pixels {width: min(224px, 100%); border-radius: 7px; outline: 1px solid #9cb3d3}
+.cl-pixels button {
+  position: relative;
+  padding: 0;
+  border: 1px solid #254d7a38;
+  border-radius: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  color: var(--cl-ink);
+}
+.cl-pixels button[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #173466, inset 0 0 0 1px #173466;
+  border-radius: 4px;
+}
+.cl-pixels button span {line-height: 23px; width: 23px; background: #ffffffed; border-radius: 100%; font-size: 16px}
+.cl-model {display: grid; justify-items: center; gap: 6px; width: 116px; font-size: 13px}
+.cl-model button {font-size: 13px; padding: 5px 9px}
+.cl-sunset {width: 56px; height: 42px; margin: 21px 0}
+.cl-sunset[data-large=true] {width: 112px; height: 84px; margin: 0}
+.cl-coords {margin: 12px 0 7px; font-size: 14px; color: var(--cl-ink); flex-wrap: wrap; gap: 3px 12px; justify-content: space-between}
+.cl-chips {grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 4px}
+.cl-chips button {padding: 6px 2px}
+.cl-chips i {width: 18px; height: 18px; border: 1px solid #29446840; border-radius: 50%}
+.cl-channel {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr) 2.2em;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.cl-channel input {width: 100%; height: 44px; margin: 0; cursor: pointer}
+.cl-channel span:last-child {font-weight: 650; text-align: right}
+.cl-settings {grid-template-columns: auto 1fr 1fr; align-items: end; gap: 10px}
+.cl-settings label {display: flex; gap: 6px; align-items: center; font-size: 14px}
+.cl-settings select {max-width: 100%}
+.cl-settings button {padding-inline: 5px}
+.cl-execution {display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: 9px; margin-top: 13px}
+.cl-code {padding: 12px 0; background: #182b4e; color: #ecf4ff; border-radius: 11px; display: grid}
+.cl-code > div {display: grid; grid-template-columns: 33px minmax(0, 1fr); align-items: center; padding-right: 6px}
+.cl-code > div > span {font: 14px/1.5 Consolas, monospace; text-align: right; padding-right: 8px; color: #b2c4dd}
+.code-lab .cl-code code {white-space: pre-wrap; background: none; padding: 4px 0; color: inherit; font: 15px/1.5 Consolas, monospace}
+.cl-code > div[aria-current=step] {
+  background: #364d74;
+  box-shadow: inset 3px 0 0 #ffd574;
+}
+.cl-code > div[aria-current=step] > span {color: #ffdd87; font-weight: 700}
+.cl-state {grid-template-rows: repeat(3, 1fr)}
+.cl-state > div {
+  background: white;
+  padding: 6px 10px;
+  color: #42577a;
+  border: 1px solid var(--cl-line);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+.cl-state > div b {display: block; color: var(--cl-ink); font-size: 20px; line-height: 1.35}
+.cl-state > div[data-output=true] {border-color: #5faf98; background: #e5f7ee}
+.cl-progress {margin-top: 11px; font-size: 13px; color: #526686}
+.cl-progress progress {flex: 1; min-width: 0; height: 8px; accent-color: var(--cl-blue)}
+@container (max-width: 570px) {
+  .cl-settings {grid-template-columns: 1fr 1fr}
+  .cl-settings label {grid-column: 1/-1; justify-content: space-between}
+  .cl-settings select {flex: 1}
+  .cl-execution {grid-template-columns: minmax(0, 1fr)}
+  .cl-state {grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto}
+  .cl-state > div {padding: 5px 2px}
+}
+@container (max-width: 397px) {
+  .cl-ledger b {display: block; margin: 0; line-height: 1.4}
+  .cl-paint {gap: 10px}
+  .cl-model {display: flex; justify-content: space-between; align-items: center; width: min(100%, 290px); min-height: 84px; flex-wrap: wrap}
+  .cl-sunset {margin: 0 auto}
+  .cl-model b {font-size: 13px}
+  .cl-chips button {flex-direction: column; font-size: 13px; gap: 2px}
+  .cl-settings {gap: 7px}
+  .cl-walk, .cl-switch, .cl-readings {gap: 5px}
+  .cl-switch button, .cl-walk button {font-size: 13px; padding-inline: 7px}
+  .cl-walk button {gap: 2px}
+  .cl-code > div {grid-template-columns: 25px minmax(0, 1fr)}
+  .cl-code > div > span {font-size: 13px; padding-right: 5px}
+  .code-lab .cl-code code {font-size: clamp(12px, 5.7cqi, 15px)}
+}
+@container (max-width: 291px) {
+  .cl-settings {grid-template-columns: minmax(0, 1fr)}
+  .cl-settings button {padding-inline: 3px}
+  .cl-model {display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 84px}
+  .cl-model b {text-align: center; align-self: end}
+  .cl-model button {grid-column: 1; grid-row: 2; align-self: start}
+  .cl-sunset {grid-column: 2; grid-row: 1 / 3}
+  .cl-readings {gap: 3px}
+  .cl-readings b {font-size: 15px}
+  .cl-walk svg {display: none}
+  .cl-chips {gap: 3px}
+}
+@container (max-width: 235px) {
+  .cl-paint {padding-inline: 4px}
+  .cl-chips {grid-template-columns: repeat(3, minmax(0, 1fr))}
+  .cl-model {grid-template-columns: 1fr}
+  .cl-model button {grid-row: 3}
+  .cl-sunset {grid-column: 1; grid-row: 2}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-vessel {transition: transform .35s ease-out}
+  .cl-rotor[data-running=true] {transform-origin: 62px 60px; animation: cl-spin 2.4s linear infinite}
+  @keyframes cl-spin {to {transform: rotate(360deg)}}
+}

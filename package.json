@@ -13,6 +13,7 @@
     "check": "tsc --noEmit && npm run test && tsx tools/quiz-order.ts --strict",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
+    "check:pages": "node tools/check-pages.mjs",
     "publish:pages": "npm run build && node tools/publish-pages.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },

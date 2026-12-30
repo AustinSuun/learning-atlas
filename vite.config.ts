@@ -7,7 +7,10 @@ import {packageSchool} from './tools/package-school.ts'
 export default defineConfig(async ({command})=>{
   const release=command==='build'
   const reader=fileURLToPath(new URL('./src/release.ts',import.meta.url))
-  const courses=release?packageSchool((await tsImport('./content/school.ts',import.meta.url)).content):null
+  const courses=release?packageSchool(
+    (await tsImport('./content/school.ts',import.meta.url)).content,
+    (await tsImport('./content/solutions.ts',import.meta.url)).solutions,
+  ):null
   return {
   base: './',
   plugins: [react(),courses],

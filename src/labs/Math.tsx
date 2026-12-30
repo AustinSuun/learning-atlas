@@ -81,3 +81,11 @@ export function Linear(){
     <p className="result">总费用 y = {m}x + {b}。用 3 小时付 {3*m+b} 元，再用 1 小时多付 {m} 元。</p>
   </>
 }
+
+export const activities = {
+  'math-fraction': Fraction,
+  'math-derivative': Tangent,
+  'math-descent': Descent,
+  'math-linear': Linear,
+  'cs-linear-fit': Fit,
+}

@@ -15,9 +15,11 @@ function SchoolYears({stage,route}:{stage:Exclude<Stage,'大学'>,route:Route}){
   const year=Number(route.params.get('grade'))
   const allowed=stage==='小学'?[1,2,3,4,5,6]:stage==='初中'?[7,8,9]:[]
   const grade=allowed.includes(year)?year:0
-  const groups=schoolRows(stage,grade)
+  const every=schoolRows(stage,grade)
+  const focus=every.find(row=>row.name===route.params.get('group'))
+  const groups=focus?[focus]:every
   const courses=groups.flatMap(g=>g.courses)
-  const linkFor=(n:number)=>link('campus',stageIds[stages.indexOf(stage)],{grade:n?String(n):''})
+  const linkFor=(n:number,group=focus?.name??'')=>link('campus',stageIds[stages.indexOf(stage)],{grade:n?String(n):'',group})
   return <>
     <div className="school-summary">
       <h2>{grade?years[grade]:stage}{stage==='幼儿园'?'活动':'课程'} <small>{courses.reduce((n,t)=>n+t.list.length,0)} 个知识点</small></h2>
@@ -28,6 +30,7 @@ function SchoolYears({stage,route}:{stage:Exclude<Stage,'大学'>,route:Route}){
         </select>
       </div>}
     </div>
+    {focus&&<a className="plain-link" href={linkFor(grade,'')}>查看{grade?years[grade]:stage}所有学科 <ArrowRight size={14}/></a>}
     {groups.map(g=><section key={g.name} className="course-section">
       <h3>{g.name}</h3>
       <div className="cards">

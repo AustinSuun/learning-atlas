@@ -129,3 +129,16 @@ export function Palette(){
     <p className="result">彩色原图两色的相对亮度对比度约为 {fmt(ratio)}∶1。{ratio<2?'两种颜色的亮度比较接近。试着加深背景。':'再选一个更接近背景亮度的颜色比较。'}</p>
   </>
 }
+
+export const activities = {
+  'cs-next-token': Tokens,
+  'economics-break-even': BreakEven,
+  'physics-battery': PowerBank,
+  'physics-stopping': Stop,
+  'chemistry-concentration': Mix,
+  'biology-efficiency': Chain,
+  'engineering-moment': Moment,
+  'arts-contrast': Palette,
+  'arts-scheme': Palette,
+  'design-contrast': Palette,
+}

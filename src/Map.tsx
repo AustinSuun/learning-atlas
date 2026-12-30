@@ -1,3 +1,4 @@
+import {cardTitle} from './labels'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import { ArrowRight, BookOpen, Check, ChevronRight, ChevronDown, History, List, Maximize2, Minimize2, Network, Search, X } from 'lucide-react'
 import { useStudy } from './progress'
@@ -35,7 +36,7 @@ function Catalog({lanes,stage,choose,initial}:{lanes:Lane[],stage:string,choose:
   const units=new Map<string,Lesson[]>()
   for(const lane of chosen)for(const lesson of lane.all){
     if(grade&&!includesGrade(lesson,grade))continue
-    if(q.trim()&&![lesson.title,lesson.unit,lesson.hook,...(lesson.aliases??[])].join('').toLowerCase().includes(q.toLowerCase().trim()))continue
+    if(q.trim()&&![lesson.title,cardTitle(lesson),lesson.unit,lesson.hook,...(lesson.aliases??[])].join('').toLowerCase().includes(q.toLowerCase().trim()))continue
     const key=lesson.stage+' / '+lesson.unit
     if(!units.has(key))units.set(key,[])
     units.get(key)!.push(lesson)

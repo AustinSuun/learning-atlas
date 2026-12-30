@@ -85,7 +85,7 @@ export const primary: Lesson[] = [
     stage: "小学",
     grade: 3,
     unit: "说清一件东西",
-    needs: [],
+    needs: ["english-initial"],
     minutes: 3,
     hook: "为什么 apple 前用 an，uniform 前却可以用 a？",
     body: "第一次随口说一个可数的东西，先听紧挨着冠词的词。开头是元音音素时用 an，辅音音素时用 a。uniform 的开头 /j/ 像 yes 的开头，是辅音。",

@@ -1,15 +1,16 @@
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import type {CSSProperties, ReactNode} from 'react'
 import { ArrowRight, Bookmark, Check, ChevronRight, Clock3, Compass, Route, Search, X } from 'lucide-react'
-import type {Subject, Stage} from './model'
+import {stages,type Subject,type Stage} from './model'
 import {areas} from './subjects'
-import {gradeLabel} from './ages'
-import {school, starters} from './core'
-import { link, planLink } from './route'
+import {gradeLabel,includesGrade,years,ages,ageLabel} from './ages'
+import {school, starters,forSubject} from './core'
+import { link, planLink,mapLink } from './route'
+import {schoolRows,stageIds} from './curriculum'
 import { useStudy } from './progress'
 import type {End} from './graph'
 import {studyTime} from './graph'
-import {searchIndex} from './search'
+import {courseScope,searchIndex} from './search'
 import {readText} from './reader'
 
 export function tint(color:string):CSSProperties {return {'--accent':color} as CSSProperties}
@@ -43,12 +44,12 @@ export function Save({id,small=false}:{id:string,small?:boolean}){
   const text=saved?'取消收藏':'收藏路径'
   return <button type="button" aria-label={text} title={text} aria-pressed={saved} onClick={()=>save(id)} className={(small?'icon':'btn outline')+(saved?' saved':'')}><Bookmark fill={saved?'currentColor':'none'} size={17}/>{!small&&(saved?'已收藏':'收藏路径')}</button>
 }
-export function Row({item,desc=false}:{item:End,desc?:boolean}){
+export function Row({item,desc=false,href}:{item:End,desc?:boolean,href?:string}){
   const {plan:getPlan}=useStudy()
   const isGoal='targets' in item
   const plan=getPlan(item)
   const text=isGoal?item.description:item.hook
-  return <a href={planLink(item.id)} className="result-row">
+  return <a href={href??planLink(item.id)} className="result-row">
     <Mark id={item.subject}/>
     <span className="grow">
       <strong>{item.title}</strong>
@@ -62,6 +63,20 @@ export function Row({item,desc=false}:{item:End,desc?:boolean}){
 
 let find: ReturnType<typeof searchIndex>
 let fullText=false
+function matchMap(q:string){
+  const scope=courseScope(q)
+  if(!scope)return
+  const {subject,stage,grade}=scope
+  const cluster=scope.group&&stage&&stage!=='大学'?schoolRows(stage,grade).find(g=>g.name===scope.group):undefined
+  const points=(cluster?cluster.courses.flatMap(t=>t.list):subject?forSubject(subject).lessons:school.lessons)
+    .filter(l=>(!stage||l.stage===stage)&&(!grade||includesGrade(l,grade)))
+  if(!points.length)return
+  const age=grade?ageLabel(grade):stage?ages[stage]:''
+  const year=grade?years[grade]:stage
+  const href=subject?mapLink(subject,'graph',stage||'all',grade):link('campus',stageIds[stages.indexOf(stage as Stage)],{grade:grade?String(grade):'',group:scope.group??''})
+  const major=subject&&(!stage||stage==='大学')?school.goals.find(g=>g.major?.name===scope.name):undefined
+  return {subject,href,points,major,heading:year+(scope.name??'')+' · '+(subject?'科技树':'学科目录'),age}
+}
 export function SearchBox({value,onClose}:{value:string,onClose:()=>void}){
   const [q,setQ]=useState(value)
   const [active,setActive]=useState(0)
@@ -82,28 +97,39 @@ export function SearchBox({value,onClose}:{value:string,onClose:()=>void}){
     return ()=>{live=false}
   },[])
   const initial=!q.trim()
-  const results=initial?starters:find(q)
-  function choose(item:End){
-    onClose()
-    window.location.hash=planLink(item.id)
-  }
+  const jump=useMemo(()=>matchMap(q),[q])
+  const offset=jump?1:0
+  const results=useMemo(()=>initial?starters:jump?jump.major?[jump.major,...jump.points]:jump.points:find(q),[q,jump,initial,quick])
+  const hits=offset+results.length
   return <Popup title="查找学习目标或知识点" onClose={onClose} extra="find">
     <div className="query">
       <Search size={22}/>
       <input placeholder="搜索目标、学科或知识点" aria-label="搜索目标、学科或知识点" autoComplete="off" value={q} onChange={e=>{setQ(e.target.value);setActive(0);more(30);list.current?.scrollTo(0,0)}}
         onKeyDown={e=>{
-          if(e.key==='Enter'&&!e.nativeEvent.isComposing&&results[active])choose(results[active])
-          if(['ArrowUp','ArrowDown'].includes(e.key)&&results.length){
+          if(e.nativeEvent.isComposing)return
+          if(e.key==='Enter'&&hits>0){
+            const item=results[active-offset]
+            const url=jump&&active===0?jump.href:item&&planLink(item.id)
+            if(url){onClose();window.location.hash=url}
+          }
+          if(['ArrowUp','ArrowDown'].includes(e.key)&&hits){
             e.preventDefault()
-            const pos=Math.min(Math.min(limit,results.length)-1,Math.max(0,active+(e.key==='ArrowUp'?-1:1)))
+            const pos=Math.min(Math.min(limit+offset,hits)-1,Math.max(0,active+(e.key==='ArrowUp'?-1:1)))
             setActive(pos);list.current?.querySelectorAll('a')[pos]?.scrollIntoView({block:'nearest'})
           }
         }}/>
       {q&&<button aria-label="清空关键词" className="icon" onClick={()=>{setQ('');setActive(0);list.current?.parentElement?.querySelector('input')?.focus()}}><X size={18}/></button>}
     </div>
-    <p className="tiny" aria-live="polite">{initial?'试试这些问题':results.length+' 个相关结果'+(quick?' · 当前匹配标题、目标与关键词':'')}</p>
+    <p className="tiny" aria-live="polite">{initial?'试试这些问题':jump?'直接进入课程，或选择一个知识点':results.length+' 个相关结果'+(quick?' · 当前匹配标题、目标与关键词':'')}</p>
     <div className="search-results" ref={list}>
-      {results.slice(0,limit).map((end,i)=><div key={end.id} className={i===active?'highlight':''} onClick={onClose} onMouseMove={()=>setActive(i)}>
+      {jump&&<div className={active===0?'highlight':''} onMouseMove={()=>setActive(0)}>
+        <a href={jump.href} className="result-row" onClick={onClose}>
+          {jump.subject?<Mark id={jump.subject}/>:<Compass size={20}/>}
+          <span className="grow"><strong>{jump.heading}</strong><small>{jump.age&&jump.age+' · '}{jump.points.length} 个知识点</small></span>
+          <ArrowRight size={18}/>
+        </a>
+      </div>}
+      {results.slice(0,limit).map((end,i)=><div key={end.id} className={i+offset===active?'highlight':''} onClick={onClose} onMouseMove={()=>setActive(i+offset)}>
         <Row item={end}/>
       </div>)}
       {limit<results.length&&<button className="btn ghost wide" onClick={()=>more(limit+30)}>显示更多</button>}

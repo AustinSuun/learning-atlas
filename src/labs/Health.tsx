@@ -102,3 +102,9 @@ export function CardScreening(){
     <p className="health-caption">本实验只演示卡片的条件概率，不能据此判断个人健康状况。</p>
   </div>
 }
+
+export const activities = {
+  'sports-pace': PaceSplits,
+  'sports-split': PaceSplits,
+  'medicine-screen': CardScreening,
+}

@@ -72,7 +72,7 @@ export const systems: Lesson[] = [
   {
     id: 'agriculture-rain', subject: 'agriculture', stage: '高中', unit: '从地理读农业选择',
     title: '留在根区的雨水有多少', aliases: ['有效降雨', '根区', '深层渗漏', '雨养农业'],
-    needs: ['agriculture-runoff', 'agriculture-profile'], minutes: 5,
+    needs: ['agriculture-runoff', 'agriculture-profile', 'earth-rain'], minutes: 5,
     hook: '雨量表写着 40 毫米，作物根系就能得到这 40 毫米吗？',
     body: '根区指根系主要利用水分的那段土层。降雨中沿地面流走、漏到根区下方等部分，不能直接计入本次留下可用的水。对一场短雨，若忽略截留和蒸散，可用入账雨量减去两类流失量估算。',
     example: '假设降雨 40 毫米，地表流出 9 毫米，根区下方漏出 6 毫米，其他收支忽略。这次在根区增加 40－9－6＝25 毫米，约每平方米 25 升。',

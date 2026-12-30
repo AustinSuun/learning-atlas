@@ -86,7 +86,7 @@ export const goals: Goal[] = [
     id: "data-goal-precision",
     title: "给 3 个百分点的调查精度做预算",
     subject: "data",
-    targets: ["data-size", "data-bias"],
+    targets: ["data-size", "data-bias", "math-fraction-product"],
     description: "估算需要多少份有效回复，并说明为什么有效份数达标也可能错得很多。",
     task: "大总体简单随机抽样，目标是约 95% 置信水平、误差界 0.03，未知比例取 0.5。算出所需有效份数，向上取整。预计四分之三的人回复，应邀请多少人？再写出一个即使收到足量回复仍会引入偏差的机制。",
     aliases: ["样本量", "置信区间", "问卷"],

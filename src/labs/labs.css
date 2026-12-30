@@ -33,3 +33,4 @@
  .pick-hues{gap:8px}.pick-hues label{gap:4px;font-size:13px}
  .lab .buttons{gap:8px}
 }
+.lab{scroll-margin-top:16px}.lab:focus{outline:0}

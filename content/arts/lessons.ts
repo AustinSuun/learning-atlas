@@ -119,7 +119,7 @@ export const lessons: Lesson[] = [
     stage: "小学",
     grade: 1,
     unit: "形状和材料",
-    needs: [],
+    needs: ["math-pattern"],
     minutes: 3,
     hook: "花边上的空位，原来该画什么？",
     body: "先找一小组能从头接着排的花纹，再检查每组的方向和间隔。相同的形反复出现会形成节奏，有意打破一次也会引人注意。",

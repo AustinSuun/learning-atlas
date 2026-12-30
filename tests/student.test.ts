@@ -34,6 +34,7 @@ test('进度备份只恢复当前课程和当前路径上的合法节点',()=>{
   state.learnt['unknown-id']={at:1,how:'self'}
   state.saved=['math-count','math-count','unknown-id','major-080717t']
   state.review=['math-add','invalid']
+  state.drafts={'math-goal-grocery':{text:'甲 162 元',at:10},'math-count':{text:'短课不是挑战',at:20},'no-such-task':{text:'无效草稿',at:30}}
   state.recent=[{id:'math-add',lesson:'math-count',at:5},{id:'invalid',lesson:'math-count',at:6}]
   state.exemptions={'math-add':['math-count','math-add','unknown-id','cs-token']}
   const restored=parseProgress(JSON.stringify(state))
@@ -42,6 +43,8 @@ test('进度备份只恢复当前课程和当前路径上的合法节点',()=>{
   assert.deepEqual(restored.review,['math-add'])
   assert.deepEqual(restored.exemptions,{'math-add':['math-count']})
   assert.equal(restored.recent.length,1)
+  assert.deepEqual(restored.drafts,{'math-goal-grocery':{text:'甲 162 元',at:10}})
+  assert.deepEqual(parseProgress(JSON.stringify({...state,drafts:undefined})).drafts,{})
   assert.throws(()=>parseProgress('{"version":3}'))
   assert.throws(()=>parseProgress('not json'))
   assert.deepEqual(parseProgress(JSON.stringify(restored)),restored)

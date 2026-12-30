@@ -31,10 +31,10 @@ export const fields: Lesson[] = [
   {
     id: 'agriculture-runoff', subject: 'agriculture', stage: '初中', grade: [7, 8], unit: '读土壤和坡地',
     title: '同样一场雨为何有时水往外跑', aliases: ['入渗', '雨强', '地表径流', '积水'],
-    needs: ['agriculture-texture', 'earth-rain', 'math-rate'], minutes: 5,
+    needs: ['agriculture-pores', 'math-decimal-divide'], minutes: 5,
     hook: '两场雨都下了 18 毫米，一场只花半小时，另一场下了三小时。哪场更容易让水在田面堆起来？',
-    body: '单位时间降下多少水叫雨强。地面每小时能让多少水进入土里，受孔隙、原有水分等影响。雨来得比入渗快，来不及进入的水可能先积在低处，再沿坡流走。',
-    example: '假设雨下得均匀，地面最多每小时接纳 10 毫米。第一场平均雨强 18÷0.5＝36 毫米/小时，第二场为 6 毫米/小时。前者超过上限。仅凭这个差值还算不准流走了多少水。',
+    body: '把落下的雨水在水平面上铺匀，假定水都留在原地，水层有多厚就是雨量，常用毫米表示。雨量除以降雨时长，得到平均雨强。时长用小时，雨强就是每小时多少毫米。\n水进入土里的过程叫入渗。土壤的孔隙和原有水分都会影响入渗。雨来得比入渗快，余水可能先积在低处，再沿坡流走。',
+    example: '假设两场雨都下得均匀，地面每小时最多接纳 10 毫米。第一场下了半小时，即 0.5 小时，雨强为每小时 18÷0.5＝36 毫米。第二场下了 3 小时，雨强为每小时 18÷3＝6 毫米。只有第一场超过上限。仅凭这个差值还算不准流走了多少水。',
     quiz: ['简化模型中每小时最多入渗 8 毫米。1 小时均匀降雨 12 毫米，至少多少毫米没能在这一小时内入渗？', '4 毫米', '8 毫米', '12 毫米', '最多进去 8，至少余下 12－8＝4。余水可能暂时积着，不能把 4 毫米全算成外流。'],
     refs: [
       ['agriculture-ref-fao', '2.2.1–2.2.3 入渗过程、速率和影响因素', 'https://www.fao.org/4/r4082e/r4082e03.htm'],
@@ -59,7 +59,7 @@ export const fields: Lesson[] = [
   {
     id: 'agriculture-erosion', subject: 'agriculture', stage: '初中', grade: 8, unit: '读土壤和坡地',
     title: '看懂雨后坡地留下的水痕', aliases: ['水土保持', '面蚀', '沟蚀', '植被覆盖', '梯田'],
-    needs: ['agriculture-runoff', 'agriculture-slope'], minutes: 5,
+    needs: ['agriculture-runoff', 'agriculture-slope', 'physics-fair-test'], minutes: 5,
     hook: '坡上没有深沟，就说明表土没有流失吗？',
     body: '雨滴会打散表层土粒，顺坡流动的水会搬运它们。分散的水流可能薄薄地带走一层土，叫面蚀。水流集中，可能切出沟槽。地表覆盖能减弱雨滴直接冲击，地形又影响水流路径。',
     example: '读两张雨后照片。甲坡下缘有薄薄的泥带，上方没有明显沟槽，面蚀值得查。乙坡多条细水路汇成明显深沟，提示集中冲刷。照片能找线索，算流失量还需测量资料。',

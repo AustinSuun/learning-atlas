@@ -1,10 +1,11 @@
+import {solutions} from '../content/solutions'
 import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
 import katex from 'katex'
 import {content} from '../content/school'
 import {school,subjectGoals,degreeGoals,activeSubjects,forSubject} from '../src/core'
 import {grades} from '../src/ages'
-import {stages,type ReaderData} from '../src/model'
+import {stages,type ReaderData,type Challenge} from '../src/model'
 import {subjects} from '../src/subjects'
 import {schoolRows} from '../src/curriculum'
 import {separate} from '../tools/package-school'
@@ -73,13 +74,14 @@ test('2026 本科目录的每个专业均有独立任务，每个专业方向均
   assert.equal(new Set(catalog.items.map(m=>m.groupCode).filter(Boolean)).size,92)
   assert.deepEqual(Object.keys(tracks).sort(),codes.sort())
   assert.equal(degreeGoals.size,codes.length)
-  for(const k of ['task','title'] as const)assert.equal(new Set([...degreeGoals.values()].map(v=>v[k])).size,codes.length)
+  const full=new Map(content.goals.filter(g=>g.major).map(g=>[g.major!.code,g]))
+  for(const k of ['task','title'] as const)assert.equal(new Set([...full.values()].map(v=>v[k])).size,codes.length)
   for(const m of catalog.items){
     const goal=degreeGoals.get(m.code)!
     assert.equal(goal.major?.name,m.name)
     assert.equal(goal.id,'major-'+m.code.toLowerCase())
     assert.ok(goal.targets.length>=1&&goal.targets.length<=4,m.code)
-    assert.ok([goal.title,goal.description,goal.task].every(s=>s.trim()),m.code)
+    assert.ok([goal.title,goal.description,full.get(m.code)!.task].every(s=>s.trim()),m.code)
   }
   const groups=new Set(catalog.items.map(m=>m.groupCode||m.categoryCode))
   assert.deepEqual(Object.keys(bridges).sort(),[...groups].sort())
@@ -93,7 +95,7 @@ test('2026 本科目录的每个专业均有独立任务，每个专业方向均
 
 test('课堂和目标中的数学公式能以受限 KaTeX 解析',()=>{
   const fields=content.lessons.flatMap(l=>[l.hook??'',l.body,l.example,...l.quiz])
-  fields.push(...content.goals.flatMap(g=>[g.description,g.task]))
+  fields.push(...content.goals.flatMap(g=>[g.description,g.task,solutions[g.id]]))
   let count=0
   for(const value of fields){
     for(const part of value.match(/\$[^$\n]+\$|\x60[^\x60\n]+\x60/g)??[]){
@@ -106,7 +108,18 @@ test('课堂和目标中的数学公式能以受限 KaTeX 解析',()=>{
 })
 
 test('发布后按学科分包仍能还原每一课、引用和搜索正文，首页不包含题库',()=>{
-  const files=separate(content)
+  const files=separate(content,solutions)
+  const tasks=files as unknown as Record<string,Record<string,Challenge>>
+  assert.deepEqual(Object.keys(solutions).sort(),content.goals.map(g=>g.id).sort())
+  assert.equal(files.catalogue.goals.length,content.goals.length)
+  for(const [i,goal] of files.catalogue.goals.entries()){
+    assert.ok(!('task' in goal||'solution' in goal))
+    const check=tasks['challenge-'+goal.subject][goal.id]
+    assert.deepEqual({...goal,task:check.task},content.goals[i])
+    assert.equal(files.text[goal.id],check.task)
+    assert.equal(check.solution,solutions[goal.id])
+    assert.ok(check.solution.trim().length>=10&&check.solution!==check.task,goal.id)
+  }
   const data=files as unknown as Record<string,ReaderData>
   assert.equal(files.catalogue.lessons.length,content.lessons.length)
   for(const [i,point] of files.catalogue.lessons.entries()){

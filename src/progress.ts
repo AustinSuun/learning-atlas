@@ -3,6 +3,7 @@ import { endpoints,type End } from './graph'
 import { school } from './core'
 
 const key = 'chaosheng.progress.v1'
+export const draftLength=2000
 export type Evidence = 'self' | 'quiz'
 export interface RecordState {
   version:1
@@ -11,9 +12,10 @@ export interface RecordState {
   saved:string[]
   recent:{id:string,lesson:string,at:number}[]
   completed:string[]
+  drafts:Record<string,{text:string,at:number}>
   exemptions:Record<string,string[]>
 }
-export const blank = ():RecordState=>({version:1,learnt:{},review:[],saved:[],recent:[],completed:[],exemptions:{}})
+export const blank = ():RecordState=>({version:1,learnt:{},review:[],saved:[],recent:[],completed:[],drafts:{},exemptions:{}})
 export function parseProgress(str:string):RecordState {
   const raw = JSON.parse(str)
   if(!raw || raw.version!==1 || !raw.learnt || typeof raw.learnt!=='object' || Array.isArray(raw.learnt)
@@ -32,6 +34,11 @@ export function parseProgress(str:string):RecordState {
     if(!target||!Array.isArray(values))continue
     const valid=new Set(school.plan(target).all.map(l=>l.id))
     p.exemptions[id]=keep(values,n=>valid.has(n)&&!endpoints(target).includes(n))
+  }
+  for(const [id,draft] of Object.entries((raw.drafts??{}) as RecordState['drafts'])){
+    const target=school.ends.get(id)
+    if(!target||!('targets' in target)||!draft||typeof draft.text!=='string'||!validDate(draft.at))continue
+    if(draft.text.trim()&&draft.text.length<=draftLength)p.drafts[id]={text:draft.text,at:draft.at}
   }
   const visited=new Set<string>()
   for (const row of raw.recent) {
@@ -84,12 +91,20 @@ export function useProgress() {
     })
   }
   function save(id:string){set(p=>({...p,saved:toggle(p.saved,id)}))}
+  function saveDraft(id:string,text:string){
+    set(p=>{
+      const drafts={...p.drafts}
+      if(text.trim())drafts[id]={text:text.slice(0,draftLength),at:Date.now()}
+      else delete drafts[id]
+      return {...p,drafts}
+    })
+  }
   function complete(id:string){set(p=>({...p,completed:toggle(p.completed,id)}))}
   function visit(id:string,lesson:string){
     set(p=>({...p,recent:[{id,lesson,at:Date.now()},...p.recent.filter(r=>r.id!==id)].slice(0,20)}))
   }
   function plan(item:End){return school.plan(item,known,data.exemptions[item.id])}
-  return {data,set,known,failed,mark,error,save,complete,visit,plan,updateExemptions}
+  return {data,set,known,failed,mark,error,save,saveDraft,complete,visit,plan,updateExemptions}
 }
 export const Study = createContext<ReturnType<typeof useProgress>|null>(null)
 export const useStudy = ()=>useContext(Study)!

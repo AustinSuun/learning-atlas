@@ -10,7 +10,7 @@ export const earthGoals: Goal[] = [
   {
     id: 'earth-goal-route', subject: 'earth', title: '看地形图挑一条更缓的上坡路',
     description: '先把图上距离换到地面，再比较两条路线的高差与水平路程。',
-    targets: ['earth-direction', 'earth-contour'],
+    targets: ['earth-scale', 'earth-contour'],
     task: '在上北下南、比例尺为 1 比 20 000 的纸图上，甲向北、乙向东，两条直路都从 100 米持续爬到 180 米。图上分别长 4 厘米和 5 厘米。标方向，算出水平路程 800 米和 1000 米，再解释为何乙平均坡度较小。',
   },
   {

@@ -70,7 +70,7 @@ export const goals: Goal[] = [
     subject: "psychology",
     targets: ["psychology-source", "psychology-bias", "psychology-confirm"],
     description: "把生动回忆、实际频率和反例放到一张核查表里。",
-    task: "同学说“凡是坐后排的人都会迟交作业，我这周就见过三次”。列出亲见与转述的界线，指出估计频率还缺哪些记录，再写一条足以推翻绝对说法的虚构记录。",
+    task: "同学说“这周坐后排的人都迟交过作业，我就见过三次”。列出亲见与转述的界线，指出估计频率还缺哪些记录，再写一条足以推翻绝对说法的虚构记录。",
     aliases: ["认知偏差", "认知心理学", "批判性思维", "决策", "错误记忆"],
   },
   {

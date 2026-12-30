@@ -3,7 +3,7 @@
 .subject-tree .tech-top{padding:8px 15px 8px 19px;justify-content:end}
 .subject-tree .tech-top .key{position:absolute;left:16px;bottom:12px;pointer-events:none}
 .subject-tree .tree-tools{border-color:transparent}
-.subject-tree .tree-tools button:last-child{display:none}
+@media(min-width:761px){.subject-tree .tree-tools button:last-child{display:none}}
 .stage-switch{display:flex;position:absolute;top:8px;left:15px;gap:4px;z-index:1}
 .stage-switch button{display:flex;gap:5px;align-items:baseline;padding:6px 9px;font-size:14px;border-radius:7px;color:#50617d;white-space:nowrap}
 .stage-switch button:hover,.stage-switch button[aria-pressed=true]{background:#eaf1ff;color:#2752dc}
@@ -46,14 +46,14 @@
   box-shadow:0 3px 0 #dbe4f2,0 5px 12px #16316a10;
 }
 .skill-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.skill-copy strong{font-size:15px;line-height:1.36;font-weight:640;display:-webkit-box;-webkit-line-clamp:2;overflow:hidden;-webkit-box-orient:vertical;overflow-wrap:anywhere;letter-spacing:-.012em}
+.skill-copy strong{text-wrap:balance;font-size:15.5px;line-height:1.36;font-weight:640;display:-webkit-box;-webkit-line-clamp:2;overflow:hidden;-webkit-box-orient:vertical;overflow-wrap:anywhere;letter-spacing:-.012em}
 .skill-copy small{display:block;white-space:nowrap;color:#536584;font-size:12.5px;font-weight:450;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .compact-board .tech-graph .skill:not(.folded){padding:7px;gap:8px}
 .compact-board .skill .skill-emblem{width:34px;height:34px}
 .compact-board .skill-emblem>svg{width:20px}
 .compact-board .skill-copy{gap:2px}
 .compact-board .skill-copy strong{font-size:18px;line-height:1.24}
-.compact-board .skill-copy small{font-size:15px;letter-spacing:-.03em}
+.compact-board .skill-copy small{font-size:14.5px;letter-spacing:-.03em}
 .compact-board .skill.folded strong{font-size:18px}
 .compact-board .skill.folded small{font-size:16px}
 .skill-copy small svg{margin-right:4px;vertical-align:-1.5px}
@@ -100,7 +100,7 @@
  .grade-switch button{padding:4px 6px;flex:1;justify-content:center;font-size:12px}
  .subject-tree .tech-top{padding:0 8px 7px}
  .subject-tree .tech-top .key{display:none}
- .subject-tree .tree-tools .fold-all{font-size:12px;flex:2.2;gap:6px;white-space:nowrap}
+ .subject-tree .tree-tools .fold-all{font-size:12px;flex:0 0 auto;gap:6px;white-space:nowrap}
  .tree-tools .fold-all::after{display:none}
  .subject-tree .board{height:456px}
  .stage-switch{gap:1px;padding:9px 7px 4px}
@@ -110,4 +110,14 @@
  .era button{padding-inline:12px;min-width:0;font-size:13px;gap:5px}
  .key{width:100%;justify-content:space-between}
  .tree-tools button.fold-all{white-space:nowrap;font-size:12px}
+}
+.board-help .branch-information{display:flex;align-items:center;gap:13px;min-width:0;flex:1}
+.branch-information b{white-space:nowrap;color:#234da9}
+.branch-information span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-help .branch-information span:last-child{display:block}
+.tech-graph .arc-fade{opacity:.3}
+.tech-graph .skill-copy small.range-grade{font-size:11.75px;letter-spacing:-.025em}
+.compact-board .tech-graph .skill-copy small.range-grade{font-size:13px}
+@media(max-width:760px){
+  .subject-tree .tree-tools button{min-height:32px}
 }

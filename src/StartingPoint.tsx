@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useRef,useState} from 'react'
 import {Check, ChevronDown, ListChecks, SlidersHorizontal} from 'lucide-react'
 import type {End,RoutePlan} from './graph'
 import { endpoints,studyTime } from './graph'
@@ -15,6 +15,12 @@ function Selection({item,p,close}:{item:End,p:RoutePlan,close:()=>void}){
   const [ids,set]=useState<string[]>(data.exemptions[item.id]??[])
   const available=p.all.filter(l=>!endpoints(item).includes(l.id)&&!known.has(l.id))
   const draft=school.plan(item,known,ids)
+  const listRef=useRef<HTMLDivElement>(null)
+  const starts=stages.filter(stage=>available.some(l=>l.stage===stage))
+  function setLevel(stage?:typeof stages[number]){
+    set(available.filter(l=>!stage||stages.indexOf(l.stage)<stages.indexOf(stage)).map(l=>l.id))
+    listRef.current?.scrollTo(0,0)
+  }
   function change(items:Lesson[],skip:boolean){
     const chosen=new Set(ids)
     for (const l of items) {
@@ -25,22 +31,26 @@ function Selection({item,p,close}:{item:End,p:RoutePlan,close:()=>void}){
   }
   return <Popup title="选出可以跳过的基础" onClose={close} extra="starting">
     <p className="muted">只调整当前路径，不会记成已掌握。已选知识点用到的基础也会一并略过，其他分支仍需要的除外。</p>
-    <div className="stage-pick">
+    <div className="fast-start" aria-label="按阶段选择起点">
+      {starts.slice(1).map(stage=><button key={stage} onClick={()=>setLevel(stage)}>从{stage}开始</button>)}
+      <button onClick={()=>setLevel()}>只学目标</button>
+    </div>
+    <div className="stage-pick" ref={listRef}>
       {stages.map(stage=>{
         const list=available.filter(l=>l.stage===stage)
         if(!list.length)return null
         const count=list.filter(l=>ids.includes(l.id)).length
-        return <div key={stage}>
+        return <div key={stage} className={count===list.length?'excluded-stage':''}>
           <div className="flex"><h3>{stage} <small>{count} / {list.length}</small></h3>
             <button className="plain-link" onClick={()=>change(list,count!==list.length)}>{count===list.length?'取消全选':'跳过这组'}</button>
           </div>
-          <div className="exempt-options">{list.map(l=><button key={l.id} aria-pressed={ids.includes(l.id)} onClick={()=>change([l],!ids.includes(l.id))}>
+          <div className="exempt-options">{list.map(l=><button key={l.id} className={!draft.active.has(l.id)&&!ids.includes(l.id)?'also-skipped':''} aria-pressed={ids.includes(l.id)} onClick={()=>change([l],!ids.includes(l.id))}>
             {ids.includes(l.id)&&<Check size={13}/>}{l.title}
           </button>)}</div>
         </div>
       })}
     </div>
-    <div className="flex preview"><p>还需学 <b>{draft.pending.length}</b> 个知识点，约 <b>{studyTime(draft.minutes)}</b></p>
+    <div className="flex preview"><p>还需学 <b>{draft.pending.length}</b> 个知识点，约 <b>{studyTime(draft.minutes)}</b>{draft.pending[0]&&<small>起点 · {draft.pending[0].title}</small>}</p>
       <button className="plain-link" onClick={()=>set([])}>重置</button>
     </div>
     <button className="btn primary wide" onClick={()=>{updateExemptions(item.id,ids);close()}}>应用到这条路径</button>

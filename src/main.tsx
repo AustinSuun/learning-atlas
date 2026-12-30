@@ -1,6 +1,6 @@
 import {createRoot} from 'react-dom/client'
 import {lazy, Suspense, useEffect, useRef, useState} from 'react'
-import { HelpCircle, Route as Way, Map as MapIcon, NotebookText, Search, ExternalLink, LibraryBig } from 'lucide-react'
+import { HelpCircle, Route as Way, Map as MapIcon, NotebookText, Search, ExternalLink, LibraryBig, MousePointerClick } from 'lucide-react'
 import {Study, useProgress} from './progress'
 import {github} from './subjects'
 import { link, useRoute } from './route'
@@ -12,7 +12,8 @@ import './style.css'
 
 const Pages=lazy(()=>import('./Pages'))
 const Campus=lazy(()=>import('./Campus'))
-const pages = [['map','知识地图',MapIcon],['campus','学科目录',LibraryBig],['goals','学习路径',Way],['me','我的学习',NotebookText]] as const
+const LabDirectory=lazy(()=>import('./LabDirectory'))
+const pages = [['map','知识地图',MapIcon],['campus','学科目录',LibraryBig],['goals','学习路径',Way],['labs','动手课',MousePointerClick],['me','我的学习',NotebookText]] as const
 
 function Header({active,guide,search}:{active:string,guide:()=>void,search:()=>void}){
   return <header className="top"><div className="wrap top-in">
@@ -34,7 +35,7 @@ function App(){
   const [guide,showGuide]=useState(false)
   const {hash,id,page}=route
   const previous=useRef('')
-  const active=['me','map','campus'].includes(page)?page:'goals'
+  const active=['me','map','campus','labs'].includes(page)?page:page==='learn'&&route.params.get('lab')==='1'?'labs':'goals'
   useEffect(()=>{
     const title=school.ends.get(id)?.title ?? pages.find(([p])=>p===active)?.[1]
     document.title=title+' · 超省学习通'
@@ -57,20 +58,20 @@ function App(){
   return <Study.Provider value={progress}>
     <Header active={active} guide={()=>showGuide(true)} search={()=>search('')}/>
     {progress.failed&&<div className="warning" role="status">当前浏览器无法保存进度，关闭页面前请在「我的学习」导出记录。</div>}
-    {page==='map'?<Atlas route={route} open={search}/>:<Suspense fallback={<p className="wrap loading">正在打开课程…</p>}>{page==='campus'?<Campus route={route}/>:<Pages route={route}/>}</Suspense>}
+    {page==='map'?<Atlas route={route} open={search}/>:<Suspense fallback={<p className="wrap loading">正在打开课程…</p>}>{page==='campus'?<Campus route={route}/>:page==='labs'?<LabDirectory route={route}/>:<Pages route={route}/>}</Suspense>}
     <footer className="wrap"><span>超省学习通 · 开放在线学校</span><a href={github+'/issues'} target="_blank" rel="noreferrer">反馈与纠错 <ExternalLink size={13}/></a></footer>
     {query!==null&&<SearchBox value={query} onClose={()=>search(null)}/>}
     {guide&&<Popup title="怎样用超省学习通" onClose={()=>showGuide(false)}>
       <div className="prose">
         <h3>从你想做到的事开始</h3>
-        <p>按 Ctrl / ⌘ + K，输入「梯度下降」或「用电量」。搜索会在已上线的短课和学习目标里匹配关键词。也可以在知识地图里挑一门学科，看看它的发展脉络。</p>
+        <p>按 Ctrl / ⌘ + K，输入「梯度下降」「用电量」或专业名。输入「四年级数学」「初二物理」可以直接跳到对应的科技树。切换到学科脉络，看看这些知识是怎么发展来的。</p>
         <p>{ageHint}</p>
         <h3>查看路径，跳过已会的内容</h3>
         <p>科技树按学习顺序展开学段，箭头从前置知识指向进阶内容。选择顶部的学段可以聚焦，点击树上的阶段标题可以收起或展开分支。未解锁的知识点也能直接试学。点开任意一课，路径会从目标往前找出需要的基础，跨学科合并重复步骤。</p>
         <h3>边学边试</h3>
-        <p>每节课都有例子和自测。答错后可以补前置，也可以复制问题去问自己常用的 AI。学前课程请由大人陪同，和孩子一起动手、口述。</p>
+        <p>在「设定起点」里可以从指定学段开始，或者只学目标。每节课都有例子和自测。想先实际操作，可以去<a className="guide-link" href={link('labs')} onClick={()=>showGuide(false)}>动手课</a>。答错后可以补前置，也可以复制问题去问自己常用的 AI。学前课程请由大人陪同，和孩子一起动手、口述。</p>
         <h3>带走学习记录</h3>
-        <p>进度只保存在这个浏览器中。切换设备或清除浏览数据前，到「我的学习」导出备份。分享路径链接不会带上你的个人记录。</p>
+        <p>进度和主动保存的挑战草稿都留在这个浏览器中。切换设备或清除浏览数据前，到「我的学习」导出备份。分享路径链接不会带上你的个人记录或草稿。</p>
         <a className="btn primary" href={link('goals')} onClick={()=>showGuide(false)}>浏览学习路径</a>
       </div>
     </Popup>}

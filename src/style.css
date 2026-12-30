@@ -140,3 +140,15 @@ footer{font-size:13px;color:#718098;margin-top:46px;border-top:1px solid var(--l
   .top nav a{font-size:13px;gap:4px}.top nav svg{width:15px}
 }
 @media(max-width:355px){.top nav a svg{display:none}}
+.guide-link{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1051px) and (max-width:1250px){
+  .top-in{gap:3.5vw}.top nav{gap:2vw}.tools{gap:14px}
+}
+@media(min-width:761px) and (max-width:870px){
+  .top-in{gap:14px}.top nav{gap:13px}.top nav a svg{display:none}
+}
+@media(max-width:485px){
+  .top nav a svg{display:none}
+  .top nav{justify-content:space-between}
+}
+@media(max-width:355px){.top nav a{font-size:12px}}

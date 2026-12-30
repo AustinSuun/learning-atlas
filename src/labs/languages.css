@@ -1,0 +1,179 @@
+.phrase-lab {
+  container-type: inline-size;
+  color: #243956;
+  line-height: 1.65;
+  margin-top: 14px;
+  min-width: 0;
+}
+.phrase-lab button {
+  min-height: 44px;
+  min-width: 0;
+  border: 1px solid #cbd7ea;
+  border-radius: 9px;
+  color: #344c72;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 7px 12px;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+}
+.phrase-lab button:focus-visible {
+  outline: 3px solid #2b5cca;
+  outline-offset: 2px;
+}
+.phrase-lab .ph-heading,
+.phrase-lab .ph-sentence,
+.phrase-lab .ph-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.phrase-lab .ph-heading span,
+.phrase-lab .ph-shortcuts {
+  color: #526680;
+  font-size: 13px;
+}
+.phrase-lab .ph-scenes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 13px;
+}
+.phrase-lab .ph-scenes button {
+  padding: 6px 2px;
+  font-size: 14px;
+}
+.phrase-lab .ph-scenes button[aria-pressed=true],
+.phrase-lab .ph-actions button[aria-pressed=true] {
+  color: #2048b1;
+  background: #e7eeff;
+  border-color: #7a9bea;
+}
+.phrase-lab .ph-task {font-size: 14px; color: #526680}
+.phrase-lab .ph-task strong {
+  display: block;
+  color: #1c3154;
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.phrase-lab .ph-sentence {
+  margin: 13px 0;
+  background: #fff;
+  border: 1px solid #c9daf6;
+  border-radius: 10px;
+  min-height: 68px;
+  padding: 12px 15px;
+  font-size: 20px;
+  font-weight: 650;
+  color: #1e46a2;
+}
+.phrase-lab .ph-sentence > div {min-width: 0; overflow-wrap: anywhere}
+.phrase-lab .ph-empty {font-size: 15px; color: #63748c; font-weight: 450}
+.phrase-lab .ph-sentence i {
+  display: inline-block;
+  width: 22px;
+  border-bottom: 2px solid #6789d3;
+  margin-left: 6px;
+}
+.phrase-lab .ph-sentence small {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #526680;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.phrase-lab .ph-cards,
+.phrase-lab .ph-actions {display: flex; flex-wrap: wrap; gap: 8px}
+.phrase-lab .ph-cards button {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 570;
+  color: #193768;
+  box-shadow: 0 2px 0 #dce5f5;
+  padding: 8px 13px;
+  max-width: 100%;
+  min-width: 46px;
+  justify-content: center;
+}
+.phrase-lab .ph-cards kbd {
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #516581;
+  background: #edf2fb;
+  border-radius: 4px;
+  min-width: 18px;
+}
+.phrase-lab .ph-cards button[aria-pressed=true] {
+  color: #566987;
+  background: #edf2f9;
+  border-color: #dbe4f1;
+  box-shadow: none;
+}
+.phrase-lab .ph-cards button[aria-pressed=true]::after {
+  content: '✓';
+  position: absolute;
+  right: -3px;
+  top: -4px;
+  background: #217156;
+  color: white;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  font: 600 11px/15px system-ui, sans-serif;
+}
+.phrase-lab .ph-note {
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 10px 12px;
+  margin: 14px 0 11px;
+  border-radius: 9px;
+  background: #edf3ff;
+  color: #35538b;
+}
+.phrase-lab .ph-note.is-complete,
+.phrase-lab .ph-sentence.is-complete {
+  color: #115b44;
+  background: #e7f6ef;
+  border-color: #98d5bc;
+}
+.phrase-lab .ph-note.is-mistake,
+.phrase-lab .ph-cards button.is-mistake {
+  color: #903e0e;
+  border-color: #e99b64;
+  background: #fff1e3;
+}
+.phrase-lab .ph-readout {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.phrase-lab .ph-actions {justify-content: flex-start}
+.phrase-lab .ph-actions button:last-child {margin-left: auto}
+.phrase-lab .ph-actions .ph-next {background: #2958d8; border-color: #2958d8; color: #fff}
+.phrase-lab .ph-shortcuts {margin-top: 8px}
+@media (hover: hover) {
+  .phrase-lab button:hover:enabled {border-color: #688ddd; box-shadow: 0 1px 3px #244daf21}
+  .phrase-lab .ph-actions .ph-next:hover {background: #1b44af}
+}
+@media (pointer: coarse) {
+  .phrase-lab .ph-shortcuts, .phrase-lab .ph-cards kbd {display: none}
+}
+@container (max-width: 400px) {
+  .phrase-lab .ph-sentence {font-size: 18px; padding: 10px; min-height: 58px}
+  .phrase-lab .ph-cards button {font-size: 16px; padding: 7px 10px}
+  .phrase-lab .ph-actions {gap: 6px}
+  .phrase-lab .ph-actions button {padding: 7px 9px}
+}
+@container (max-width: 245px) {
+  .phrase-lab .ph-scenes {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .phrase-lab .ph-actions button {flex: 1 1 auto; margin-left: 0}
+}

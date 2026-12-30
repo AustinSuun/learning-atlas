@@ -1,8 +1,8 @@
-import type { Book, Goal, Point as Lesson, Catalogue, Subject } from './model'
+import type { Book, GoalInfo, Point as Lesson, Catalogue, Subject } from './model'
 import { stages } from './model'
 import {grades} from './ages'
 
-export type End = Goal | Lesson
+export type End = GoalInfo | Lesson
 export type Learnt = ReadonlySet<string>
 export const endpoints = (end: End): string[] => 'targets' in end ? end.targets : [end.id]
 export interface RoutePlan {

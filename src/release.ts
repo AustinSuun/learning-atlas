@@ -1,4 +1,4 @@
-import type {Catalogue,Point,ReaderData,Reading,Subject} from './model'
+import type {Catalogue,Point,ReaderData,Reading,Subject,GoalInfo,Challenge} from './model'
 
 declare const __SCHOOL_ASSETS__:Record<string,string>
 const files=__SCHOOL_ASSETS__
@@ -27,4 +27,16 @@ export function readText(){
     words=undefined
     throw error
   })
+}
+
+const challenges=new Map<Subject,Promise<Record<string,Challenge>>>()
+export async function readChallenge(item:GoalInfo):Promise<Challenge>{
+  const group=item.subject
+  if(!challenges.has(group))challenges.set(group,get<Record<string,Challenge>>('challenge-'+group).catch(error=>{
+    challenges.delete(group)
+    throw error
+  }))
+  const data=await challenges.get(group)!
+  if(!data[item.id])throw Error('当前版本缺少这个任务，请刷新。')
+  return data[item.id]
 }

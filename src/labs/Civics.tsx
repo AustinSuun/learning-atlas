@@ -80,3 +80,9 @@ function VoteLab({meeting}:{meeting:boolean}){
 
 export function ClassVote(){return <VoteLab meeting={false}/>}
 export function MeetingVote(){return <VoteLab meeting/>}
+
+export const activities = {
+  'politics-vote': ClassVote,
+  'politics-threshold': MeetingVote,
+  'politics-deliberate': MeetingVote,
+}

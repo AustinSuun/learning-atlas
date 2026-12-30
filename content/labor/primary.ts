@@ -75,7 +75,7 @@ export const primary: Lesson[] = [
     refs: [standard(22, '第三学段 · 任务群 4 农业生产劳动'), ['labor-outline', '二（三）1 小学中高年级 · 生产劳动、食品来之不易']],
   },
   {
-    id: 'labor-preview', title: '先看数字样稿，再做整批标签', subject: 'labor', stage: '小学', grade: 6, unit: '制作与服务', minutes: 5, needs: ['math-multiply', 'math-length'],
+    id: 'labor-preview', title: '先看数字样稿，再做整批标签', subject: 'labor', stage: '小学', grade: 6, unit: '制作与服务', minutes: 5, needs: ['math-remainder', 'math-length'],
     aliases: ['新技术体验与应用', '数字模板', '打印预览'],
     hook: '电脑预览里看着很宽的标签，装进卡槽为什么会卷边？',
     body: '给物资箱准备标签时，先用模拟模板写编号、名称和位置。核对输出单位、实际尺寸和每页排了几张。屏幕上的放大倍数不能表示实物尺寸。先请老师给一张纸样，核对文字、尺寸和放置效果，再决定是否批量制作。',

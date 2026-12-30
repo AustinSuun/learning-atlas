@@ -1,0 +1,198 @@
+.workshop {
+  container-type: inline-size;
+  --ws-ink: #284374;
+  --ws-line: #cfddf2;
+  --ws-deep: #214cb3;
+  --ws-teal: #148b7f;
+  --ws-honey: #f2af42;
+  color: #304564;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.workshop button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #fff;
+  border: 1px solid #b6cbed;
+  color: var(--ws-deep);
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.workshop button:hover:enabled {border-color: var(--ws-deep)}
+.workshop button:focus-visible {outline: 3px solid #173bb7; outline-offset: 2px; z-index: 2}
+.workshop-head, .workshop-tools, .workshop-key, .workshop-key span,
+.workshop-scene, .workshop-profiles, .workshop-bars {
+  display: flex;
+  align-items: center;
+}
+.workshop-head {gap: 8px; flex-wrap: wrap; justify-content: space-between}
+.workshop-head > strong {color: var(--ws-ink); font-size: 17px}
+.workshop-tools {gap: 8px; font-size: 14px; color: #526583}
+.workshop-tools span {margin-right: 4px}
+.workshop-tools button:disabled {color: #526583; opacity: .7}
+.workshop p {margin: 8px 0 12px; line-height: 1.7}
+.workshop-hint {
+  padding: 11px 14px;
+  margin-top: 15px;
+  background: #e9f1ff;
+  color: #203f79;
+  font-size: 15px;
+  line-height: 1.75;
+  border-radius: 10px;
+}
+.workshop-hint.is-done {background: #e2f5eb; color: #125a42}
+
+/* 一格内两片等宽的纸带，方向和边线也能帮助分辨哪一条在上。 */
+.workshop-key {justify-content: center; flex-wrap: wrap; gap: 6px 22px; font-size: 14px}
+.workshop-key span {gap: 8px}
+.workshop-key i {
+  width: 26px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--ws-honey);
+  border: 1px solid #be7515;
+}
+.workshop-key span + span i {background: var(--ws-teal); width: 11px; height: 23px; border-color: #0a645f}
+.workshop-loom {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 326px);
+  padding: clamp(12px, 4.6cqi, 22px);
+  margin: 12px auto 0;
+  background: #fff9ef;
+  border: 1px solid #ecdec9;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.workshop-loom button {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  position: relative;
+  isolation: isolate;
+}
+.workshop-loom button i {position: absolute; pointer-events: none}
+.workshop-loom button i:first-child {
+  inset: 0 9%;
+  background: repeating-linear-gradient(90deg, #fff0 0 4px, #fff1 4px 5px),
+    linear-gradient(90deg, #1a9a8a, #38b7a4 54%, var(--ws-teal));
+  border-inline: 1px solid #0b766d;
+}
+.workshop-loom button i:nth-child(2) {
+  inset: 9% 0;
+  background: repeating-linear-gradient(0deg, #fff0 0 4px, #fff2 4px 5px),
+    linear-gradient(0deg, #eda331, #ffd270 54%, var(--ws-honey));
+  border-block: 1px solid #c88b28;
+}
+.workshop-loom button:nth-child(-n+4) i:first-child {top: -11%}
+.workshop-loom button:nth-last-child(-n+4) i:first-child {bottom: -11%}
+.workshop-loom button:nth-child(4n+1) i:nth-child(2) {left: -11%}
+.workshop-loom button:nth-child(4n) i:nth-child(2) {right: -11%}
+.workshop-loom button[data-top="column"] i:first-child {z-index: 1; box-shadow: 3px 0 4px #54330a32}
+.workshop-loom button[data-top="row"] i:nth-child(2) {z-index: 1; box-shadow: 0 3px 4px #15374e38}
+.workshop-loom button:hover {outline: 2px solid #264c91; outline-offset: -2px}
+.workshop-loom button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 3;
+  border-radius: 5px;
+  border: 3px solid #173bb7;
+  box-shadow: inset 0 0 0 2px white, 0 0 0 1px white;
+  pointer-events: none;
+}
+.workshop-loom button:focus-visible {outline-color: transparent}
+.workshop-loom b {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  color: white;
+  font-size: 15px;
+  line-height: 1;
+  background: #963613;
+  box-shadow: 0 0 0 2px white;
+}
+
+.workshop-scene {
+  background: #fff;
+  border: 1px solid var(--ws-line);
+  border-radius: 12px;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 10px;
+}
+.workshop-model {display: block; width: min(42%, 224px)}
+.workshop-profiles {gap: 12px; justify-content: center}
+.workshop-view {
+  min-width: 98px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.55;
+  color: #445a7e;
+}
+.workshop-view strong {color: var(--ws-ink); font-size: 15px}
+.workshop-view b {word-spacing: 3px; color: var(--ws-ink)}
+.workshop-bars {justify-content: center; gap: 3px; margin: 8px auto 4px}
+.workshop-bars > div {display: grid; gap: 3px}
+.workshop-bars i {
+  display: block;
+  width: 28px;
+  height: 24px;
+  border-radius: 4px;
+  background: #f1f4fa;
+}
+.workshop-bars .ws-filled {background: #426fdb}
+.workshop-bars .ws-missing {background: #e6efff; border: 2px dashed #4569b7}
+.workshop-bars .ws-extra {background: repeating-linear-gradient(135deg,#bd5918 0 3px,#ffe9cd 3px 7px)}
+.workshop-bars span {font-size: 13px}
+.workshop-guide {text-align: center; font-size: 13px; color: #506686; margin: 7px 0 11px}
+.workshop-table {
+  display: grid;
+  grid-template-columns: 46px repeat(3,minmax(0, 1fr));
+  gap: 7px;
+  max-width: 360px;
+  align-items: center;
+  margin: 0 auto;
+  color: var(--ws-ink);
+  font-size: 14px;
+  text-align: center;
+}
+.workshop-row {display: contents}
+.workshop-row button {font-size: 18px; font-weight: 650}
+.workshop-row button[data-height="1"] {background: #e2edff}
+.workshop-row button[data-height="2"] {background: #b8d2ff; color: #1b408d; border-color: #8eace5}
+.workshop-row button[data-height="3"] {background: #305fc9; color: #fff; border-color: #305fc9}
+.workshop-row button:hover:enabled {box-shadow: inset 0 0 0 1px var(--ws-deep)}
+@container (max-width: 465px) {
+  .workshop-scene {flex-direction: column; padding: 8px}
+  .workshop-model {width: min(100%, 192px)}
+  .workshop-profiles {gap: 6px; width: 100%}
+  .workshop-view {flex: 1; min-width: 0; max-width: 145px}
+  .workshop-bars i {height: 20px}
+}
+@container (max-width: 345px) {
+  .workshop-tools {width: 100%}
+  .workshop-tools span {margin-right: auto}
+  .workshop-tools button {padding-inline: 8px}
+  .workshop-head {gap: 5px}
+  .workshop-hint {padding: 10px}
+}
+@container (max-width: 245px) {
+  .workshop-tools {gap: 5px; font-size: 13px}
+  .workshop-table {grid-template-columns: 40px repeat(3,minmax(0, 1fr)); gap: 5px}
+  .workshop-bars i {width: 26px}
+  .workshop-key {gap: 6px 13px}
+  .workshop-view {font-size: 13px}
+}

@@ -1,0 +1,214 @@
+.machine-lab {
+  --machine-blue: #2854bc;
+  --machine-teal: #08695d;
+  container-type: inline-size;
+  color: #334665;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.machine-board {
+  background: #fff;
+  border: 1px solid #dbe4f3;
+  border-radius: 12px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+.machine-gears,
+.machine-circuit {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 2px auto;
+}
+.machine-wheel {
+  transform-origin: 0 0;
+  transition: transform .82s cubic-bezier(.3, .05, .25, 1);
+}
+.machine-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 9px 0;
+  border-top: 1px solid #e6ebf6;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.machine-pair > div {
+  padding: 0 5px;
+  color: var(--machine-blue);
+}
+.machine-pair > div + div {
+  color: var(--machine-teal);
+  border-left: 1px solid #dbe4f3;
+}
+.machine-pair strong {
+  display: block;
+  font-size: 15px;
+}
+.machine-pair strong span,
+.machine-report > span {
+  white-space: nowrap;
+}
+.machine-adjust,
+.machine-drain {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.machine-adjust b,
+.machine-drain b {
+  color: #24488f;
+}
+.machine-adjust input {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--machine-blue);
+  cursor: pointer;
+}
+.machine-resistors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 6px 24px;
+}
+.machine-resistors > :last-child b {
+  color: var(--machine-teal);
+}
+.machine-resistors > :last-child input {
+  accent-color: var(--machine-teal);
+}
+.machine-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.machine-lab button {
+  background: #fff;
+  color: #2a447d;
+  border: 1px solid #c6d4eb;
+  border-radius: 9px;
+  padding: 7px 6px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.machine-lab button:hover:not(:disabled) {
+  border-color: #3b65d3;
+  background: #edf3ff;
+}
+.machine-lab button.machine-emphasis,
+.machine-lab button[aria-pressed="true"] {
+  background: var(--machine-blue);
+  border-color: var(--machine-blue);
+  color: #fff;
+}
+.machine-lab button.machine-emphasis:hover,
+.machine-lab button[aria-pressed="true"]:hover {
+  background: #20479f;
+}
+.machine-lab button:focus-visible,
+.machine-lab input:focus-visible {
+  outline: 3px solid #3167d7;
+  outline-offset: 3px;
+}
+.machine-lab input:focus-visible {
+  border-radius: 6px;
+  outline-offset: -1px;
+}
+.machine-swap {
+  width: 100%;
+  margin-top: 5px;
+}
+.machine-report {
+  margin-top: 13px;
+  padding: 11px 13px;
+  background: #eaf1ff;
+  color: #284882;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.machine-report b {
+  display: block;
+}
+.machine-report[data-done="true"] {
+  background: #e1f5ed;
+  color: #135940;
+}
+.machine-pools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5%;
+  padding: 13px 5%;
+}
+.machine-basin {
+  text-align: center;
+  font-size: 14px;
+}
+.machine-basin strong {
+  color: #234889;
+  white-space: nowrap;
+}
+.machine-pool {
+  height: 112px;
+  max-width: 95px;
+  margin: 7px auto 4px;
+  border: 2px solid #7893bd;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  position: relative;
+  background: #f1f6fd;
+  overflow: hidden;
+}
+.machine-pool i {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(#9cdef5, #489bde);
+  transition: height .3s;
+}
+.machine-pool::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 calc(25% - 1px), #345f933d calc(25% - 1px) 25%);
+}
+.machine-pool span {
+  position: relative;
+  display: inline-block;
+  top: 7px;
+  z-index: 1;
+  padding: 0 6px;
+  font-weight: 600;
+  background: #fff0d9;
+  color: #8e400c;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+@container (max-width: 320px) {
+  .machine-pair strong,
+  .machine-basin,
+  .machine-lab button {
+    font-size: 13px;
+  }
+  .machine-report {
+    padding: 9px 10px;
+  }
+  .machine-pools {
+    gap: 3%;
+    padding-inline: 3%;
+  }
+  .machine-pool {
+    height: 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .machine-wheel,
+  .machine-pool i {
+    transition: none;
+  }
+}

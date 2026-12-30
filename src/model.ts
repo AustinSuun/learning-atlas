@@ -59,6 +59,8 @@ export interface Pack {
 
 export type Detail = Pick<Lesson,'body'|'example'|'quiz'|'refs'>
 export type Point = Omit<Lesson,keyof Detail>
-export type Catalogue = Omit<Pack,'lessons'|'books'> & { lessons:Point[],books?:Book[] }
+export type GoalInfo = Omit<Goal,'task'>
+export type Challenge = Pick<Goal,'task'> & {solution:string}
+export type Catalogue = Omit<Pack,'lessons'|'books'|'goals'> & { lessons:Point[],goals:GoalInfo[],books?:Book[] }
 export type ReaderData = {lessons:Record<string,Detail>,sources:Record<string,Book>}
 export type Reading = Lesson & {sources:Record<string,Book>}

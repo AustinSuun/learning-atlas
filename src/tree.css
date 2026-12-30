@@ -8,6 +8,9 @@
 .tree-page .steps{padding:0}
 .tree-page .steps>.flex{padding:16px 20px 0}
 .tree-page .side-col{gap:16px}
+.tree-filter{margin:10px 20px 1px;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;background:#f5f8ff;border-radius:9px;padding:9px 12px;font-size:13px;color:#41587f}
+.tree-filter button{font-size:13px}
+.tree-tools .lucide-crown{color:#ae7602}
 .tech{display:flex;flex-direction:column;min-width:0}
 .full-tree{position:fixed;inset:0;z-index:50;background:#fff}
 .tech-top,.key,.key span,.tree-tools,.tree-tools button,.node-readout,.tree-node-actions,.node-readout h3{display:flex;align-items:center}
@@ -60,6 +63,10 @@
  .tree-page .side-box .wide.ghost{margin-top:0}
 }
 @media(max-width:640px){
+ .tree-filter{font-size:12px;margin-inline:13px}
+ .tree-filter button{font-size:12px}
+ .tree-tools button{min-width:23px}
+ .tech-top .tree-tools button.fold-all{flex:1.9}
  .tree-page .steps>.flex{padding:14px 14px 0}
  .tech-top{padding:11px 14px}
  .board{height:440px}
@@ -78,3 +85,27 @@
  .tree-page .side-actions .btn{border:0;color:var(--muted);font-size:12px;min-height:24px;padding:4px}
  .node-readout h3{font-size:16px}
 }
+@media(max-width:760px){
+  .map-section.fullscreen{padding:9px}
+  .subject-tree .tree-tools button:last-child{display:flex}
+}
+@media(max-width:365px){
+  .tech-top .tree-tools button.fold-all{font-size:0;gap:0;flex:1}
+}
+@media(max-width:365px){
+  .tree-page .steps>.flex{gap:5px;padding-inline:10px}
+  .tree-page .steps h2{font-size:16px;white-space:nowrap}
+  .tree-page .steps .segments button{padding-inline:8px;white-space:nowrap}
+  .tree-page .steps .segments svg{display:none}
+  .tree-page .tree-tools .fold-all{font-size:0;gap:0}
+}
+@media(max-height:540px){
+  .full-tree .tech-top{padding-block:4px;min-height:0}
+  .full-tree .node-readout{padding:6px 12px;min-height:0;max-height:32dvh;overflow:auto}
+}
+.node-readout .uses button{display:inline-flex;align-items:center;gap:3px}
+.node-readout p button:hover{text-decoration:underline;text-underline-offset:3px}
+.node-readout .tree-node-actions{flex-shrink:0;max-width:44%}
+.node-readout .uses svg{flex:none}
+@media(max-width:1050px){.node-readout .tree-node-actions{max-width:100%}}
+@media(max-width:640px){.node-readout .uses button{min-height:30px}.tech-top .tree-tools button{height:32px}.meta .plain-link{font-size:13px}}

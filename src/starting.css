@@ -19,3 +19,11 @@
 .probe-context{margin:10px 0;color:#4d5f7e;font-size:14px}
 .probe-context summary{color:var(--blue)}
 .probe-context p{margin:6px 0;line-height:1.8}
+.fast-start{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.fast-start button{font-size:13px;background:#f0f4ff;color:#294fc1;border-radius:8px;padding:7px 10px}
+.fast-start button:hover{background:#e4ecff}
+.starting .preview small{display:block;color:#5c6c85;margin-top:4px}
+.exempt-options .also-skipped{color:#65748b;text-decoration:line-through;background:#f3f6fa}
+.stage-pick>.excluded-stage .exempt-options{display:none}
+.excluded-stage h3{color:var(--muted)}
+@media(max-height:730px){.stage-pick{max-height:32dvh}}

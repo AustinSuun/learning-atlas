@@ -1,0 +1,196 @@
+.biz-lab {
+  --biz-edge: #d6e1f2;
+  --biz-blue: #244fba;
+  --biz-green: #12674d;
+  --biz-orange: #933f12;
+  container-type: inline-size;
+  color: #304665;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+  margin-top: 12px;
+}
+.biz-lab button, .biz-grid label, .biz-lab input {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.biz-lab button:disabled {cursor: default}
+.biz-lab button:focus-visible, .biz-dial input:focus-visible, .biz-grid input:focus-visible + span {
+  outline: 3px solid #163c92;
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+.biz-cases, .biz-dials, .biz-dial > div, .biz-grid, .biz-line, .biz-tests {display: grid}
+.biz-cases {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #e7eefc;
+  border-radius: 11px;
+  padding: 3px;
+  gap: 3px;
+}
+.biz-cases button {
+  min-height: 44px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  color: #445a7e;
+  font-size: 14px;
+  font-weight: 560;
+}
+.biz-cases button:hover {background: #f4f7ff}
+.biz-cases button[aria-pressed=true] {
+  color: var(--biz-blue);
+  background: white;
+  box-shadow: 0 1px 4px #23428724;
+  font-weight: 650;
+}
+.biz-paper {
+  border: 1px solid var(--biz-edge);
+  border-radius: 12px;
+  background: #fff;
+  margin-top: 13px;
+  font-size: 14px;
+  padding: 10px 14px 0;
+}
+.biz-check {
+  background: #fff2e2;
+  color: var(--biz-orange);
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.biz-check strong {display: block; font-size: 15px; margin-bottom: 2px}
+.biz-check[data-solved=true] {background: #e3f5eb; color: var(--biz-green)}
+.biz-lab .biz-note {font-size: 13px; color: #536984; margin-top: 9px}
+
+.biz-dials {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 12px}
+.biz-dial label, .biz-totals, .biz-amount, .biz-job {display: flex; align-items: center}
+.biz-dial label {justify-content: space-between; gap: 5px; font-size: 14px}
+.biz-dial label b {color: var(--biz-blue); font-size: 15px}
+.biz-dial > div {grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 8px; margin-top: 4px}
+.biz-dial button {
+  height: 44px;
+  border-radius: 10px;
+  color: var(--biz-blue);
+  background: white;
+  border: 1px solid #c3d3ee;
+  font-size: 20px;
+}
+.biz-dial button:enabled:hover {background: #edf2ff}
+.biz-dial input {margin: 0; width: 100%; height: 44px; accent-color: #3159da; touch-action: pan-y}
+.biz-ledger {border-collapse: collapse; table-layout: fixed; width: 100%; white-space: nowrap; font-size: 14px}
+.biz-ledger th, .biz-ledger td {text-align: right; padding: 7px 5px; font-weight: 500}
+.biz-ledger th:first-child {width: 29%; text-align: left}
+.biz-ledger th:nth-child(2) {width: 18%}
+.biz-ledger thead th {color: #526780; font-size: 13px}
+.biz-ledger tbody tr {border-top: 1px solid #e7edf6}
+.biz-ledger th:first-child span {display: inline-block; width: 51px; color: #536985}
+.biz-ledger [data-move=true] {background: #edf3ff; color: #254ba9}
+.biz-ledger [data-gap=true] {box-shadow: inset 3px 0 #cf611f}
+.biz-amount {gap: 6px}
+.biz-amount b {min-width: 45px; color: var(--biz-green)}
+.biz-amount[data-negative=true] b {color: var(--biz-orange)}
+.biz-amount > span {flex: 1; height: 14px; position: relative; background: #f1f5fb; border-radius: 4px}
+.biz-amount > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: #7d8fac;
+}
+.biz-amount i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 3px;
+  background: #249573;
+  transition: left .16s, width .16s;
+}
+.biz-amount[data-negative=true] i {
+  background: repeating-linear-gradient(125deg, #d26627 0 4px, #f0914d 4px 7px);
+}
+.biz-totals, .biz-tests {
+  border-top: 1px solid var(--biz-edge);
+  margin-top: 5px;
+  padding: 11px 0;
+  justify-content: space-around;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 13px;
+}
+.biz-totals b {display: inline-block; color: #1c365d; font-size: 15px}
+
+.biz-line {align-items: center; grid-template-columns: 128px 1fr; gap: 10px; margin-bottom: 6px}
+.biz-grid {grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center}
+.biz-grid > :nth-child(3) {border-left: 1px dashed #95a8c7}
+.biz-dates {font-size: 13px; color: #546a89}
+.biz-dates small, .biz-job small {color: #586e8d; display: block; font-size: 12px}
+.biz-dates [data-due=true] {color: var(--biz-blue); font-weight: 700; box-shadow: inset 0 -2px #3159e9}
+.biz-job {flex-wrap: wrap; align-content: center; gap: 0 7px; padding-left: 2px}
+.biz-job span {font-size: 13px; color: #4e6182}
+.biz-job small {width: 100%}
+.biz-grid label {display: grid; position: relative; padding: 2px; min-height: 48px}
+.biz-grid input {position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0}
+.biz-grid label span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #dee6f4;
+  background: #f7faff;
+  color: #607596;
+  font-size: 16px;
+  border-radius: 7px;
+}
+.biz-grid input:disabled + span {cursor: default; background: #fff; border-style: dashed; color: #72809b}
+.biz-grid label:has(input:enabled):hover span {border-color: #3c61dd}
+.biz-grid label[data-filled=true] span {
+  font-size: 14px;
+  border: 1px solid #bfcefc;
+  border-radius: 7px;
+  background: #dce8ff;
+  color: #25499e;
+  font-weight: 650;
+}
+.biz-grid input:checked + span {border-color: #315ad3; color: white; background: #315ad3}
+.biz-grid label[data-conflict=true] span {
+  background: repeating-linear-gradient(125deg, #ffedda 0 5px, #ffdfbd 5px 9px);
+  color: #87390e;
+  border-color: #edac6a;
+}
+.biz-grid [data-conflict=true] input:checked + span {box-shadow: inset 0 0 0 1px #b34b0c}
+.biz-tests {grid-template-columns: repeat(3, 1fr); font-weight: 550}
+.biz-tests span[data-ok=true] {color: var(--biz-green)}
+.biz-tests span[data-ok=false] {color: var(--biz-orange)}
+@container (max-width: 475px) {
+  .biz-paper {padding: 7px 7px 0}
+  .biz-dials {grid-template-columns: 1fr; gap: 8px}
+  .biz-dial {display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 5px}
+  .biz-dial label {display: block; font-size: 13px; line-height: 1.5}
+  .biz-dial label b {display: block}
+  .biz-dial > div {gap: 6px; margin: 0}
+  .biz-line {grid-template-columns: 1fr; gap: 4px}
+  .biz-job small {width: auto; margin-left: auto}
+  .biz-dates b {display: none}
+  .biz-ledger th:first-child span {display: block; width: auto; font-size: 12px}
+  .biz-ledger th, .biz-ledger td {padding: 4px; line-height: 1.45}
+  .biz-ledger th:first-child {width: 25%}
+  .biz-ledger th:nth-child(2) {width: 20%}
+  .biz-ledger thead th:first-child {white-space: normal}
+  .biz-ledger thead th, .biz-tests {font-size: 12px}
+  .biz-totals span {flex: 1}
+  .biz-totals b {display: block}
+}
+@container (max-width: 300px) {
+  .biz-paper {padding-inline: 2px}
+  .biz-cases button {font-size: 13px}
+  .biz-dial {display: block}
+  .biz-dial label {display: flex}
+  .biz-dial > div {gap: 10px}
+  .biz-ledger {font-size: 13px}
+  .biz-ledger th, .biz-ledger td {padding-inline: 3px}
+  .biz-amount {gap: 2px}
+  .biz-amount b {min-width: 39px}
+  .biz-tests {gap: 0}
+  .biz-grid label {padding-inline: 1px}
+}

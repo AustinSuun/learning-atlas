@@ -632,7 +632,7 @@ export const primary: Lesson[] = [
     stage: "小学",
     grade: 1,
     unit: "朗读、听话和留言",
-    needs: [],
+    needs: ["language-sentence", "language-punctuation"],
     minutes: 3,
     hook: "“草地上的小羊在吃草”，读到“小”就停，听的人能听清吗？",
     body: "先小声读一遍，想想谁在做什么。把说同一样东西的几个字连起来。需要换气时，可以在一小组意思说完的地方停一停，读到句号再多停一会儿。",

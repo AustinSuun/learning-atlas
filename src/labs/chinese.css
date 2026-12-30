@@ -1,0 +1,161 @@
+.cn-lab {
+  container-type: inline-size;
+  --cn-blue: #2c53bd;
+  --cn-ink: #20385c;
+  --cn-line: #bfcee8;
+  color: var(--cn-ink);
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.cn-lab button {
+  border: 1px solid var(--cn-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cn-blue);
+  min-inline-size: 44px;
+  min-block-size: 46px;
+  padding: 9px 14px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.cn-lab button:disabled {opacity: 1}
+.cn-lab button:focus-visible {outline: 3px solid #143b9d; outline-offset: 3px}
+.cn-lab button[aria-pressed="true"] {
+  background: #e9f0ff;
+  border-color: #4973d8;
+  box-shadow: inset 0 0 0 1px #4973d8;
+}
+.cn-lab button.cn-miss {background: #fff5e8; border-color: #d07928; color: #8c3b00; box-shadow: none}
+.cn-lab button.cn-valid {background: #ebf8f1; border-color: #318064; color: #13563f; box-shadow: none}
+.cn-lab .cn-action {
+  color: #fff;
+  border-color: var(--cn-blue);
+  background: var(--cn-blue);
+}
+.cn-lab .cn-action:disabled {color: #4b6080; background: #edf2fa; border-color: #cfdbed}
+.cn-heading, .cn-word, .cn-note, .cn-check, .cn-footer, .cn-footer button, .cn-judgment > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cn-heading, .cn-check, .cn-footer, .cn-judgment > div {flex-wrap: wrap}
+.cn-heading, .cn-check {justify-content: space-between}
+.cn-heading h3 {font-size: 17px; line-height: 1.45; color: var(--cn-ink); scroll-margin-top: 24px}
+.cn-heading h3:focus {outline: none}
+.cn-heading span, .cn-check span {font-size: 14px; color: #506380}
+.cn-track {margin: 9px 0 16px; display: flex; gap: 5px}
+.cn-track i {flex: 1; height: 4px; border-radius: 8px; background: #dfe7f5}
+.cn-track .cn-current {background: #486ee1}
+.cn-track .cn-complete {background: #268365}
+.cn-word {gap: 16px}
+.cn-word strong {font-size: 17px}
+.cn-lab .cn-word p {margin: 3px 0 0; color: #435779}
+.cn-square {
+  width: 72px;
+  aspect-ratio: 1;
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  border: 1.5px solid #d69b86;
+  border-radius: 6px;
+  color: #723222;
+  background: #fff9f5;
+  font: 48px/1.1 "Kaiti SC", KaiTi, STKaiti, "Noto Serif CJK SC", serif;
+  isolation: isolate;
+}
+.cn-square::before, .cn-square::after {content: ""; position: absolute; z-index: -1}
+.cn-square::before {width: 100%; border-top: 1px dashed #e9beae}
+.cn-square::after {height: 100%; border-left: 1px dashed #e9beae}
+.cn-spell {margin: 20px 0 16px; display: grid; gap: 15px}
+.cn-letters, .cn-tones {display: flex; align-items: center; justify-content: center; gap: 9px}
+.cn-lab .cn-letters button {
+  font: 600 35px/1.3 "Segoe UI", Arial, sans-serif;
+  width: clamp(44px, 18cqi, 60px);
+  padding: 5px 0 8px;
+  color: #263e68;
+  box-shadow: 0 3px 0 #d8e2f5;
+}
+.cn-lab .cn-letters button[aria-pressed="true"] {color: #183caa; border-color: #4268db; box-shadow: 0 3px 0 #4268db}
+.cn-lab .cn-letters button.cn-miss {color: #8c3b00; box-shadow: 0 3px 0 #e7ac74}
+.cn-lab .cn-tones button {width: clamp(44px, 20cqi, 68px); padding: 6px 4px}
+.cn-tones svg {display: block; width: 34px; height: 23px; margin-inline: auto}
+.cn-lab .cn-tones button:disabled[aria-pressed="false"] {color: #8394b3; border-color: #d1dcee; background: #f1f5fc}
+.cn-lab .cn-question {font-weight: 600; font-size: 16px; margin: 0 0 12px}
+.cn-clues {display: grid; gap: 8px}
+.cn-lab .cn-clues button {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  color: var(--cn-ink);
+  font-weight: 450;
+  line-height: 1.6;
+}
+.cn-lab .cn-clues button:disabled[aria-pressed="false"] {background: #f5f8fc; border-color: #dbe4f1; color: #63718a}
+.cn-box {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-top: 3px;
+  border: 1.5px solid #879ab9;
+  border-radius: 5px;
+  flex: none;
+  background: #fff;
+  color: #fff;
+}
+.cn-clues [aria-pressed="true"] .cn-box {background: var(--cn-blue); border-color: var(--cn-blue)}
+.cn-clues .cn-valid .cn-box {background: #21785a; border-color: #21785a}
+.cn-clues .cn-miss .cn-box {background: #a4500f; border-color: #a4500f}
+.cn-clues small {display: block; margin-top: 4px; color: #155740; font-weight: 600; font-size: 14px}
+.cn-clues .cn-miss small {color: #8c3b00}
+.cn-check, .cn-footer, .cn-judgment {margin-top: 14px}
+.cn-judgment {
+  border-left: 3px solid #89a6e9;
+  padding-left: 14px;
+}
+.cn-lab .cn-judgment p {margin: 5px 0 12px}
+.cn-note {
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: #ebf1ff;
+  color: #24447e;
+  margin-top: 14px;
+  align-items: flex-start;
+}
+.cn-note svg {margin-top: 3px}
+.cn-note.cn-good {background: #e4f5ed; color: #135941}
+.cn-note b {font-size: 16px}
+.cn-footer {justify-content: flex-end}
+.cn-footer strong {font-size: 14px; margin-right: auto; color: #155740}
+.cn-footer button {gap: 7px; justify-content: center}
+@media (hover: hover) {
+  .cn-lab button:hover:enabled {border-color: #5376d4; box-shadow: 0 0 0 2px #d4e0fc}
+  .cn-lab .cn-action:hover:enabled {background: #1f419d}
+}
+@container (max-width: 345px) {
+  .cn-lab .cn-heading h3, .cn-word strong {font-size: 16px}
+  .cn-square {width: 57px; font-size: 39px}
+  .cn-word {gap: 11px}
+  .cn-lab .cn-letters button {font-size: 31px}
+  .cn-letters, .cn-tones {gap: 6px}
+  .cn-lab .cn-clues button {gap: 8px; padding: 9px 10px}
+  .cn-note {gap: 7px; padding: 10px}
+  .cn-judgment {padding-left: 10px}
+  .cn-lab .cn-judgment button {padding-inline: 10px}
+}
+@container (max-width: 235px) {
+  .cn-heading {gap: 4px}
+  .cn-lab .cn-heading h3 {font-size: 15px}
+  .cn-word {flex-wrap: wrap}
+  .cn-lab .cn-tones, .cn-lab .cn-letters {flex-wrap: wrap; gap: 5px}
+  .cn-footer strong {width: 100%}
+}
+@media (forced-colors: active) {
+  .cn-lab button[aria-pressed="true"] {outline: 2px solid Highlight}
+  .cn-lab .cn-box {border: 1px solid ButtonText}
+}

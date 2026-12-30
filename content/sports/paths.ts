@@ -17,7 +17,7 @@ export const goals: Goal[] = [
     id: 'sports-goal-safety', subject: 'sports', title: "给操场和泳池图标出安全缺口",
     targets: ["sports-safe", "sports-water"], aliases: ["体育安全", "防溺水", "场地检查"],
     description: "看图说明哪里有危险、谁负责确认、谁在等候。",
-    task: "图甲中湿滑处在器材归还路线上，图乙中两位成人都以为对方在看护。各写一句给负责老师的报告。甲须说出地点、隐患和暂停进入，乙须说明谁持续看护以及如何明确交接。",
+    task: "图甲中器材归还路线上有积水，图乙中泳池边两位大人都以为对方在看孩子。各写一句给老师的报告。甲要说清地点、隐患和暂停进入。乙要指出还不能确认谁在看护，再给图中的大人补一句明确交接的话，确保接手的人已专心看护，原来的人才离开。",
   },
   {
     id: 'sports-goal-partner', subject: 'sports', title: "设计三人轮换和同伴反馈单",
@@ -47,7 +47,7 @@ export const goals: Goal[] = [
     id: 'sports-goal-score', subject: 'sports', title: "接着记完一段排球比分",
     targets: ["sports-set"], aliases: ["排球", "轮转", "发球权", "每球得分"],
     description: "用发球权和局末分差检查一张记分卡。",
-    task: "第五局 14 比 14，甲发球，接下来乙胜、甲胜、甲胜、甲胜。逐回合写比分和下一次发球方。核对双方各因取得发球权轮转一次，甲以 17 比 15 胜局。",
+    task: "第五局打到 14 比 14，甲发球，接下来乙胜、甲胜、甲胜、甲胜。逐回合写比分，比赛未结束时标出下一次发球方，结束时写“完场”。核对这四个回合里双方各因取得发球权轮转一次，甲以 17 比 15 赢下决胜局。",
   },
   {
     id: 'sports-goal-tennis', subject: 'sports', title: "把网球平分后的比分念给同伴",
@@ -143,7 +143,7 @@ export const goals: Goal[] = [
     id: 'sports-goal-phases', subject: 'sports', title: "给三段肌肉活动配字幕",
     targets: ["sports-muscle"], aliases: ["运动解剖", "运动康复基础", "肌肉活动"],
     description: "在同一肌群持续有张力的前提下，区分长度变化的方向。",
-    task: "模拟屈肘肌群在三段中依次保持长度、逐渐拉长、逐渐缩短。写出等长、离心、向心三条字幕，解释为什么放低物件时仍可能需要肌肉产生张力。",
+    task: "模拟屈肘肌群在三段中都主动发力，长度依次保持不变、逐渐增加、逐渐减小。写出等长、离心、向心三条字幕，解释为什么放低物件时仍可能需要肌肉产生张力。",
   },
   {
     id: 'sports-goal-heat', subject: 'sports', title: "给运动散热模型做能量核算",

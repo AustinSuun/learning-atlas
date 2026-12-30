@@ -12,6 +12,7 @@ import {stages} from './model'
 import {school,forSubject} from './core'
 import {placeNodes,stepX,tileHeight,tileWidth,pad} from './layout'
 import {symbol} from './skillIcons'
+import {cardTitle} from './labels'
 import {stageColors,tint} from './ui'
 import './tree.css'
 import './badges.css'
@@ -49,7 +50,7 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
   const lesson=chosen?school.points.get(chosen):undefined
   const side=Math.max(0,size.w-board.width*zoom)/2
   const top=Math.max(0,size.h-board.height*zoom)/2
-  const focus=hot||selected
+  const focus=board.byId.has(hot)?hot:board.byId.has(selected)?selected:''
   const related=useMemo(()=>{
     const path=focus?school.plan(school.points.get(focus)!).all:[]
     const next=school.next.get(focus)??[]
@@ -59,6 +60,8 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
     const track=focus&&related.has(w.a)&&related.has(w.b)?'bright':known.has(w.a)?'pass':'normal'
     return {...w,track}
   }).sort((a,b)=>Number(a.track==='bright')-Number(b.track==='bright')),[board,focus,related,known])
+  const over=subject&&hot?school.points.get(hot):undefined
+  const ahead=lesson&&route?(route.usage.get(lesson.id)??[]).filter(n=>board.byId.has(n.id)):[]
   const gap=lesson?.needs.filter(k=>route?route.active.has(k):!known.has(k))??[]
   const state=(l:Lesson)=>known.has(l.id)?'learned':!available(l)?'waived':ready(l)?'available':'locked'
   const desc={learned:'已会',waived:'已跳过',available:'可学习',locked:'建议先补基础'}
@@ -150,6 +153,13 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
     if(found)go(found.id)
     setFold(fold.includes(stage)?fold.filter(s=>s!==stage):[...fold,stage])
   }
+  function showGoal(){
+    const visible=last.filter(id=>board.byId.has(id))
+    const id=visible[(visible.indexOf(chosen)+1)%visible.length]
+    if(!id)return
+    choose(id)
+    locate(id,natural)
+  }
   const mapScale=Math.min((compact?106:145)/board.width,44/board.height)
   const overflow=board.width*zoom>size.w+3||board.height*zoom>size.h+3
   const bars=board.groups
@@ -168,6 +178,7 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
         <button aria-label="放大" title="放大" onClick={()=>changeZoom(zoom+.13)}><Plus size={16}/></button>
         <button aria-label="适应全图" title="适应全图" onClick={()=>changeZoom(fit)}><Scan size={16}/></button>
         <button aria-label="定位当前知识点" title="定位当前知识点" onClick={()=>{choose('');locate(focusId,natural)}}><Crosshair size={16}/></button>
+        {target&&<button aria-label="定位目标知识点" title="定位目标知识点，重复点击切换多个目标" onClick={showGoal}><Crown size={16}/></button>}
         <button aria-label={full?'退出全屏':'全屏查看科技树'} title="切换全屏" onClick={onFull??(()=>maximize(!maxed))}>{full?<X size={17}/>:<Maximize size={15}/>}</button>
       </div>
     </div>
@@ -198,7 +209,7 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
             <svg className="wires" width={board.width} height={board.height} aria-hidden="true">
               <defs>{['normal','bright','pass'].map((s,i)=><marker key={s} id={'head-'+s} viewBox="0 0 12 12" markerWidth="3.7" markerHeight="3.7" refX="11" refY="6" orient="auto">
                 <path d="M0 0 L12 6 L0 12 L2.7 6 Z" fill={['#667fa5','#335ef3','#15936b'][i]}/></marker>)}</defs>
-              {wires.map(({a,b,line,track,weight})=><g key={a+':'+b} className={focus&&track==='normal'?'arc-fade':weight>3?'arc-long':''}>
+              {wires.map(({a,b,line,track,weight})=><g key={a+':'+b} data-from={a} data-to={b} className={focus&&track==='normal'?'arc-fade':weight>3?'arc-long':''}>
                 <path d={line} fill="none" className="arc-edge"/>
                 <path d={line} fill="none" className={'arc '+track} markerEnd={'url(#head-'+track+')'}/>
               </g>)}
@@ -214,14 +225,15 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
                 style={{...tint(color),...pos}}
                 title={l.title+' · '+gradeLabel(l)+' · '+desc[kind]+(subject?' · 查看学习路径':'')}
                 aria-label={l.title+'，'+gradeLabel(l)+'，'+desc[kind]}
+                aria-description={l.needs.length?'直接前置有'+l.needs.map(k=>cardTitle(school.points.get(k)!)).join('、'):'可以从这里开始'}
                 aria-pressed={subject?undefined:chosen===l.id}
                 onClick={e=>select(e,l.id)}
                 onMouseEnter={()=>highlight(l.id)} onMouseLeave={()=>highlight('')} onFocus={()=>highlight(l.id)} onBlur={()=>highlight('')}>
                 <span className="skill-emblem"><Icon size={23} strokeWidth={2.1}/>
                   <i className="status-chip">{kind==='learned'?<Check size={11}/>:kind==='available'?<ArrowRight size={10}/>:kind==='waived'?<SkipForward size={10}/>:<LockKeyhole size={10}/>}</i>
                 </span>
-                <span className="skill-copy"><strong>{l.title}</strong>
-                  <small>{ages[l.stage]?gradeLabel(l):<><Clock3 size={12}/>{l.minutes} 分钟 · {areas[l.subject].name}</>}</small></span>
+                <span className="skill-copy"><strong>{cardTitle(l)}</strong>
+                  <small className={Array.isArray(l.grade)?'range-grade':''}>{ages[l.stage]?gradeLabel(l):<>{areas[l.subject].name.length<5&&<Clock3 size={12}/>}{l.minutes} 分钟 · {areas[l.subject].name}</>}</small></span>
                 {finish&&<span className="crown"><Crown size={13} fill="#ffe29c"/></span>}
               </button>
             })}
@@ -243,9 +255,14 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
       </div>}
     </div>
     {subject&&<div className="board-help">
-      <span>{overflow?'拖动查看分支，':''}点击知识点规划路径</span>
-      {lesson&&<a className="plain-link" href={planLink(lesson.id)}>{lesson.title} <ArrowRight size={15}/></a>}
-      {!lesson&&<span title={ageHint}>箭头由基础指向进阶</span>}
+      {over?<span className="branch-information">
+        <b>{cardTitle(over)}</b>
+        <span>{over.needs.length?'直接前置 · '+over.needs.map(key=>cardTitle(school.points.get(key)!)).join('、'):'可以从这里开始'}</span>
+      </span>:<>
+        <span>{overflow?'拖动查看分支，':''}点击知识点规划路径</span>
+        {lesson&&<a className="plain-link" href={planLink(lesson.id)}>{lesson.title} <ArrowRight size={15}/></a>}
+        {!lesson&&<span title={ageHint}>箭头由基础指向进阶</span>}
+      </>}
     </div>}
     {target&&lesson&&<div className="node-readout">
       <div>
@@ -253,6 +270,7 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
         <h3>{lesson.title}{state(lesson)==='learned'&&<BadgeCheck size={18} color="#149568"/>}</h3>
         {gap.length&&available(lesson)?<p>先修还差 {gap.length} 项 {gap.map(n=><button type="button" key={n} onClick={()=>{choose(n);locate(n,1)}}>{school.points.get(n)!.title}</button>)}</p>:
           <p>{known.has(lesson.id)?data.learnt[lesson.id].how==='quiz'?'已通过自测':'已标记为会':ready(lesson)?'前置条件已满足，可以开始。':'当前路径已略过，可随时复习。'}</p>}
+        {ahead.length>0&&<p className="uses">下一步用在 {ahead.map(l=><button type="button" key={l.id} title={l.title} onClick={()=>{choose(l.id);locate(l.id,natural)}}>{cardTitle(l)}<ArrowRight size={12}/></button>)}</p>}
       </div>
       <div className="tree-node-actions">
         <a className="btn primary" href={lessonLink(lesson.id,target)}>{ready(lesson)?'进入课堂':available(lesson)?'直接试学':'复习'}<ArrowRight size={15}/></a>
@@ -263,8 +281,16 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,children}:O
   </div>
 }
 
-export function PathTree({route,target}:{route:RoutePlan,target:string}) {
-  return <Board route={route} items={route.all} target={target}/>
+export function PathTree({route,target,whole,display}:{route:RoutePlan,target:string,whole:boolean,display:(all:boolean)=>void}) {
+  const pruned=!!route.pending.length&&route.pending.length<route.all.length
+  const skipped=route.all.length-route.pending.length
+  return <>
+    {pruned&&<div className="tree-filter">
+      <span>{whole?'完整路径 · '+route.all.length+' 个知识点':'待学 '+route.pending.length+' 步 · 已隐藏 '+skipped+' 步'}</span>
+      <button className="plain-link" onClick={()=>display(!whole)}>{whole?'只看待学':'查看完整路径'}</button>
+    </div>}
+    <Board route={route} items={pruned&&!whole?route.pending:route.all} target={target}/>
+  </>
 }
 
 export function SubjectTree({subject,isFull,onFull,requested,grade,change}:{subject:Subject,isFull:boolean,onFull:()=>void,requested:string,grade:number,change:(stage:string,grade?:number)=>void}){

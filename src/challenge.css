@@ -1,0 +1,20 @@
+.finish{scroll-margin-top:18px}
+.finish:focus{outline:0}
+.challenge-draft{margin-block:16px}
+.challenge-draft label{display:block;font-size:14px;font-weight:600;color:#28457d}
+.challenge-draft .flex{gap:7px;flex-wrap:wrap}
+.challenge-draft .plain-link{flex-shrink:0}
+.challenge-draft .plain-link:disabled{color:var(--muted);cursor:default}
+.challenge-draft textarea{display:block;width:100%;background:white;border:1px solid #ccdaf2;padding:11px 14px;color:var(--copy);line-height:1.8;font-size:16px;font-weight:400;resize:vertical;min-height:116px;border-radius:9px;margin:9px 0}
+.worked{border-radius:10px;background:#fff;border:1px solid #d8e2f7;overflow:hidden}
+.worked summary{display:flex;gap:8px;align-items:center;color:#2350bf;font-size:15px;font-weight:600;list-style:none;padding:13px 16px;cursor:pointer}
+.worked summary:focus-visible{outline-offset:-4px}
+.worked summary::-webkit-details-marker{display:none}
+.worked summary:hover{background:#fbfdff}
+.worked summary svg:last-child{margin-left:auto}
+.worked[open] summary svg:last-child{transform:rotate(180deg)}
+.worked .answer-body{padding:0 16px 16px;font-size:15px}
+.worked p:first-child{margin-top:0}
+.records .record-row .btn{padding:6px 10px;min-height:36px}
+.worked .answer-body p{white-space:pre-wrap;tab-size:4}
+.worked .answer-body p+p{margin-top:.32em}

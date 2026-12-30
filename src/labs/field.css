@@ -1,0 +1,136 @@
+.field-lab {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  color: #2d405c;
+}
+.field-lab button {
+  min-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #284bbc;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.field-lab button:focus-visible { outline: 3px solid #152f7b; outline-offset: 3px; z-index: 2 }
+.field-head,.field-tools,.field-harvest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+.field-head { margin-top: 6px; color: #1c3251 }
+.field-head small { color: #526681; margin-right: auto }
+.field-head button,.field-tools button { padding-inline: 7px }
+.field-head button:hover,.field-tools button:hover { background: #e9f0fd }
+.field-head + p { margin-top: 2px }
+.field-tools,.field-harvest { font-size: 14px }
+.field-tools { margin-block: 4px }
+.field-harvest { margin-top: 12px }
+.field-harvest strong { color: #106952; font-size: 16px }
+.field-map {
+  position: relative;
+  isolation: isolate;
+  border-radius: 13px;
+  box-shadow: 0 0 0 1px #d0e0cd;
+}
+.field-map > svg { width: 100%; display: block; border-radius: inherit }
+.field-farm { width: 100%; height: clamp(164px,45cqi,254px) }
+.field-countryside { position: absolute; inset: 0; height: 100% }
+.field-plots {
+  position: absolute;
+  inset: 16% 5.5% 14%;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-rows: repeat(2,minmax(0,1fr));
+  gap: 8% 3%;
+}
+.field-plots button {
+  padding: 0;
+  color: #695120;
+  border: 2px solid #b79e57;
+  background: repeating-linear-gradient(109deg,#f4d688 0 5px,#e9c475 5px 8px);
+  box-shadow: inset 0 0 0 2px #fff7d856, 0 2px 2px #4b572323;
+}
+.field-plots button:nth-child(even) { background-image: repeating-linear-gradient(71deg,#f6d78b 0 5px,#e9c475 5px 8px) }
+.field-plots button[aria-pressed=true] {
+  border-color: #17644c;
+  color: #fff;
+  background: repeating-linear-gradient(90deg,#72b882 0 6px,#60a872 6px 9px);
+}
+.field-plots button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 6px;
+  background: #fff8df;
+  padding: 3px 8px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.field-plots button[aria-pressed=true] span { background: #125b48 }
+.field-track {
+  height: 11px;
+  background: #dfe8f5;
+  border-radius: 10px;
+  margin-block: 11px 18px;
+  position: relative;
+}
+.field-track span { display: block; height: 100%; border-radius: inherit; background: #279576 }
+.field-track i { position: absolute; inset-block: -5px; border-left: 3px solid #283958; transform: translateX(-1.5px) }
+.field-note {
+  background: #edf2fb;
+  color: #344e78;
+  padding: 11px 13px;
+  border-radius: 9px;
+  line-height: 1.7;
+  margin-top: 13px;
+  font-size: 14px;
+}
+.field-note[data-kind=check],.field-options .field-pass { background: #e3f3ea; color: #105d45; border-color: #65a98b }
+.field-note[data-kind=again],.field-options .field-miss { background: #fff1da; color: #874108; border-color: #d59942 }
+.field-hill { max-width: 510px; margin: 13px auto 0 }
+.field-hill .field-route {
+  position: absolute;
+  top: 56%;
+  width: 26%;
+  padding: 4px 2px;
+  color: var(--road);
+  background: #fffffff5;
+  border: 1.5px solid currentColor;
+  box-shadow: 0 2px 4px #30462d12;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.3;
+}
+.field-route-0 { --road: #2447a8; left: 6% }
+.field-route-1 { --road: #984124; right: 6% }
+.field-route span { display: flex; gap: 5px; align-items: center }
+.field-hill .field-route[aria-pressed=true] { color: white; background: var(--road); border-color: white }
+.field-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 9px }
+.field-options button { color: #293f5b; border: 1px solid #c8d6ed; background: white; padding-inline: 4px }
+@media (hover:hover) {
+  .field-plots button:hover,.field-route:hover,.field-options button:hover { box-shadow: 0 0 0 2px #6c8dec }
+}
+@container (max-width: 360px) {
+  .field-lab .field-plots button span { font-size: 13px; padding-inline: 4px; gap: 1px }
+  .field-lab .field-plots button span svg { width: 13px }
+  .field-lab .field-options { gap: 5px }
+  .field-lab .field-options button,.field-lab .field-route { font-size: 13px; padding-inline: 1px }
+  .field-lab .field-route span { gap: 2px }
+  .field-lab .field-route { width: 29% }
+  .field-head,.field-harvest,.field-tools { gap: 5px }
+}
+@container (max-width: 275px) {
+  .field-head small,.field-tools,.field-harvest { font-size: 12px }
+  .field-head button,.field-tools button { padding-inline: 1px; font-size: 13px }
+  .field-options button,.field-route { font-size: 12px }
+  .field-route span svg { display: none }
+}

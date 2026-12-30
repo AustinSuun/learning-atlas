@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
-import { ArrowLeft, ArrowRight, BookMarked, Check, CheckCircle2, ChevronRight, Clock3, Download, FileUp, Flag, GitBranch, History, List, ListChecks, Play, Route as RouteIcon, RotateCcw, Search, Target, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookMarked, Check, CheckCircle2, ChevronRight, Clock3, Download, FileUp, Flag, GitBranch, History, List, ListChecks, NotebookPen, Play, Route as RouteIcon, RotateCcw, Search, Target, Trophy } from 'lucide-react'
 import type { End, RoutePlan } from './graph'
 import {endpoints,studyTime} from './graph'
 import type { Lesson,Reading } from './model'
@@ -14,6 +14,8 @@ import { Ask, CopyButton, Paragraphs, Quiz, Sources, Text } from './Practice'
 import {PathTree} from './PathTree'
 import {searchIndex} from './search'
 import {Lab} from './Labs'
+import {labIndex} from './labIndex'
+import {Finish} from './Challenge'
 import {StartingPoint} from './StartingPoint'
 
 function Goals({route}:{route:Route}){
@@ -70,20 +72,7 @@ function Status({p}:{p:RoutePlan}){
   </div>
 }
 
-function Finish({item}:{item:End}){
-  const {complete,data}=useStudy()
-  const done=data.completed.includes(item.id)
-  if(!('targets' in item))return null
-  return <section className="finish" id="task">
-    <h3><Flag size={18}/>最后的小挑战</h3>
-    <Paragraphs value={item.task}/>
-    <button onClick={()=>complete(item.id)} className={'btn '+(done?'soft':'outline')} aria-pressed={done}>
-      {done?<CheckCircle2 size={17}/>:<Trophy size={17}/>}{done?'已完成挑战，点击撤销':'我能独立完成了'}
-    </button>
-  </section>
-}
-
-function Plan({item}:{item:End}){
+function Plan({item,toTask}:{item:End,toTask:boolean}){
   const {known,mark,data,plan}=useStudy()
   const [showAll,display]=useState(false)
   const [tree,graph]=useState(true)
@@ -106,6 +95,11 @@ function Plan({item}:{item:End}){
           <div className="meta">
             <span><RouteIcon size={16}/>{p.all.length} 个知识点</span><span><GitBranch size={16}/>{subjects.length} 门学科</span>
             <span><Clock3 size={16}/>从头学约 {studyTime(fullTime)}</span>
+            {isGoal&&<button className="plain-link" onClick={()=>{
+              const task=document.getElementById('task')
+              task?.scrollIntoView({block:'start'})
+              task?.focus({preventScroll:true})
+            }}><Flag size={15}/>先看挑战</button>}
           </div>
         </div>
         <section className="surface steps">
@@ -116,7 +110,7 @@ function Plan({item}:{item:End}){
               <button aria-pressed={!tree} onClick={()=>graph(false)}><List size={16}/>列表</button>
             </div>
           </div>
-          {tree?<PathTree route={p} target={item.id}/>:<>
+          {tree?<PathTree route={p} target={item.id} whole={showAll} display={display}/>:<>
             <div className="path-hint"><span>{begin?'已会的可以跳过，点任意一步可直接试学。':'这些知识点都已学会，可以复习或撤销标记。'}</span>
               {begin&&p.all.length!==p.pending.length&&<button className="plain-link" onClick={()=>display(!showAll)}>{showAll?'只看待学':'查看完整路径'}</button>}
             </div>
@@ -141,7 +135,7 @@ function Plan({item}:{item:End}){
             </ol>
           </>}
         </section>
-        <Finish item={item}/>
+        <Finish item={item} jump={toTask}/>
       </div>
       <aside className="side-col">
         <div className="surface side-box">
@@ -165,7 +159,7 @@ function Plan({item}:{item:End}){
     </div>
   </main>
 }
-function LessonPage({target,lesson}:{target:End,lesson:Reading}){
+function LessonPage({target,lesson,jump}:{target:End,lesson:Reading,jump:boolean}){
   const {plan,visit,known,mark,data}=useStudy()
   const p=plan(target)
   const inside=p.all.some(n=>n.id===lesson.id)
@@ -195,7 +189,7 @@ function LessonPage({target,lesson}:{target:End,lesson:Reading}){
           {lesson.hook&&<p className="hook"><Text value={lesson.hook}/></p>}
           <div className="lesson-text"><Paragraphs value={lesson.body}/></div>
           <div className="example"><h2>看个例子</h2><Paragraphs value={lesson.example}/></div>
-          <Lab id={lesson.id}/>
+          <Lab id={lesson.id} jump={jump}/>
           <div className="between-tools">
             {lesson.needs.length>0?<button className="plain-link" onClick={()=>toggle(!open)} aria-expanded={open}><GitBranch size={16}/>{open?'收起':'补一补'}前置知识</button>:<span/>}
             <Ask lesson={lesson} target={target}/>
@@ -216,6 +210,7 @@ function LessonPage({target,lesson}:{target:End,lesson:Reading}){
         {last&&<Finish item={target}/>}
         <div className="lesson-nav">
           {previous?<a className="plain-link" href={lessonLink(previous.id,target.id)}><ArrowLeft size={14}/>上一步 · {previous.title}</a>:<span/>}
+          {labIndex.has(lesson.id)&&<a className="plain-link" href={link('labs',lesson.subject)}>更多动手课<ChevronRight size={14}/></a>}
           <a className="plain-link" href={link('goals',lesson.subject)}>探索更多路径<ChevronRight size={14}/></a>
         </div>
       </div>
@@ -255,16 +250,16 @@ function Backup(){
     if(input.current)input.current.value=''
     notify('');confirm(undefined)
     try{
-      if(file.size>4_000_000)throw Error()
+      if(file.size>16_000_000)throw Error()
       confirm(parseProgress(await file.text()))
     }catch{notify('没有导入。请选择本站导出的学习记录 JSON 文件。')}
   }
   return <div className="surface backup">
-    <h3>本地学习记录</h3><p>进度保存在这台设备的浏览器里。换设备前，可以导出一份备份。</p>
+    <h3>本地学习记录</h3><p>进度和已保存的挑战草稿都留在当前浏览器中。换设备前可以导出备份，请妥善保管。</p>
     <div className="buttons"><button onClick={output} className="btn outline"><Download size={15}/>导出</button>
       <button onClick={()=>input.current?.click()} className="btn outline"><FileUp size={15}/>导入</button></div>
     <input type="file" ref={input} accept=".json,application/json" hidden onChange={read}/>
-    {pending&&<div className="import-check"><p>备份里有 {Object.keys(pending.learnt).length} 个已会知识点和 {pending.saved.length} 项收藏。导入会替换这里的记录。</p>
+    {pending&&<div className="import-check"><p>备份里有 {Object.keys(pending.learnt).length} 个已会知识点和 {pending.saved.length} 项收藏，另有 {Object.keys(pending.drafts).length} 份挑战草稿。导入会替换这里的记录。</p>
       <button className="btn primary" onClick={()=>{set(pending);confirm(undefined);notify('已恢复备份。')}}>确认替换</button>
       <button className="btn ghost" onClick={()=>confirm(undefined)}>取消</button></div>}
     <p role="status">{notice}</p>
@@ -272,10 +267,10 @@ function Backup(){
 }
 function Personal(){
   const {data,known,plan}=useStudy()
-  const tabs=[['recent','最近学习',History],['review','待复习',ListChecks],['saved','我的收藏',BookMarked],['learnt','已会',CheckCircle2],['completed','已完成挑战',Trophy]] as const
+  const tabs=[['recent','最近学习',History],['review','待复习',ListChecks],['saved','我的收藏',BookMarked],['learnt','已会',CheckCircle2],['completed','已完成挑战',Trophy],['drafts','挑战草稿',NotebookPen]] as const
   const [tab,show]=useState<string>('recent')
   const learnt=Array.from(known).sort((a,b)=>data.learnt[b].at-data.learnt[a].at)
-  const ids=tab==='learnt'?learnt:tab==='recent'?data.recent.map(v=>v.id):tab==='review'?data.review:tab==='saved'?data.saved:data.completed
+  const ids=tab==='learnt'?learnt:tab==='recent'?data.recent.map(v=>v.id):tab==='review'?data.review:tab==='saved'?data.saved:tab==='drafts'?Object.keys(data.drafts).sort((a,b)=>data.drafts[b].at-data.drafts[a].at):data.completed
   const passed=learnt.filter(k=>data.learnt[k].how==='quiz')
   const recent=data.recent[0]
   const last=recent&&school.ends.get(recent.id)!
@@ -291,12 +286,13 @@ function Personal(){
         </div>}
         <section className="surface records">
           <nav className="pills">{tabs.map(([id,name,Icon])=><button key={id} aria-pressed={tab===id} onClick={()=>show(id)}><Icon size={15}/>{name}</button>)}</nav>
-          {!ids.length?<Empty title={tab==='recent'?'从第一个问题开始':'这里还没有记录'} text={tab==='review'?'答错的题会在这里等你。再做对一次，就可以移出待复习。':'选择一个感兴趣的目标，系统会为你整理需要的知识。'}>
+          {!ids.length?<Empty title={tab==='recent'?'从第一个问题开始':'这里还没有记录'} text={tab==='drafts'?'在学习路径最后的小挑战里写下思路，保存后可以在这里继续。':tab==='review'?'答错的题会在这里等你。再做对一次，就可以移出待复习。':'选择一个感兴趣的目标，系统会为你整理需要的知识。'}>
             <a href={link('goals')} className="btn primary">浏览学习路径<ArrowRight size={16}/></a>
           </Empty>:ids.map(id=>{
             const item=school.ends.get(id)!
             return <div className="record-row" key={id}>
-              <Row item={item}/>
+              <Row item={item} href={tab==='drafts'?link('plan',id,{show:'task'}):undefined}/>
+              {tab==='drafts'&&<a className="btn soft" href={link('plan',id,{show:'task'})}>继续写</a>}
               {tab==='saved'&&<Save small id={id}/>}
               {tab==='learnt'&&<small>{data.learnt[id].how==='quiz'?'自测通过':'自己标记'}</small>}
               {tab==='review'&&<a className="btn soft" href={lessonLink(id)}>重学</a>}
@@ -318,11 +314,11 @@ export default function Pages({route}:{route:Route}){
   if(route.page==='goals')return <Goals route={route}/>
   if(route.page==='me')return <Personal/>
   const item=school.ends.get(route.id)
-  if(item&&route.page==='plan')return <Plan item={item} key={route.id}/>
+  if(item&&route.page==='plan')return <Plan item={item} key={route.id} toTask={route.params.get('show')==='task'}/>
   if(item&&'needs' in item&&route.page==='learn'){
     const chosen=school.ends.get(route.params.get('for')??'')
     const target=chosen&&school.plan(chosen).all.some(l=>l.id===item.id)?chosen:item
-    return <WithLesson key={item.id+'-'+target.id} point={item}>{lesson=><LessonPage lesson={lesson} target={target}/>}</WithLesson>
+    return <WithLesson key={item.id+'-'+target.id} point={item}>{lesson=><LessonPage lesson={lesson} target={target} jump={route.params.get('lab')==='1'}/>}</WithLesson>
   }
   return <main className="wrap page"><Empty title="找不到这个知识点" text="路径可能已经调整。试试按关键词重新搜索。"><a className="btn primary" href="#/">返回知识地图</a></Empty></main>
 }

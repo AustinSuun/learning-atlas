@@ -208,3 +208,10 @@ function CarryRound({index}: RoundProps) {
 export function CarryLab() {
   return <Activity name="串珠子，满十进一" rounds={sums.length} Task={CarryRound}/>
 }
+
+export const activities = {
+  'math-count': CountLab,
+  'math-add': AddLab,
+  'math-place-value': PlaceValueLab,
+  'math-carry': CarryLab,
+}
