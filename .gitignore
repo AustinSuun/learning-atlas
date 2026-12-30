@@ -1,0 +1,16 @@
+node_modules/
+dist/
+tmp/
+.env*
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
