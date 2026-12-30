@@ -1,6 +1,7 @@
 export const stages = ['幼儿园', '小学', '初中', '高中', '大学'] as const
 export type Stage = typeof stages[number]
 export type Subject = 'math' | 'physics' | 'chemistry' | 'biology' | 'earth' | 'cs' | 'engineering' | 'economics' | 'language' | 'history' | 'arts' | 'society'
+  | 'english' | 'management' | 'agriculture' | 'medicine' | 'sports' | 'philosophy' | 'education' | 'law' | 'music' | 'labor' | 'politics' | 'japanese' | 'russian' | 'psychology' | 'technology' | 'design' | 'data'
 
 export interface Book {
   id: string

@@ -1,0 +1,64 @@
+{
+  "source": "https://xuanshu.hep.com.cn/front/bibliography/findBibliographies",
+  "publisher": "高等教育出版社",
+  "catalogs": [
+    {
+      "name": "2027春季公共课目录",
+      "rowsWithValidIsbn": 1393,
+      "excluded": 55
+    },
+    {
+      "name": "2027春季高等文科目录",
+      "rowsWithValidIsbn": 4478,
+      "excluded": 55
+    },
+    {
+      "name": "2027春季高等理工目录",
+      "rowsWithValidIsbn": 5957,
+      "excluded": 46
+    },
+    {
+      "name": "2027春季农林牧渔目录",
+      "rowsWithValidIsbn": 412,
+      "excluded": 6
+    },
+    {
+      "name": "2027春季医药卫生目录",
+      "rowsWithValidIsbn": 791,
+      "excluded": 15
+    },
+    {
+      "name": "2027春季高职教育目录",
+      "rowsWithValidIsbn": 7336,
+      "excluded": 105
+    },
+    {
+      "name": "2027春季中职教育目录",
+      "rowsWithValidIsbn": 3377,
+      "excluded": 128
+    },
+    {
+      "name": "2027春季继续教育目录",
+      "rowsWithValidIsbn": 1111,
+      "excluded": 33
+    },
+    {
+      "name": "2027春季自然学术目录",
+      "rowsWithValidIsbn": 1722,
+      "excluded": 4
+    },
+    {
+      "name": "2027春季艺术教育目录",
+      "rowsWithValidIsbn": 758,
+      "excluded": 18
+    },
+    {
+      "name": "2027春季数字教材目录",
+      "rowsWithValidIsbn": 601,
+      "excluded": 124
+    }
+  ],
+  "records": 20782,
+  "distinctIsbns": 20389,
+  "multipleTitlesPerIsbn": 369
+}
