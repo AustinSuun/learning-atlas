@@ -1,0 +1,81 @@
+import {createRoot} from 'react-dom/client'
+import {lazy, Suspense, useEffect, useRef, useState} from 'react'
+import { HelpCircle, Route as Way, Map as MapIcon, NotebookText, Search, ExternalLink, LibraryBig } from 'lucide-react'
+import {Study, useProgress} from './progress'
+import {github} from './subjects'
+import { link, useRoute } from './route'
+import {Atlas} from './Map'
+import {Popup,SearchBox} from './ui'
+import { school } from './core'
+import {ageHint} from './ages'
+import './style.css'
+
+const Pages=lazy(()=>import('./Pages'))
+const Campus=lazy(()=>import('./Campus'))
+const pages = [['map','知识地图',MapIcon],['campus','学科目录',LibraryBig],['goals','学习路径',Way],['me','我的学习',NotebookText]] as const
+
+function Header({active,guide,search}:{active:string,guide:()=>void,search:()=>void}){
+  return <header className="top"><div className="wrap top-in">
+    <a className="brand" href="#/" aria-label="超省学习通首页"><img src="./mark.svg" width="37" height="37" alt=""/>超省学习通</a>
+    <nav aria-label="主导航">{pages.map(([id,label,Icon])=><a key={id} href={id==='map'?'#/':link(id)} aria-current={active===id?'page':undefined}><Icon size={18}/>{label}</a>)}</nav>
+    <div className="tools">
+      {active!=='map'&&<button className="icon" title="搜索 (Ctrl K)" aria-label="搜索" onClick={search}><Search size={19}/></button>}
+      <button className="guide" onClick={guide} aria-label="使用指南"><HelpCircle size={18}/><span>使用指南</span></button>
+      <i/>
+      <a href={github} className="repo" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.36-1.32-1.73-1.32-1.73-1.08-.75.08-.73.08-.73 1.2.09 1.82 1.23 1.82 1.23 1.06 1.81 2.78 1.29 3.46.99.1-.78.42-1.3.76-1.6-2.63-.3-5.4-1.31-5.4-5.85 0-1.3.47-2.35 1.23-3.18-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.26 1.21 1.9-.53 4.03-.53 5.93 0 2.26-1.53 3.25-1.21 3.25-1.21.66 1.64.25 2.85.12 3.15a4.57 4.57 0 0 1 1.23 3.18c0 4.55-2.77 5.55-5.41 5.84.43.37.81 1.1.81 2.21v3.22c0 .32.22.7.82.58A11.8 11.8 0 0 0 12 .5Z"/></svg><span>GitHub</span><ExternalLink size={13}/></a>
+    </div>
+  </div></header>
+}
+
+function App(){
+  const progress=useProgress()
+  const route=useRoute()
+  const [query,search]=useState<string|null>(null)
+  const [guide,showGuide]=useState(false)
+  const {hash,id,page}=route
+  const previous=useRef('')
+  const active=['me','map','campus'].includes(page)?page:'goals'
+  useEffect(()=>{
+    const title=school.ends.get(id)?.title ?? pages.find(([p])=>p===active)?.[1]
+    document.title=title+' · 超省学习通'
+    if(page==='map'&&id&&previous.current!=='map')document.getElementById('subjects')?.scrollIntoView()
+    else if(!(page==='campus'&&previous.current==='campus'&&id==='university')&&(page!=='map'||previous.current!=='map'||!id))window.scrollTo(0,0)
+    previous.current=page
+    search(null)
+    showGuide(false)
+  },[hash,page,id,active])
+  useEffect(()=>{
+    function shortcut(e:KeyboardEvent){
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+        e.preventDefault()
+        if(!document.querySelector('dialog[open]'))search('')
+      }
+    }
+    window.addEventListener('keydown',shortcut)
+    return ()=>window.removeEventListener('keydown',shortcut)
+  },[])
+  return <Study.Provider value={progress}>
+    <Header active={active} guide={()=>showGuide(true)} search={()=>search('')}/>
+    {progress.failed&&<div className="warning" role="status">当前浏览器无法保存进度，关闭页面前请在「我的学习」导出记录。</div>}
+    {page==='map'?<Atlas route={route} open={search}/>:<Suspense fallback={<p className="wrap loading">正在打开课程…</p>}>{page==='campus'?<Campus route={route}/>:<Pages route={route}/>}</Suspense>}
+    <footer className="wrap"><span>超省学习通 · 开放在线学校</span><a href={github+'/issues'} target="_blank" rel="noreferrer">反馈与纠错 <ExternalLink size={13}/></a></footer>
+    {query!==null&&<SearchBox value={query} onClose={()=>search(null)}/>}
+    {guide&&<Popup title="怎样用超省学习通" onClose={()=>showGuide(false)}>
+      <div className="prose">
+        <h3>从你想做到的事开始</h3>
+        <p>按 Ctrl / ⌘ + K，输入「梯度下降」或「用电量」。搜索会在已上线的短课和学习目标里匹配关键词。也可以在知识地图里挑一门学科，看看它的发展脉络。</p>
+        <p>{ageHint}</p>
+        <h3>查看路径，跳过已会的内容</h3>
+        <p>科技树按学习顺序展开学段，箭头从前置知识指向进阶内容。选择顶部的学段可以聚焦，点击树上的阶段标题可以收起或展开分支。未解锁的知识点也能直接试学。点开任意一课，路径会从目标往前找出需要的基础，跨学科合并重复步骤。</p>
+        <h3>边学边试</h3>
+        <p>每节课都有例子和自测。答错后可以补前置，也可以复制问题去问自己常用的 AI。学前课程请由大人陪同，和孩子一起动手、口述。</p>
+        <h3>带走学习记录</h3>
+        <p>进度只保存在这个浏览器中。切换设备或清除浏览数据前，到「我的学习」导出备份。分享路径链接不会带上你的个人记录。</p>
+        <a className="btn primary" href={link('goals')} onClick={()=>showGuide(false)}>浏览学习路径</a>
+      </div>
+    </Popup>}
+  </Study.Provider>
+}
+const root=import.meta.hot?.data.root??createRoot(document.getElementById('root')!)
+if(import.meta.hot)import.meta.hot.data.root=root
+root.render(<App/>)

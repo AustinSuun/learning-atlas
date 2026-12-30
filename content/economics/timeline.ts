@@ -1,0 +1,88 @@
+import type { Timeline } from '../../src/model'
+
+export const timeline: Timeline[] = [
+  {
+    subject: "economics",
+    time: "1776 年",
+    title: "分工如何改变产量",
+    body: "亚当·斯密在《国富论》开篇借制针工场讨论分工。把步骤拆给熟练工人可能增加产量。再追问设备保持不变时，多加一人还能多做多少，就能把分工的效果和投入的效果分开看。",
+    lesson: "economics-productivity",
+  },
+  {
+    subject: "economics",
+    time: "1817 年",
+    title: "两样都做得快还要交易吗",
+    body: "李嘉图在《政治经济学及赋税原理》中用两国两种产品讨论贸易。把比较标准从产量改为为了多做一件而牺牲的另一件，分工的理由就变得清楚了。",
+    lesson: "economics-comparative",
+  },
+  {
+    subject: "economics",
+    time: "1867 年",
+    title: "商品怎样进入货币交换",
+    body: "马克思《资本论》第一卷出版，从商品、价值形式和货币切入分析资本主义生产。看一张价签和一次实际付款，可以先分清货币在交换中承担的不同作用。",
+    lesson: "economics-money",
+  },
+  {
+    subject: "economics",
+    time: "1890 年",
+    title: "把买卖双方放进同一张图",
+    body: "马歇尔《经济学原理》系统讨论需求与供给。要解释一个价格为什么难以维持，可以分别查这个价格下买方想要多少、卖方愿意拿出多少。",
+    lesson: "economics-equilibrium",
+  },
+  {
+    subject: "economics",
+    time: "1936 年",
+    title: "为什么整个市场都可能缺订单",
+    body: "凯恩斯《就业、利息和货币通论》讨论总需求与就业。一家企业少开支，可能正好让另一家少收入。追踪这笔钱接下来还会被花掉多少，就进入了乘数问题。",
+    lesson: "economics-multiplier",
+  },
+  {
+    subject: "economics",
+    time: "1950 年",
+    title: "对手也在做选择",
+    body: "纳什发表关于多人博弈均衡点的论文。一家店的最佳广告投入会受另一家影响。先固定对方做法，再逐个检查自己是否愿意单独改变，可以找出一类稳定结果。",
+    lesson: "economics-strategy",
+  },
+  {
+    subject: "economics",
+    time: "1952 年",
+    title: "风险还取决于资产怎样一起变",
+    body: "马科维茨发表《投资组合选择》。比较资产时，除了分别看波动，还要看它们在同一情景下往哪个方向动。这解释了为什么持有更多种资产有时仍分散不了共同风险。",
+    lesson: "economics-portfolio",
+  },
+  {
+    subject: "economics",
+    time: "1953 年",
+    title: "各地核算经济总量有了共同框架",
+    body: "联合国发布早期国民账户体系。比较不同地区的产出，需要先约定生产边界和计算口径。沿一条产业链逐环扣除中间投入，可以避免把同一份原料反复计算。",
+    lesson: "economics-gdp",
+  },
+  {
+    subject: "economics",
+    time: "1970 年",
+    title: "卖家知道车况，买家只看到平均价",
+    body: "阿克洛夫发表研究质量不确定性与市场机制的论文。看不清质量时，统一报价可能让好货先退出。观察谁还愿意成交，能发现交易前的信息差怎样改写整个市场。",
+    lesson: "economics-asymmetry",
+  },
+  {
+    subject: "economics",
+    time: "1992 年",
+    title: "中国明确经济体制改革目标",
+    body: "中共十四大提出建立社会主义市场经济体制的改革目标。讨论市场机制与政府作用时，可以从具体规则入手，分别查价格传递了哪些信息、哪些外部影响还需要处理。",
+    lesson: "economics-policy",
+  },
+  {
+    subject: "economics",
+    time: "1994 年",
+    title: "用两地前后变化研究政策",
+    body: "卡德和克鲁格发表关于新泽西州与宾夕法尼亚州快餐店就业的研究。只看一个地区的变化，很难知道没有政策时会怎样。对照地区能提供线索，平行趋势等假设仍需要检验。",
+    lesson: "economics-did",
+  },
+  {
+    subject: "economics",
+    time: "2019 年",
+    title: "把随机试验带进反贫困研究",
+    body: "班纳吉、迪弗洛和克雷默因缓解全球贫困的实验研究方法获得当年经济学奖。把大问题拆成可检验的干预后，随机分配有助于建立对照，还要检验失访和推广条件。",
+    lesson: "economics-random",
+  },
+]

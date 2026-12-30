@@ -1,0 +1,35 @@
+.lab{border:1px solid #d5e1f4;border-radius:13px;margin:18px 0;padding:20px 22px;background:linear-gradient(160deg,#fbfcff,#f6faff);font-size:15px;line-height:1.75}
+.lab h2{display:flex;align-items:center;gap:8px;font-size:16px;color:#264faa}
+.lab button.plain-link{font-size:13px}
+.lab p{margin-top:11px}
+.lab .result{padding:12px 14px;background:#e8f4ee;color:#15624a;border-radius:8px;margin-top:17px}
+.lab .slider,.lab-bars>div{display:grid;align-items:center;grid-template-columns:112px minmax(0,1fr) 98px;gap:13px;margin:13px 0;font-size:14px;color:#334564;font-variant-numeric:tabular-nums}
+.slider input{width:100%;accent-color:#3a65ee;cursor:pointer;margin:0}
+.slider output,.lab-bars strong{text-align:right;font-size:13px;color:#1e3e85;font-weight:550}
+.lab .plot{display:block;width:100%;max-width:490px;background:white;border-radius:10px;margin:16px auto}
+.lab-bars{margin-block:18px}
+.lab-bars i{height:14px;display:block;border-radius:20px;background:#e7edf8;overflow:hidden}
+.lab-bars i b{display:block;height:100%;border-radius:20px;transition:width .16s}
+.strip{display:flex;align-items:center;gap:14px;margin:12px 0;color:#2748b7;font-weight:600}
+.strip>span{width:52px;flex:none;font-variant-numeric:tabular-nums}
+.strip>div{display:flex;gap:2px;flex:1;border-radius:4px;overflow:hidden}
+.strip i{flex:1;height:30px}
+.token-tape,.token-track,.pick-hues,.pick-hues label{display:flex;align-items:center}
+.token-tape{background:#fff;border:1px solid var(--line);padding:14px;border-radius:8px;margin:12px 0 23px;justify-content:center;gap:6px;font-size:17px}
+.token-tape b,.token-tape em{color:#244bc5;background:#edf3ff;border-radius:5px;padding:2px 8px}
+.token-track{position:relative;margin:0 0 20px}
+.token-track span{padding:5px 4px;background:#dce8ff;color:#2045a8;font-size:14px;text-align:center;border-radius:7px 0 0 7px}
+.token-track span:nth-child(2){background:#ffd9b0;color:#7e431d;border-radius:0 7px 7px 0}
+.token-track i{position:absolute;inset-block:-6px;width:2px;background:#2355bf}
+.token-track i:before{content:'';position:absolute;width:8px;height:8px;left:-3px;top:-2px;border-radius:50%;background:#2355bf}
+.lab .buttons,.lab p+.btn{margin-top:14px;flex-wrap:wrap}
+.pick-hues{gap:18px;flex-wrap:wrap}
+.pick-hues label{gap:8px;cursor:pointer;font-size:14px}
+.pick-hues input{accent-color:#3159e9;cursor:pointer}
+@media(max-width:600px){
+ .lab{padding:15px 13px}
+ .lab .slider,.lab-bars>div{grid-template-columns:78px minmax(0,1fr) 81px;gap:7px;font-size:13px}
+ .lab .slider output,.lab-bars strong{font-size:12px}
+ .pick-hues{gap:8px}.pick-hues label{gap:4px;font-size:13px}
+ .lab .buttons{gap:8px}
+}

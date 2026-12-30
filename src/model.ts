@@ -1,7 +1,7 @@
 export const stages = ['幼儿园', '小学', '初中', '高中', '大学'] as const
 export type Stage = typeof stages[number]
 export type Subject = 'math' | 'physics' | 'chemistry' | 'biology' | 'earth' | 'cs' | 'engineering' | 'economics' | 'language' | 'history' | 'arts' | 'society'
-  | 'english' | 'management' | 'agriculture' | 'medicine' | 'sports' | 'philosophy' | 'education' | 'law' | 'music' | 'labor' | 'politics' | 'japanese' | 'russian' | 'psychology' | 'technology' | 'design' | 'data'
+  | 'english' | 'management' | 'agriculture' | 'medicine' | 'sports' | 'philosophy' | 'education' | 'law' | 'music' | 'labor' | 'politics' | 'japanese' | 'russian' | 'psychology' | 'technology' | 'design' | 'data' | 'german' | 'french' | 'spanish'
 
 export interface Book {
   id: string
@@ -18,6 +18,8 @@ export interface Lesson {
   title: string
   subject: Subject
   stage: Stage
+  /** 建议起始年级。六三制，七至九年级对应初一至初三。 */
+  grade?: number | readonly [number, number]
   unit: string
   needs: string[]
   minutes: number
@@ -37,6 +39,7 @@ export interface Goal {
   description: string
   task: string
   aliases?: string[]
+  major?: {code:string,name:string}
 }
 
 export interface Timeline {
@@ -53,3 +56,9 @@ export interface Pack {
   goals: Goal[]
   timeline: Timeline[]
 }
+
+export type Detail = Pick<Lesson,'body'|'example'|'quiz'|'refs'>
+export type Point = Omit<Lesson,keyof Detail>
+export type Catalogue = Omit<Pack,'lessons'|'books'> & { lessons:Point[],books?:Book[] }
+export type ReaderData = {lessons:Record<string,Detail>,sources:Record<string,Book>}
+export type Reading = Lesson & {sources:Record<string,Book>}

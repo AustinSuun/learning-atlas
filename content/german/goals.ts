@@ -1,0 +1,58 @@
+import type { Goal } from '../../src/model'
+
+export const goals: Goal[] = [
+  {
+    id: "german-goal-meet",
+    title: "在德语交流课找到新搭档",
+    subject: "german",
+    targets: ["german-name", "german-ask"],
+    description: "从礼貌问候到自我介绍，再问出对方的学习地点和时间。",
+    task: "先向带队老师礼貌询问姓名，再用 du 和同龄搭档交流。用德语报出自己的名字和城市，接着问“我们什么时候学德语”“我们在哪里学德语”。核对两个问词和动词位置。",
+    aliases: ["德语初学", "打招呼", "自我介绍"],
+  },
+  {
+    id: "german-goal-lend",
+    title: "在教室里找笔并交给老师",
+    subject: "german",
+    targets: ["german-negative", "german-dative"],
+    description: "从没带笔到找到笔，再把笔交给老师，检查物品和接收者的格。",
+    task: "已知 der Stift、der Lehrer。写三句德语，依次表达“我没有笔”“我在找那支笔”“我把那支笔给老师”。把否定词、直接宾语和收笔人圈出来，再把笔换成 das Heft 重做一次。",
+    aliases: ["德语变格", "学习用品", "校园会话"],
+  },
+  {
+    id: "german-goal-plan",
+    title: "和德国同伴约好自习时间",
+    subject: "german",
+    targets: ["german-date", "german-modal", "german-prefix", "german-reason", "german-place"],
+    description: "确认时间、约定地点，遇到计划变动时用一句话说明理由。",
+    task: "同伴约 am Freitag um halb neun。先换算为上午几点，再写“我周五可以来”“我在图书馆学习”“我给本打电话”。若当天生病，用 weil 接在 Ich bleibe zu Hause 后解释变动，复核三个动词的位置。",
+    aliases: ["德语约时间", "交通", "动词位置"],
+  },
+  {
+    id: "german-goal-news",
+    title: "读懂校报转述的课程消息",
+    subject: "german",
+    targets: ["german-report", "german-expanded", "german-compound"],
+    description: "识别消息来源、拆解复合名词，把压缩在名词前的时间信息还原。",
+    task: "读这条模拟消息。Die Sprecherin sagt, der gestern angekündigte Sprachkurs sei kostenlos. 已知 angekündigt 是宣布，kostenlos 是免费。译成中文，说明谁发言、何时宣布了什么、被转述的判断是什么，检查时间有没有误接到发言上。",
+    aliases: ["德语专业", "新闻阅读", "长难句", "大学德语"],
+  },
+  {
+    id: "german-goal-bookshop",
+    title: "核对德语书店取货单和门牌",
+    subject: "german",
+    targets: ["german-umlaut", "german-sharp-s", "german-plural"],
+    description: "读准变元音、核对两种街名拼写，并从名词判断取货数量。",
+    task: "取货短信写 Hauptstraße 16，地图列 Hauptstrasse 16 和 Hauptstrasse 61。清单写 zwei Bücher und eine Tasche，zwei 表示二。选出匹配的门牌，把书和袋子各自的数量及单数词形写下来。最后对读 Buch 与 Bücher，指出哪一个要把舌位靠前并拢圆嘴唇，检查门牌数字没有跟着拼写一起改。",
+    aliases: ["德语读音", "取书", "地址", "名词复数", "ß"],
+  },
+  {
+    id: "german-goal-routes",
+    title: "比较两条德语步行记录并推荐路线",
+    subject: "german",
+    targets: ["german-perfect", "german-compare"],
+    description: "从完成时辨认走过的路线，从比较级读出推荐依据。",
+    task: "同伴写 Ich bin gestern den alten Weg gegangen. Heute bin ich den neuen Weg gegangen. Der neue Weg ist kürzer als der alte. 已知 Weg 是路，gestern 是昨天，heute 是今天。按时间写出走过的路线，给只想少走路的同伴推荐一条。圈出两组助动词和分词，再说明文中能否确定两条路相差多少米。",
+    aliases: ["德语完成时", "路线选择", "比较级", "出行"],
+  },
+]

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="超省学习通是一所按目标组织的免费在线学校。从幼儿园到大学，在知识地图里选目标，找出真正需要的前置知识，跟着互动短课和自测开始学习。" />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="preload" href="./study.webp" as="image" />
+    <title>知识地图 · 超省学习通在线学校</title>
+  </head>
+  <body>
+    <div id="root"><div id="opening" style="max-width:36em;margin:15vh auto;padding:1.5em;color:#30436b;font-family:system-ui,sans-serif">
+      <h2>超省学习通</h2><p>正在打开知识地图…</p>
+    </div></div>
+    <script>
+      setTimeout(function(){
+        const el=document.getElementById('opening')
+        if(el)el.innerHTML='<h2>超省学习通</h2><p>加载时间有点长。请检查网络连接，或刷新页面再试。</p><button onclick="location.reload()">重新加载</button>'
+      },12000)
+    </script>
+    <noscript>超省学习通需要启用 JavaScript 才能在本地计算学习路径。</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

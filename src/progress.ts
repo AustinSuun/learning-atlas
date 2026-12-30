@@ -1,0 +1,95 @@
+import { createContext, useContext, useState, useEffect } from 'react'
+import { endpoints,type End } from './graph'
+import { school } from './core'
+
+const key = 'chaosheng.progress.v1'
+export type Evidence = 'self' | 'quiz'
+export interface RecordState {
+  version:1
+  learnt:Record<string,{how:Evidence,at:number}>
+  review:string[]
+  saved:string[]
+  recent:{id:string,lesson:string,at:number}[]
+  completed:string[]
+  exemptions:Record<string,string[]>
+}
+export const blank = ():RecordState=>({version:1,learnt:{},review:[],saved:[],recent:[],completed:[],exemptions:{}})
+export function parseProgress(str:string):RecordState {
+  const raw = JSON.parse(str)
+  if(!raw || raw.version!==1 || !raw.learnt || typeof raw.learnt!=='object' || Array.isArray(raw.learnt)
+    || ![raw.review,raw.saved,raw.recent,raw.completed].every(Array.isArray)) throw Error('文件格式不正确')
+  const p=blank()
+  const validDate = (x:unknown)=>typeof x==='number' && x>=0 && x<=8.64e15
+  for (const [id,r] of Object.entries(raw.learnt as RecordState['learnt'])) {
+    if(school.points.has(id) && r && ['self','quiz'].includes(r.how) && validDate(r.at)) p.learnt[id]={how:r.how,at:r.at}
+  }
+  const keep=(li:string[],has:(arg:string)=>boolean)=>Array.from(new Set(li.filter(id=>typeof id==='string'&&has(id))))
+  p.review=keep(raw.review,id=>school.points.has(id))
+  p.saved=keep(raw.saved,id=>school.ends.has(id))
+  p.completed=keep(raw.completed,id=>school.ends.has(id)&&!school.points.has(id))
+  for(const [id,values] of Object.entries(raw.exemptions??{})){
+    const target=school.ends.get(id)
+    if(!target||!Array.isArray(values))continue
+    const valid=new Set(school.plan(target).all.map(l=>l.id))
+    p.exemptions[id]=keep(values,n=>valid.has(n)&&!endpoints(target).includes(n))
+  }
+  const visited=new Set<string>()
+  for (const row of raw.recent) {
+    if(!row || visited.has(row.id) || !school.ends.has(row.id) || !school.points.has(row.lesson) || !validDate(row.at)) continue
+    if(!school.plan(school.ends.get(row.id)!).usage.has(row.lesson))continue
+    p.recent.push({id:row.id,lesson:row.lesson,at:row.at})
+    visited.add(row.id)
+    if(p.recent.length===20)break
+  }
+  return p
+}
+function load(){
+  try {const data=localStorage.getItem(key);return data ? parseProgress(data) : blank()} catch {return blank()}
+}
+const toggle = (arr:string[],id:string,yes=!arr.includes(id))=>yes?[id,...arr.filter(x=>x!==id)]:arr.filter(x=>x!==id)
+
+export function useProgress() {
+  const [data,set]=useState(load)
+  const [failed,setFailed]=useState(false)
+  useEffect(()=>{
+    try { localStorage.setItem(key,JSON.stringify(data)); setFailed(false) } catch { setFailed(true) }
+  },[data])
+  useEffect(()=>{
+    function sync(e:StorageEvent) {
+      if(e.key===key) set(prev=>JSON.stringify(prev)===e.newValue?prev:load())
+    }
+    addEventListener('storage',sync)
+    return ()=>removeEventListener('storage',sync)
+  },[])
+  const known = new Set(Object.keys(data.learnt))
+  function updateExemptions(id:string,items:string[]){
+    set(p=>({...p,exemptions:{...p.exemptions,[id]:items}}))
+  }
+  function reinstate(list:Record<string,string[]>,id:string){
+    return Object.fromEntries(Object.entries(list).map(([k,ids])=>[k,ids.filter(v=>v!==id)]))
+  }
+  function mark(id:string, how?:Evidence) {
+    set(p=>{
+      const learnt={...p.learnt}
+      if(how) learnt[id]={how,at:Date.now()}
+      else delete learnt[id]
+      return {...p,learnt,exemptions:reinstate(p.exemptions,id),review:how==='quiz'?toggle(p.review,id,false):p.review}
+    })
+  }
+  function error(id:string){
+    set(p=>{
+      const learnt={...p.learnt}
+      delete learnt[id]
+      return {...p, learnt, exemptions:reinstate(p.exemptions,id),review: toggle(p.review,id,true)}
+    })
+  }
+  function save(id:string){set(p=>({...p,saved:toggle(p.saved,id)}))}
+  function complete(id:string){set(p=>({...p,completed:toggle(p.completed,id)}))}
+  function visit(id:string,lesson:string){
+    set(p=>({...p,recent:[{id,lesson,at:Date.now()},...p.recent.filter(r=>r.id!==id)].slice(0,20)}))
+  }
+  function plan(item:End){return school.plan(item,known,data.exemptions[item.id])}
+  return {data,set,known,failed,mark,error,save,complete,visit,plan,updateExemptions}
+}
+export const Study = createContext<ReturnType<typeof useProgress>|null>(null)
+export const useStudy = ()=>useContext(Study)!

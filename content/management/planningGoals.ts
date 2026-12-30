@@ -1,0 +1,58 @@
+import type { Goal } from '../../src/model'
+
+export const planningGoals: Goal[] = [
+  {
+    id: "management-goal-calendar",
+    title: "给跨周末的小组任务画甘特图",
+    subject: "management",
+    targets: ["management-gantt", "management-effort"],
+    description: "用同一张表核对工作日、人员投入和共享设备是否冲突。",
+    task: "周四一早开工，只在周一至周五做事。甲组两人各工作两整天，乙组一人工作一天，两组都全程占用唯一的相机且甲先用。两组拍完，另一人再用一个工作日剪辑。每天每人工作 6 小时。画排期，算总人时和最早交付日。核对周末没有计入工作日。",
+    aliases: ["进度表", "日历", "甘特图", "人时", "任务排期"],
+  },
+  {
+    id: "management-goal-deadline",
+    title: "倒推出设计最迟何时开工",
+    subject: "management",
+    targets: ["management-backpass"],
+    description: "在任务分叉处同时检查后面两条路线，把日程倒排到第一项工作。",
+    task: "项目从第 0 小时起计，最迟第 16 小时交付。设计做完后，印刷需 6 小时、搭建需 4 小时，两者可并行。全部完成后联检 2 小时。设计本身要 3 小时。分别写出两项分支最迟开工时刻、设计最迟开工时刻，再顺推验证。",
+    aliases: ["最迟开工", "关键路线", "工期倒排"],
+  },
+  {
+    id: "management-goal-payments",
+    title: "给班级活动排一份付款日历",
+    subject: "management",
+    targets: ["management-funding"],
+    description: "把每个工作包的总额拆到实际付款日，检查有预算时会不会仍缺现金。",
+    task: "场地费 1600 元，1 日交定金 500 元，15 日付清尾款。宣传品 8 日另付 600 元。1 日有 700 元，10 日到账 1800 元。列合同合计、三笔付款和每日余额变化。指出最早的资金缺口，并验证若宣传品经同意改在 11 日付款，能否按期结清。",
+    aliases: ["预算", "合同", "阶段付款", "资金缺口"],
+  },
+  {
+    id: "management-goal-close",
+    title: "核对一次交付有没有真正完成",
+    subject: "management",
+    targets: ["management-baseline", "management-handover"],
+    description: "把原计划、当前预计和实际验收分别记录，用一张验收单收尾。",
+    task: "原定 9 日交使用手册与可编辑源文件，6 日预测拖到 12 日。手册 10 日签收，源文件 11 日验收，未批准改期。列出三种日期和对原计划的偏差，再写一张含版本、接收人、两项验收证据及待办事项的移交单。",
+    aliases: ["项目验收", "结项", "交接", "档案记录"],
+  },
+  {
+    id: "management-goal-startup",
+    title: "估算第一批餐最早何时做完",
+    subject: "management",
+    targets: ["management-startup-time"],
+    description: "从空线启动和持续营业两个角度核算相同数量的订单。",
+    task: "每份餐顺次经过 2、6、4 分钟三站，每站一人，可同时处理不同份，站间可暂存。开门时整条线为空，已收到 8 份订单。写出首份、第二份和第八份完成时刻。再算稳定运行时每小时上限，解释为什么首批 8 份需要 54 分钟。",
+    aliases: ["首件", "流水线", "批量生产", "开门备餐"],
+  },
+  {
+    id: "management-goal-risk",
+    title: "判断为延期风险花钱是否合算",
+    subject: "management",
+    targets: ["management-contingency"],
+    description: "同时比较风险的预期代价和一旦发生时要支付的金额。",
+    task: "活动原有 15% 概率因运输延误额外花 4000 元。报价 300 元的保障措施可把概率降到 5%，其他不变。算有无措施的两种预期总成本和差额。再写出若措施费已付但延误仍发生，需要另备的资金，说明为何不能只按期望值留钱。",
+    aliases: ["项目风险", "预备费", "风险管理", "期望值"],
+  },
+]

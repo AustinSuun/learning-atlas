@@ -1,0 +1,40 @@
+.health-lab{
+  --health-stripes:repeating-linear-gradient(125deg,#fff 0 4px,#dbe6fa 4px 8px);
+  font-variant-numeric:tabular-nums;
+  container-type:inline-size;
+}
+.health-options{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.health-options .btn{flex:1 0 auto;font-size:14px;padding:8px 10px}
+.health-options .btn[aria-pressed=true]{color:#1e45aa;background:#e9efff;border-color:#7497ed;box-shadow:inset 0 0 0 1px #7497ed}
+.lab .health-lab .slider{grid-template-columns:6em minmax(0,1fr) 4em;margin:5px 0;gap:8px}
+.health-lab input[type=range]{min-height:36px}
+.health-lab table{
+  margin:13px 0 0;width:100%;border:1px solid #dbe5f4;border-spacing:0;border-radius:9px;
+  background:#fff;overflow:hidden;color:#324567;font-size:14px;text-align:center;
+}
+.health-lab th,.health-lab td{padding:8px 5px;text-align:center}
+.health-lab th,.health-lab tfoot{background:#f0f5fd;font-weight:600}
+.health-lab tbody :is(th,td){border-top:1px solid #e1e9f6}
+.health-pace{width:52%}
+.health-pace div{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.health-pace span{position:relative;flex:1;background:#eaf0fb;border-radius:4px}
+.health-pace b,.health-share b{display:block;background:#3c65db;border-radius:inherit;height:12px}
+.health-pace i{position:absolute;inset-block:-5px;border-left:2px dashed #14213b}
+.health-lab [data-part=true]{background:#3159c7;color:white;font-weight:650}
+.health-lab [data-rest=true],.health-share{background:var(--health-stripes);color:#153779}
+.health-share{margin-top:14px;border-radius:6px;border:1px solid #d2dff2;overflow:hidden}
+.health-share b{height:19px;border-radius:0;background:#3159c7}
+.lab .health-caption{font-size:13px;color:#536480;line-height:1.65;margin-top:9px}
+.lab .health-lab .result{margin-top:13px}
+@container (max-width:390px){
+  .health-options{gap:5px}
+  .health-options .btn{font-size:13px;padding:6px 4px;min-height:42px}
+  .lab .health-lab .slider{grid-template-columns:5em minmax(0,1fr) 3.5em;font-size:13px;gap:6px}
+  .health-lab table{font-size:13px}
+  .health-lab th,.health-lab td{padding:7px 2px}
+  .health-pace{width:42%}
+  .health-pace div{display:grid;grid-template-columns:1fr;gap:6px;margin-inline:6px}
+  .health-pace span{grid-row:2;width:100%;margin-bottom:5px}
+  .health-pace b{height:9px}
+  .health-pace i{inset-block:-3px}
+}

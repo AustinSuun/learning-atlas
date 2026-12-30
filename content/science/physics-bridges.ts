@@ -1,0 +1,58 @@
+import type { Lesson } from '../../src/model'
+
+export const physicsBridges: Lesson[] = [
+  {
+    id: 'physics-angular', subject: 'physics', stage: '高中', unit: '转动与守恒',
+    title: '从转盘上两点比较角速度和线速度', aliases: ['角速度', '线速度', '转速', '弧度每秒'], needs: ['physics-speed', 'physics-clock', 'math-radian'], minutes: 5,
+    hook: '旋转木马上，内圈和外圈的两匹马同时经过起点，为什么外圈的马跑得更快？',
+    body: '同一个刚性转盘匀速转动时，各点在同一段时间转过相同角度。角速度大小是转角的弧度数除以时间。转一圈用时 T 秒，就有 $\\omega=2\\pi/T$。\n半径为 r 的点一圈走过的弧长是 $2\\pi r$。除以相同的周期，线速度大小就是 $v=\\omega r$。用后一条式子时，角速度要用弧度每秒。',
+    example: '一个水平转台每 4 秒转一圈，角速度是 π/2 弧度每秒。离轴 0.2 米处速率约为 0.31 米/秒，离轴 0.6 米处约为 0.94 米/秒。后者的半径和速率都是前者的 3 倍。',
+    quiz: ['刚性圆盘匀速转动，甲离轴 6 厘米，乙离轴 15 厘米。乙与甲的角速度大小之比和线速度大小之比分别是多少？', '1 和 2.5', '2.5 和 1', '都是 2.5', '同一圆盘各点转过相同角度，角速度之比为 1。线速度大小之比为半径之比 15 ÷ 6 = 2.5。'],
+    refs: [['physics-high-second', '圆周运动 · 线速度和角速度'], ['physics-college', '6.1 转角与角速度', 'https://openstax.org/books/college-physics-2e/pages/6-1-rotation-angle-and-angular-velocity'], ['physics-university', '10.3 角量与线量的关系', 'https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities'], ['physics-standard-2025', '必修 2 · 曲线运动与万有引力定律（第 14 页）', 'https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/ab4e33603b33412e8602b95cf503329a.pdf#page=17']],
+  },
+  {
+    id: 'physics-gravity', subject: 'physics', stage: '高中', unit: '运动与力',
+    title: '从天体中心量距离，比较万有引力大小', aliases: ['万有引力定律', '平方反比', '引力常量', '重力加速度'], needs: ['physics-weight', 'math-power', 'math-ratio'], minutes: 5,
+    hook: '一艘飞船升到离地面一个地球半径的高度，地球对它的引力还剩地面附近的多少？',
+    body: '两个质点之间的引力大小为 $F=GMm/r^2$。G 是引力常量，M 和 m 是两个物体的质量。计算球对称天体对外部小物体的引力时，距离 r 从天体中心量起。\n离地高度是 h、地球半径是 R 时，距离就是 R + h。质量不变，距离翻倍，引力降为四分之一。讨论地面附近重力时，还常忽略地球自转的影响。',
+    example: '飞船在地面附近时距地心约为 R。升到离地 R 的高度，距地心变为 2R，地球对它的引力为原来的 1/4。若原来是 8000 牛，此处约为 2000 牛。',
+    quiz: ['一颗小卫星从离地面一个地球半径的位置移到离地面三个地球半径的位置，卫星质量不变。地球引力降为原来的多少？', '四分之一', '九分之一', '二分之一', '两处距地心分别为 2R 和 4R。距离增加到两倍，引力按距离的平方反比变成四分之一。'],
+    refs: [['physics-high-second', '万有引力与宇宙航行 · 万有引力定律'], ['physics-college', '6.5 牛顿万有引力定律', 'https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation'], ['physics-university', '13.2 地表附近的引力', 'https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface'], ['physics-standard-2025', '必修 2 · 曲线运动与万有引力定律（第 14 页）', 'https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/ab4e33603b33412e8602b95cf503329a.pdf#page=17']],
+  },
+  {
+    id: 'physics-elastic', subject: 'physics', stage: '高中', unit: '振动与波',
+    title: '从弹簧原长算出形变量和弹力方向', aliases: ['胡克定律', '劲度系数', '弹力', '弹簧原长'], needs: ['physics-force', 'physics-displacement', 'math-rate'], minutes: 5,
+    hook: '弹簧被拉到 12 厘米长，知道这个长度就能算出它拉住配重的力吗？',
+    body: '设弹簧一端固定，沿弹簧伸长方向为正。把当前长度减去无外力时的原长，得到带符号的形变量 x。在线性弹性范围内，弹簧对活动端物体的力为 $F=-kx$，其中劲度系数 k 常用牛顿每米表示。\n负号表示力的方向与形变方向相反。若弹簧被拉长，弹力向回拉。若被压短，弹力向外推。实际弹簧超出线性范围后不能照搬这个关系。',
+    example: '原长 10 厘米，当前长度 12 厘米，形变量为 +0.02 米。若 k = 150 牛/米，力为 −150 × 0.02 = −3 牛。大小是 3 牛，方向指向固定端。',
+    quiz: ['一根原长 18 厘米的理想弹簧被压缩到 15 厘米，劲度系数为 200 牛/米。它对活动端的弹力有多大，方向如何？', '6 牛，向外推', '30 牛，向外推', '6 牛，向固定端拉', '压缩量为 0.03 米，弹力大小为 200 × 0.03 = 6 牛。弹簧被压缩，倾向于恢复原长。'],
+    refs: [['physics-high-first', '相互作用——力 · 重力与弹力'], ['physics-college', '16.1 胡克定律与形变', 'https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited'], ['physics-university', '15.1 简谐运动中的回复力', 'https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion'], ['physics-standard-2025', '必修 1 · 弹力与胡克定律（第 11 页）', 'https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/ab4e33603b33412e8602b95cf503329a.pdf#page=14']],
+  },
+  {
+    id: 'physics-mechanical', subject: 'physics', stage: '高中', unit: '能量与热',
+    title: '从滑行前后的高度核对机械能是否守恒', aliases: ['机械能守恒定律', '动能和势能', '重力做功', '摩擦耗散'], needs: ['physics-kinetic', 'physics-potential', 'math-root'], minutes: 6,
+    hook: '滑板车沿下坡滑下又冲上另一侧。为什么即使不蹬地，也能在上坡时继续升高一段？',
+    body: '把小车和地球合起来研究，忽略车轮转动。仅有重力做功时，动能与重力势能之和保持不变。高度降低时重力势能减小，动能增加。上坡时这个过程反过来进行。\n从静止下降高度 h 时，令 $mgh=mv^2/2$，得到 $v=\\sqrt{2gh}$。实际运动中，阻力可能使部分机械能转化成内能，车轮转动也会分走一部分动能。',
+    example: '一辆质量 2 千克的模型小车从静止下降 1.25 米，取 g = 10 米/秒²。重力势能减少 25 焦。若都转成平动动能，则 2 × v² ÷ 2 = 25，底端速率为 5 米/秒。',
+    quiz: ['纸面模型中，小车从静止下滑，重力势能减少 60 焦，其中 15 焦转成内能，其余都转为小车的平动动能。末动能是多少？', '45 焦', '60 焦', '75 焦', '减少的重力势能由平动动能和内能的增加共同承担，所以末动能为 60 − 15 = 45 焦。'],
+    refs: [['physics-high-second', '机械能守恒定律 · 机械能守恒的条件'], ['physics-college', '7.6 能量守恒', 'https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy'], ['physics-university', '8.3 机械能与其他形式能量的转化', 'https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy'], ['physics-standard-2025', '必修 2 · 重力势能和机械能守恒定律（第 14 页）', 'https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/ab4e33603b33412e8602b95cf503329a.pdf#page=17']],
+  },
+  {
+    id: 'physics-ideal', subject: 'physics', stage: '高中', unit: '能量与热',
+    title: '用开尔文温度比较密闭气体的压强', aliases: ['理想气体', '绝对温度', '开尔文', '等容过程', '绝对压强'], needs: ['physics-temperature', 'physics-pressure', 'math-ratio'], minutes: 5,
+    hook: '一张气象记录上，气温从 10 ℃ 升到 20 ℃。同一密闭硬壳里气体的压强也会变成两倍吗？',
+    body: '一定量的理想气体在体积不变时，绝对压强与热力学温度成正比。热力学温度用开尔文表示，数值等于摄氏温度加 273.15。若只做估算，可以取 273。\n气体分子持续撞击器壁。温度升高，分子平均平动动能增大，定容时绝对压强随之增大。比较倍数要使用以真空为零点的绝对压强，并确认没有气体进出。',
+    example: '把 10 ℃ 和 20 ℃ 近似换成 283 K 和 293 K。若初始绝对压强为 100 千帕，定容后的绝对压强约为 100 × 293 ÷ 283 = 103.5 千帕。',
+    quiz: ['同样多的理想气体，体积固定。温度从 300 K 变到 330 K，初始绝对压强 90 千帕。末绝对压强是多少？', '99 千帕', '120 千帕', '81 千帕', '温度增为 330 ÷ 300 = 1.1 倍，定容时绝对压强也变为 1.1 倍，即 99 千帕。'],
+    refs: [['physics-high-modern', '气体、固体和液体 · 气体的等压变化和等容变化'], ['physics-college', '13.3 理想气体状态方程', 'https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law'], ['physics-college', '13.4 气体压强与温度的分子动理论解释', 'https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature'], ['physics-standard-2025', '选择性必修 3 · 气体实验定律与热力学第一定律（第 32 页）', 'https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/ab4e33603b33412e8602b95cf503329a.pdf#page=35']],
+  },
+  {
+    id: 'physics-internal', subject: 'physics', stage: '高中', unit: '能量与热',
+    title: '从体积变化判断气体和外界谁对谁做功', aliases: ['体积功', '内能', '压强体积图', '等压膨胀'], needs: ['physics-ideal', 'physics-work', 'physics-heat', 'math-signed'], minutes: 6,
+    hook: '气体吸收了能量，为什么有时它推动外面的物体，内部的能量却没有增加那么多？',
+    body: '内能包括物体中微粒无规则运动的动能和相互作用的势能等。热传递和做功都能改变内能。看一个无摩擦的理想活塞图，外界阻力对应恒定压强 p，活塞面积为 S，向外移动距离 d。\n气体克服外界阻力做的功为 pSd，而 Sd 是增加的体积。约定气体对外做功为正，就有 $W=p\\Delta V$。膨胀时为正，压缩时为负。刚性密闭容器体积不变时，这种功为零。',
+    example: '图中恒定外压为 100000 帕，气体体积从 0.002 立方米增到 0.0025 立方米。增加量为 0.0005 立方米，气体对外做功 100000 × 0.0005 = 50 焦。',
+    quiz: ['理想活塞图中，恒定外压为 80000 帕，气体体积从 0.003 立方米减到 0.002 立方米。约定气体对外做功为正，这次的功是多少？', '−80 焦', '80 焦', '0 焦', '末体积减去初体积为 −0.001 立方米，乘以外压得到 −80 焦。负号表示外界压缩气体做功。'],
+    refs: [['physics-high-modern', '热力学定律 · 功、热和内能的改变'], ['physics-college', '15.1 热力学第一定律', 'https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics'], ['physics-college', '15.2 热力学过程中的功与热量', 'https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes'], ['physics-standard-2025', '选择性必修 3 · 气体实验定律与热力学第一定律（第 32 页）', 'https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/ab4e33603b33412e8602b95cf503329a.pdf#page=35']],
+  },
+]

@@ -1,0 +1,81 @@
+import type { Timeline } from '../../src/model'
+
+export const timeline: Timeline[] = [
+  {
+    subject: "engineering",
+    time: "公元前 3 世纪",
+    title: "浮起来之后，船会回正吗",
+    body: "阿基米德在《论浮体》中研究排水与漂浮，还追问不同形状的浮体倾斜后能否恢复。今天分析船模，仍需分别判断浮力平衡和初稳性。",
+    lesson: "engineering-stabilityboat",
+  },
+  {
+    subject: "engineering",
+    time: "1687 年",
+    title: "给机器的运动列出受力条件",
+    body: "牛顿出版《自然哲学的数学原理》，系统阐述运动定律。工程师分析连接件、车轮或桥梁时，可以先圈定对象，把周围构件的作用画成力。",
+    lesson: "engineering-freebody",
+  },
+  {
+    subject: "engineering",
+    time: "1738 年",
+    title: "把压强和流速放进同一笔能量账",
+    body: "丹尼尔·伯努利出版《流体动力学》。沿理想流线追踪机械能，让管道的高低、压力读数和流速可以相互核对。后来还要为真实流体补上损失。",
+    lesson: "engineering-head",
+  },
+  {
+    subject: "engineering",
+    time: "1822 年",
+    title: "让墙壁里的热流可以估算",
+    body: "傅里叶出版《热的解析理论》，把温度在空间中的变化和热传导联系起来。比较不同厚度、不同材质的墙，便能从定性保温走到数量估算。",
+    lesson: "engineering-wall",
+  },
+  {
+    subject: "engineering",
+    time: "1824 年",
+    title: "追问热机究竟能有多高效",
+    body: "卡诺研究热机在冷热热源间循环做功的问题。后来用热力学第二定律和绝对温度重新表述这一思想，给出了理想热效率上限。",
+    lesson: "engineering-cycle",
+  },
+  {
+    subject: "engineering",
+    time: "1845 年",
+    title: "把多条支路写成可解的方程",
+    body: "基尔霍夫提出电路中的电流与电压关系。即使电阻无法只靠串并联化简，也能按节点和回路逐项列式、相互检查。",
+    lesson: "engineering-kcl",
+  },
+  {
+    subject: "engineering",
+    time: "1924 年",
+    title: "从检查一件产品到观察一段过程",
+    body: "休哈特提出控制图的早期方案。把测量值按时间排列，再看是否出现超出常规波动的信号，便能区分单件尺寸合格和生产过程稳定。",
+    lesson: "engineering-controlchart",
+  },
+  {
+    subject: "engineering",
+    time: "1948 年",
+    title: "用反馈共同描述调节问题",
+    body: "维纳出版《控制论》，把控制与通信放在共同框架中讨论。今天画一台风扇和一间温室的调节回路，都能问测量如何返回、偏差如何改变下一次动作。",
+    lesson: "engineering-feedback",
+  },
+  {
+    subject: "engineering",
+    time: "20 世纪后半叶",
+    title: "复杂构件可以拆成小单元求解",
+    body: "有限元方法随着计算工具发展进入结构分析。形状复杂的板、梁和桥梁也可以建立数值模型，工程判断还要检查约束、网格和实测数据。",
+    lesson: "engineering-mesh",
+  },
+  {
+    subject: "engineering",
+    time: "21 世纪",
+    title: "把资源代价追到产品使用之后",
+    body: "产品设计越来越重视从原料、制造到使用与回收的全生命周期。包装减重若让破损和补寄增加，按每次完好送达核算可能改变方案排序。",
+    lesson: "engineering-packaging",
+  },
+  {
+    subject: "engineering",
+    time: "2021 年",
+    title: "把个人信息保护写进工程要求",
+    body: "中国通过个人信息保护法，明确了处理目的、最小收集范围和必要保存期限等原则。设计客流统计时，团队需要先判断完成任务是否真的需要识别个人。",
+    lesson: "engineering-privacy",
+  },
+]

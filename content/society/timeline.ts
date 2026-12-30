@@ -1,0 +1,88 @@
+import type { Timeline } from '../../src/model'
+
+export const timeline: Timeline[] = [
+  {
+    subject: "society",
+    time: "19 世纪中叶",
+    title: "怎样系统研究迅速变化的社会",
+    body: "工业化和城市扩张改变了共同生活。孔德提出社会学的学科设想，马蒂诺等人追问怎样观察日常风俗、比较不同制度。",
+    lesson: "society-imagination",
+  },
+  {
+    subject: "society",
+    time: "19 世纪中后期",
+    title: "分工的另一面是谁掌握资源",
+    body: "马克思分析劳动、所有制与阶级关系。研究者开始系统追问，制定生产规则的人和承受规则成本的人是否相同。",
+    lesson: "society-conflict",
+  },
+  {
+    subject: "society",
+    time: "1890 年代",
+    title: "用群体资料研究个人经历",
+    body: "涂尔干把社会事实作为研究对象，用群体率的比较讨论社会联系。今天读这类研究仍要检查统计口径和群体到个人的推断。",
+    lesson: "society-units",
+  },
+  {
+    subject: "society",
+    time: "19 世纪末至 20 世纪初",
+    title: "把城市当作调查现场",
+    body: "杜波依斯在费城开展入户调查，结合统计、地图和历史材料分析居住与机会。后来芝加哥学派在城市街区发展现场研究。",
+    lesson: "society-fieldnotes",
+  },
+  {
+    subject: "society",
+    time: "20 世纪初",
+    title: "权威为什么能持续",
+    body: "韦伯从行动者承认统治正当性的不同理由入手，分析传统、个人魅力和法定规则，进而研究现代组织的科层制。",
+    lesson: "society-authority",
+  },
+  {
+    subject: "society",
+    time: "1930 年代",
+    title: "社区研究进入中国乡村",
+    body: "费孝通在开弦弓村调查家庭、生产与市场的联系。《江村经济》让读者看到，一户人的生活安排要和地方产业放在一起理解。",
+    lesson: "society-household",
+  },
+  {
+    subject: "society",
+    time: "20 世纪中叶",
+    title: "观察一次互动怎样形成秩序",
+    body: "符号互动论关心人们如何理解并回应彼此。戈夫曼等人分析日常交往中的角色呈现，细小的手势和沉默也成为可研究的材料。",
+    lesson: "society-interaction",
+  },
+  {
+    subject: "society",
+    time: "1959 年",
+    title: "把私人困扰接到公共议题",
+    body: "米尔斯在《社会学的想象力》中把个人经历、历史和社会结构放在一起讨论。面对许多人反复遇到的困难，研究者多了一种提问方式。",
+    lesson: "society-imagination",
+  },
+  {
+    subject: "society",
+    time: "1973 年",
+    title: "不常来往的人也可能带来新机会",
+    body: "格兰诺维特讨论弱关系怎样连接不同圈子。研究重心从名单上有什么人，扩展到人和人之间的联系怎样组织。",
+    lesson: "society-weak-ties",
+  },
+  {
+    subject: "society",
+    time: "20 世纪后期以来",
+    title: "效果要与哪个世界比较",
+    body: "潜在结果框架和准实验方法的发展让项目评价更明确地追问，没有干预时会发生什么。随机分配、断点与双重差分分别寻求可辩护的比较。",
+    lesson: "society-counterfactual",
+  },
+  {
+    subject: "society",
+    time: "2003 年起",
+    title: "用可比问题记录中国社会变迁",
+    body: "中国综合社会调查启动，研究者在多期调查中收集个人、家庭和社会关系等资料。对比同一问题的历年分布之前，必须核对问卷与抽样方案。",
+    lesson: "society-panel",
+  },
+  {
+    subject: "society",
+    time: "2020 年",
+    title: "在同一个时点统计人口",
+    body: "第七次全国人口普查以 2020 年 11 月 1 日零时为标准时点。短表、抽样长表和分地区汇总让不同人口问题有了清楚的查表入口。",
+    lesson: "society-census",
+  },
+]

@@ -1,0 +1,103 @@
+import type { Goal, Lesson } from '../../src/model'
+
+export const observations: Lesson[] = [
+  {
+    id: 'physics-paper-flight', subject: 'physics', stage: '小学', grade: [3, 4], unit: '观察与测量',
+    title: '用两张纸比较形状对下落的影响', aliases: ['小实验', '空气阻力', '纸团', '公平比较'], needs: ['physics-fair-test'], minutes: 6,
+    hook: '同一张纸团起来后，重量几乎没变，落到桌面却可能快很多。怎么亲手查一查？',
+    body: '请大人陪同，坐在桌边准备两张同样大小的纸。一张摊平，另一张团成球。关掉附近的风扇，把两张纸的最低处放到离桌面差不多一样高，同时松手。不要往下扔。换手再做，连续记 5 次。\n在纸上画三栏，分别写纸团先到、平纸先到、分不清。平纸落下时往往更容易受到空气阻碍。朝向或松手时刻变化，都可能让个别结果不同。',
+    example: '一次记录是纸团、纸团、分不清、纸团、纸团。五次中有四次看见纸团先到。把分不清的那次也留下，结论写成“这组试验里纸团通常先落到桌面”。',
+    quiz: ['两手同时松开同样大的平纸和纸团，比谁先落到桌面。要检查左右手的影响，哪种改动最有帮助？', '交换左右手，纸张和起始高度保持相同', '把平纸换成硬币', '用力向下扔纸团', '交换左右手能帮助发现两只手松开的时机是否有偏差。换材料或用力投掷都会引入别的差异。'],
+    refs: [['physics-science-standard', '四、课程内容 · 物质的运动与相互作用（第 34 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=41'], ['physics-college', '5.2 空气阻力与物体形状', 'https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces']],
+  },
+  {
+    id: 'physics-pitch', subject: 'physics', stage: '小学', grade: [3, 4], unit: '光与声音',
+    title: '改变软尺伸出的长度，听音调怎样变', aliases: ['声音实验', '振动快慢', '塑料尺', '音高'], needs: ['physics-sound', 'physics-measure'], minutes: 6,
+    hook: '同一把有弹性的软塑料尺，为什么能发出高低不同的声音？',
+    body: '请大人陪同，使用完好、有弹性的塑料尺。先让尺子伸出桌沿约 12 厘米，一手压住桌上的部分，另一手指轻轻向下拨动尺尖再放开，脸离尺子远些。改成伸出约 7 厘米，用相近力度再听一次。若尺子硬脆，就只看例题记录。\n在两行表里分别记伸出长度、振动看起来快慢和声音高低。其他条件相近时，伸出部分较短，往往振动更快，音调更高。不要用声音响不响代替音调高不高。',
+    example: '小青在表中记了“12 厘米，声音低”和“7 厘米，声音高”。第二次虽然拨得更轻，听起来较小声，却更尖。小声说的是响度，高低说的是音调。',
+    quiz: ['要检查伸出长度对音调的影响，两次应当尽量保持什么一样？', '同一把尺子和相近的拨动力度', '伸出长度一样，换两把不同材料的尺子', '一次用尺子，一次用鼓', '只有伸出长度是主动改变的条件，才方便比较声音高低与长度的关系。'],
+    refs: [['physics-science-standard', '四、课程内容 · 物质的运动与相互作用（第 34 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=41'], ['physics-college', '17.2 声音的频率与波长', 'https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength'], ['physics-eight-first', '声现象 · 声音的特性']],
+  },
+  {
+    id: 'chemistry-drop', subject: 'chemistry', stage: '小学', grade: [1, 2], unit: '身边的材料',
+    title: '用两滴清水比较纸巾和塑料片', aliases: ['吸水小实验', '材料观察', '水滴'], needs: ['chemistry-material'], minutes: 5,
+    hook: '同一滴水到了纸巾上和塑料片上，会留下同样的痕迹吗？',
+    body: '请大人给一个浅盘、一小张纸巾和一片干净的塑料盖。把它们并排放进盘里，用同一把小勺各滴一滴大小相近的清水。一起慢慢数到十，画下两边的水滴或湿痕。\n请大人拿起材料，看看背面湿了没有。水在表面摊开和水进入材料里面是两件事。结束后擦干桌面和小手。',
+    example: '小禾画出纸巾上的一块湿痕和塑料盖上的一颗水珠。纸巾背面也湿了，塑料盖背面仍干。可以说这张纸巾更容易把水吸进去。',
+    quiz: ['水在一片材料表面铺开了。要知道有没有透到另一面，还应看哪里？', '翻过来看看背面', '数一数桌子有几条腿', '只看水滴的颜色', '水可以沿表面铺开。检查背面，能多得到一条关于水有没有穿过材料的线索。'],
+    refs: [['physics-science-standard', '四、课程内容 · 物质的结构与性质（第 19 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=26'], ['physics-college', '11.8 水的附着与毛细现象', 'https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action']],
+  },
+  {
+    id: 'chemistry-wash', subject: 'chemistry', stage: '小学', grade: [3, 4], unit: '物质分类与分离',
+    title: '用两杯糖水记录搅拌改变了什么', aliases: ['溶解快慢', '搅拌', '科学探究记录'], needs: ['chemistry-solution', 'physics-fair-test'], minutes: 6,
+    hook: '搅动一杯糖水，杯底的糖粒更快看不见了。能说这杯水最后能溶更多糖吗？',
+    body: '请大人准备两只相同的透明杯，倒入等量常温清水，各放同样一小撮白糖。只轻轻搅动甲杯，乙杯静放。隔相同时间从侧面观察，记下“颗粒多、少、看不见”。实验用水不喝，结束后清理桌面。\n比较相同时间里颗粒减少得多快。搅动能让糖粒周围的水更快换开。这一比较只观察了速度，不能测出每杯在这个温度下最多能溶多少糖。',
+    example: '假设 30 秒时甲已看不见糖粒，乙还有几粒。2 分钟时两杯都看不见。两次记录放在一起，既支持甲较快，也说明不能把最后的结果说成甲一定溶进了更多糖。',
+    quiz: ['两杯同温、等量的水各放同样多的糖。甲杯轻轻搅拌，乙杯静放。甲更早看不见杯底的糖粒。哪句最贴近记录？', '在这次比较中，搅拌那杯溶解得较快', '甲的水最多能溶的糖一定多一倍', '乙杯的糖永远不能溶解', '观察到的是时间差。两杯都没有用来测最大溶解量，也没有证据说乙永远不会溶解。'],
+    refs: [['physics-science-standard', '四、课程内容 · 物质的变化与化学反应（第 28 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=35'], ['chemistry-open', '11.1 溶解过程', 'https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process'], ['chemistry-open', '11.3 溶解度', 'https://openstax.org/books/chemistry-2e/pages/11-3-solubility']],
+  },
+  {
+    id: 'biology-leaf-record', subject: 'biology', stage: '小学', grade: [1, 2], unit: '认识生命',
+    title: '画两片叶子，让同伴按图找回来', aliases: ['自然笔记', '叶片观察', '校园植物'], needs: ['biology-parts'], minutes: 6,
+    hook: '一张不写名字的叶子画，能让同伴找到你画的那片叶子吗？',
+    body: '在大人陪伴下，选一张能同时看清两三片叶子的照片，也可以站在安全的步道上看。只观察，不采摘。选其中一片，先画外边一圈，再加一条最粗的叶脉，最后画出边缘最特别的地方。\n把画交给同伴，请他指出你选的叶子。若猜错了，问他哪里看不出来，再补一处真实细节，试一次。',
+    example: '两片叶子都像小船，小安只画了外形，伙伴没猜中。他发现左边那片的边缘有小齿，右边那片很平滑。补上小齿后，伙伴找到了左边那片。',
+    quiz: ['伙伴说两片叶子都差不多大，光看大小认不出。下一步怎么做？', '再找叶脉或叶边不同的地方画上', '随便替一片加上红点', '把两片都画得更大就行', '要能认出来，新画的地方既要真的存在，又要能把两片叶子分开。'],
+    refs: [['physics-science-standard', '四、课程内容 · 生命系统的构成层次（第 48 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=55'], ['biology-open', '30.4 叶形、叶缘和叶脉', 'https://openstax.org/books/biology-2e/pages/30-4-leaves']],
+  },
+  {
+    id: 'biology-patch', subject: 'biology', stage: '小学', grade: [5, 6], unit: '生态关系',
+    title: '用纸框估算照片里草地占了多少', aliases: ['样方', '植被覆盖率', '方格法', '生态观察'], needs: ['biology-ecosystem', 'math-fraction'], minutes: 6,
+    hook: '两张草地照片，一张草更高，一张草铺得更满。怎么把“铺得满”变成能比较的数？',
+    body: '选两张从上方拍摄、范围相近的照片。用一张透明片或在照片副本上画 4 行 4 列的相同网格。约定只看每个小格的中心，中心落在草叶上就记 1 个点。统计后写成“有草的点数除以总点数”。\n两张图都按同一个规则计数。这样估计的是从上方看草覆盖的地面比例。它不能直接告诉我们草有多高、共有几株，也不能用一张照片代表整座公园。',
+    example: '两张图各有 16 个点。甲有 12 点落在草叶上，估计约 3/4。乙有 8 点，约 1/2。即使乙的草更高，甲的地面也可能被盖得更满。',
+    quiz: ['第二次把网格加密到 36 个点，有 27 点落在草叶上。和原来 16 点中的 12 点相比，估计比例怎样？', '相同，都是四分之三', '一定更多，因为 27 大于 12', '一定更少，因为格子变小', '比较前先除以各自的总点数。27/36 与 12/16 都约成 3/4。'],
+    refs: [['physics-science-standard', '四、课程内容 · 生物与环境的相互关系（第 61 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=68'], ['biology-concepts', '19.1 样方与种群调查', 'https://openstax.org/books/concepts-biology/pages/19-1-population-demographics-and-dynamics'], ['biology-open', '45.1 估计生物分布与数量', 'https://openstax.org/books/biology-2e/pages/45-1-population-demography']],
+  },
+  {
+    id: 'earth-window-wind', subject: 'earth', stage: '小学', grade: [3, 4], unit: '看天与辨向',
+    title: '用同一面旗子记录三个时刻的风向', aliases: ['风向观测', '天气日记', '自然观察'], needs: ['earth-wind-direction', 'earth-diary'], minutes: 5,
+    hook: '学校的旗子一会儿飘向左边，一会儿又垂下来，今天的风能只写一个方向吗？',
+    body: '请大人从室内或安全位置指出一面能看清的旗子，先用地图确认旗杆附近的方向。不靠近窗沿，不在风雨中外出。用三个时刻的画面练习，也可以用下方的记录。每次写下时间、旗尾朝向，再把方向反过来记风的来向。\n若旗子垂下或一直摆动，就写“方向不清”。建筑物可能改变附近的风，只把结果说成这个位置、这个时刻的观察。',
+    example: '9 时旗尾向东，记西风。12 时旗子垂下，方向不清。15 时旗尾向南，记北风。三行放在一起，比“今天吹西风”更符合这些记录。',
+    quiz: ['一次观察里旗尾稳定指向西北，应在“风从哪来”一栏写什么？', '东南', '西北', '正北', '飘带或旗尾指向风吹去的方向。西北的反方向是东南。'],
+    refs: [['physics-science-standard', '四、课程内容 · 地球系统（第 78 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=85'], ['earth-hko', '自动气象站的常规观测仪器', 'https://www.hko.gov.hk/sc/education/meteorological-instruments/automatic-weather-stations/00454-conventional-instruments-installed-at-an-automatic-weather-station-in-hong-kong.html']],
+  },
+  {
+    id: 'earth-shadow-log', subject: 'earth', stage: '小学', grade: [5, 6], unit: '地球与月球',
+    title: '给同一根杆做一张影长变化表', aliases: ['日影观测', '太阳高度观察', '测量记录'], needs: ['earth-shadow', 'math-chart'], minutes: 6,
+    hook: '影子在中午到底有多短？用三次记录能把最短时刻精确到一分钟吗？',
+    body: '在老师安排的安全平地，用同一根已经固定的竖杆，也可用老师提供的三张带尺照片。只看地上的影子，不能直视太阳。分别记上午、当地正午附近、下午的时刻，量杆脚到影尖的长度，单位统一为厘米。\n把时刻写在横轴，影长标在纵轴。看不清影尖时标记缺测，不能记成零。若想找最短的时刻，在短影附近增加几次记录。',
+    example: '记录为 9 时 92 厘米、12 时 43 厘米、15 时 76 厘米。图上中间的点最低。准确说法是“这三次中 12 时最短”。还不知道 12 时 20 分会不会更短。',
+    quiz: ['若 12 时云挡住阳光、影尖看不清，这一格应怎样处理？', '写“看不清”，不参加最短影长比较', '填 0 厘米', '填上一天 12 时的长度', '缺少读数不等于长度是零。昨天的天气和太阳位置也未必与今天完全相同。'],
+    refs: [['physics-science-standard', '四、课程内容 · 宇宙中的地球（第 72 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582355009892.pdf#page=79'], ['earth-astronomy', '4.2 太阳高度和季节', 'https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons'], ['earth-middle-standard', '四、课程内容 · 地理工具与地理实践 · 地图及地理实践（第 20 页起）', 'https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582354066450.pdf#page=27']],
+  },
+]
+
+export const observationGoals: Goal[] = [
+  {
+    id: 'physics-goal-paper', subject: 'physics', title: '用五次落纸记录检验自己的猜想',
+    targets: ['physics-paper-flight'],
+    description: '在桌面上只改变纸的形状，练习同时释放、换手复查和保留模糊记录。',
+    task: '交一张五行小表，每行写下哪张纸在左手、哪张纸先到或是否分不清。最后用“五次里有几次”报告结果，另写一个可能影响比较的条件。',
+  },
+  {
+    id: 'chemistry-goal-drop', subject: 'chemistry', title: '给两种材料做一张吸水观察卡',
+    targets: ['chemistry-drop'],
+    description: '用相近的两滴清水，比较材料正面和背面留下的痕迹。',
+    task: '把纸分成四格，分别画纸巾和塑料片的正反面。用一句话告诉大人哪种更适合擦水，再指着画里的一个细节解释。',
+  },
+  {
+    id: 'biology-goal-leaf', subject: 'biology', title: '画一张同伴能认出的叶子卡片',
+    targets: ['biology-leaf-record'],
+    description: '练习按真实外形和叶脉记录细节，并听取别人的辨认结果。',
+    task: '用同一张照片完成一次画、猜、补画。保留第一张图和第二张图，指出新增了哪一个细节，为什么它有助于辨认。',
+  },
+  {
+    id: 'earth-goal-shadow-log', subject: 'earth', title: '用一张影长图说明太阳高度的变化',
+    targets: ['earth-shadow-log'],
+    description: '从三次地面影长观测过渡到折线图，区分已知最短与全天最短。',
+    task: '画一张含时间、厘米单位和三个测量点的图，圈出已测最短值。给出下一次应补测的时段和理由。可以直接使用课程中的照片记录数据。',
+  },
+]

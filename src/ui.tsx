@@ -1,0 +1,126 @@
+import {useEffect, useRef, useState} from 'react'
+import type {CSSProperties, ReactNode} from 'react'
+import { ArrowRight, Bookmark, Check, ChevronRight, Clock3, Compass, Route, Search, X } from 'lucide-react'
+import type {Subject, Stage} from './model'
+import {areas} from './subjects'
+import {gradeLabel} from './ages'
+import {school, starters} from './core'
+import { link, planLink } from './route'
+import { useStudy } from './progress'
+import type {End} from './graph'
+import {studyTime} from './graph'
+import {searchIndex} from './search'
+import {readText} from './reader'
+
+export function tint(color:string):CSSProperties {return {'--accent':color} as CSSProperties}
+export function Mark({id,size=18}:{id:Subject,size?:number}) {
+  const {icon:Icon,color}=areas[id]
+  return <span className="subject-mark" style={tint(color)}><Icon size={size} strokeWidth={2}/></span>
+}
+export function Popup({title,children,onClose,extra=''}:{title:string,children:ReactNode,onClose:()=>void,extra?:string}) {
+  const ref=useRef<HTMLDialogElement>(null)
+  useEffect(()=>{
+    const d=ref.current!
+    const prior=document.activeElement as HTMLElement
+    d.showModal()
+    d.querySelector('input')?.focus()
+    return ()=>{d.close();prior?.focus?.({preventScroll:true})}
+  },[])
+  return <dialog aria-label={title} className={'popup '+extra} ref={ref} onCancel={onClose}
+    onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
+    <div className="dialog-inner">
+      <div className="popup-head"><h2>{title}</h2><button aria-label="关闭" className="icon" onClick={onClose}><X size={19}/></button></div>
+      {children}
+    </div>
+  </dialog>
+}
+export const stageColors:Record<Stage,string>={
+  幼儿园:'#e58b27',小学:'#179979',初中:'#3374dc',高中:'#8058cf',大学:'#d26455'
+}
+export function Save({id,small=false}:{id:string,small?:boolean}){
+  const {data,save}=useStudy()
+  const saved=data.saved.includes(id)
+  const text=saved?'取消收藏':'收藏路径'
+  return <button type="button" aria-label={text} title={text} aria-pressed={saved} onClick={()=>save(id)} className={(small?'icon':'btn outline')+(saved?' saved':'')}><Bookmark fill={saved?'currentColor':'none'} size={17}/>{!small&&(saved?'已收藏':'收藏路径')}</button>
+}
+export function Row({item,desc=false}:{item:End,desc?:boolean}){
+  const {plan:getPlan}=useStudy()
+  const isGoal='targets' in item
+  const plan=getPlan(item)
+  const text=isGoal?item.description:item.hook
+  return <a href={planLink(item.id)} className="result-row">
+    <Mark id={item.subject}/>
+    <span className="grow">
+      <strong>{item.title}</strong>
+      <small>{isGoal&&item.major?item.major.name:areas[item.subject].name} · {isGoal?item.major?'本科入门任务':'目标路径':gradeLabel(item)+' · '+item.unit}</small>
+      {desc&&text&&<span className="desc">{text}</span>}
+    </span>
+    {!plan.minutes?<span className="ok"><Check size={16}/> 已会</span>:<span className="quiet">{isGoal?plan.pending.length+' 个知识点':item.minutes+' 分钟'}</span>}
+    <ChevronRight size={17}/>
+  </a>
+}
+
+let find: ReturnType<typeof searchIndex>
+let fullText=false
+export function SearchBox({value,onClose}:{value:string,onClose:()=>void}){
+  const [q,setQ]=useState(value)
+  const [active,setActive]=useState(0)
+  const [limit,more]=useState(30)
+  const [quick,update]=useState(!fullText)
+  const list=useRef<HTMLDivElement>(null)
+  if(!find)find=searchIndex([...school.ends.values()])
+  useEffect(()=>{
+    if(fullText){update(false);return}
+    let live=true
+    readText().then(corpus=>{
+      if(!fullText){
+        find=searchIndex([...school.ends.values()],corpus)
+        fullText=true
+      }
+      if(live)update(false)
+    }).catch(()=>{})
+    return ()=>{live=false}
+  },[])
+  const initial=!q.trim()
+  const results=initial?starters:find(q)
+  function choose(item:End){
+    onClose()
+    window.location.hash=planLink(item.id)
+  }
+  return <Popup title="查找学习目标或知识点" onClose={onClose} extra="find">
+    <div className="query">
+      <Search size={22}/>
+      <input placeholder="搜索目标、学科或知识点" aria-label="搜索目标、学科或知识点" autoComplete="off" value={q} onChange={e=>{setQ(e.target.value);setActive(0);more(30);list.current?.scrollTo(0,0)}}
+        onKeyDown={e=>{
+          if(e.key==='Enter'&&!e.nativeEvent.isComposing&&results[active])choose(results[active])
+          if(['ArrowUp','ArrowDown'].includes(e.key)&&results.length){
+            e.preventDefault()
+            const pos=Math.min(Math.min(limit,results.length)-1,Math.max(0,active+(e.key==='ArrowUp'?-1:1)))
+            setActive(pos);list.current?.querySelectorAll('a')[pos]?.scrollIntoView({block:'nearest'})
+          }
+        }}/>
+      {q&&<button aria-label="清空关键词" className="icon" onClick={()=>{setQ('');setActive(0);list.current?.parentElement?.querySelector('input')?.focus()}}><X size={18}/></button>}
+    </div>
+    <p className="tiny" aria-live="polite">{initial?'试试这些问题':results.length+' 个相关结果'+(quick?' · 当前匹配标题、目标与关键词':'')}</p>
+    <div className="search-results" ref={list}>
+      {results.slice(0,limit).map((end,i)=><div key={end.id} className={i===active?'highlight':''} onClick={onClose} onMouseMove={()=>setActive(i)}>
+        <Row item={end}/>
+      </div>)}
+      {limit<results.length&&<button className="btn ghost wide" onClick={()=>more(limit+30)}>显示更多</button>}
+      {results.length===0&&<Empty title="还没找到合适的路径" text="试试更短的词，比如「向量」「电路」或「阅读」。"><a className="btn soft" href={link('goals')} onClick={onClose}>浏览学习目标 <ArrowRight size={16}/></a></Empty>}
+    </div>
+    <div className="find-hint">↑ ↓ 选择　 ↵ 打开路径　 Esc 关闭</div>
+  </Popup>
+}
+export function GoalCard({item}:{item:End}){
+  const {plan}=useStudy()
+  const p=plan(item)
+  return <article className="goal-card" style={tint(areas[item.subject].color)}>
+    <div className="flex"><span className="subject-line"><Mark id={item.subject}/>{'major' in item&&item.major?item.major.name:areas[item.subject].name}</span><Save id={item.id} small/></div>
+    <a href={planLink(item.id)}><h3>{item.title}</h3><p>{'targets' in item?item.description:item.hook}</p></a>
+    <div className="flex"><span className="muted inline"><Route size={15}/>{p.pending.length} 步<span className="dot"/><Clock3 size={14}/>{studyTime(p.minutes)}</span><ArrowRight size={18}/></div>
+  </article>
+}
+export function Empty({title,text,children}:{title:string,text:string,children?:ReactNode}) {
+  return <div className="empty"><Compass size={34} color="#8798bf"/><h3>{title}</h3><p>{text}</p>{children}</div>
+}

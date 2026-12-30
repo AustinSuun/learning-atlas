@@ -1,0 +1,36 @@
+{
+  "name": "learning-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "超省学习通 · 在线学校与开放学习地图",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run check && vite build",
+    "check": "tsc --noEmit && npm run test && tsx tools/quiz-order.ts --strict",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "publish:pages": "npm run build && node tools/publish-pages.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "katex": "^0.19.5",
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.18",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6"
+  }
+}

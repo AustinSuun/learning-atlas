@@ -1,0 +1,28 @@
+.history-lab{container-type:inline-size;font-variant-numeric:tabular-nums}
+.history-head,.history-line,.history-choices{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.history-head{justify-content:space-between;margin-top:6px;color:#26488b;font-size:14px}
+.history-lab button{min-height:44px}
+.history-lab button:focus-visible{outline:3px solid #3159e9;outline-offset:2px}
+.history-records,.history-years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.history-records,.history-years,.history-choices{margin-top:12px}
+.history-lab button[aria-pressed]{min-width:0;padding:10px 13px;text-align:left;border:1px solid #cbd8ed;background:#fff;border-radius:9px;color:#304461;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.history-lab button[aria-pressed]:hover{border-color:#7898ed}
+.history-lab button[aria-pressed=true]{background:#e9f0ff;box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue);color:#1e409a}
+.history-records strong{display:block;color:#244890;margin-bottom:3px}
+.history-lab .history-records button{display:flex;flex-direction:column}
+.history-choices button{flex:1 1 auto}
+.history-lab .history-choices button{text-align:center}
+.history-note{font-size:14px;color:#50627e}
+.history-hint,.history-line{padding:10px 13px;border-radius:8px}
+.history-hint{background:#fff3df;color:#804510}
+.history-line{background:#edf2fc;color:#1e3870;font-size:14px}
+.history-line span{white-space:nowrap}
+.history-lab .history-years button{display:flex;align-items:center;gap:9px}
+.history-years span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#edf2fc;color:#364d7d;flex:none;font-size:13px;font-weight:600}
+.history-years [aria-pressed=true] span{background:#3159e9;color:white}
+@container (max-width:415px){
+  .history-records,.history-choices{display:grid;grid-template-columns:minmax(0,1fr)}
+  .history-lab .history-years button{flex-direction:column;justify-content:center;gap:4px;padding:8px 3px}
+  .history-lab .buttons .btn{flex:1;padding-inline:6px}
+  .history-line{gap:4px 8px}
+}

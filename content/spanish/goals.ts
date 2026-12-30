@@ -1,0 +1,58 @@
+import type { Goal } from '../../src/model'
+
+export const goals: Goal[] = [
+  {
+    id: "spanish-goal-hello",
+    title: "与西语交流生完成初次见面",
+    subject: "spanish",
+    targets: ["spanish-age", "spanish-question", "spanish-like"],
+    description: "说出身份和年龄，问清学习地点，再找一种共同爱好。",
+    task: "你扮演一名十六岁的学生，来自北京，现在在马德里。写三句介绍，区分出身和此刻位置。再问同龄朋友在哪儿学习、喜不喜欢运动。最后检查倒问号、重音和 gustan 的单复数。",
+    aliases: ["西班牙语入门", "自我介绍", "交朋友"],
+  },
+  {
+    id: "spanish-goal-bag",
+    title: "用西语帮同伴找回书包",
+    subject: "spanish",
+    targets: ["spanish-point", "spanish-mine", "spanish-compare"],
+    description: "按距离、物主和颜色分辨失物，再比较两件物品。",
+    task: "桌上放着两个书包和几本笔记本。用西语分别写“这个红书包”“那些笔记本”“你的笔记本”。再用 Esta mochila 和 esa mochila 比较两个书包的价格，说出哪一个更贵。检查指示词、形容词和物主词。",
+    aliases: ["西语失物招领", "文具", "形容词"],
+  },
+  {
+    id: "spanish-goal-visit",
+    title: "和同伴约好参观并回顾行程",
+    subject: "spanish",
+    targets: ["spanish-hour", "spanish-route", "spanish-past"],
+    description: "读准约定时间，提出计划，事后用一句话回顾。",
+    task: "读 Visita a la una y media. 用中文确认时间，再用西语写“我们打算参观博物馆”“我穿过公园去拍照”。第二天补写“昨天我参观了博物馆”，检查 ir 后的 a、路线和目的介词以及过去式的重音。",
+    aliases: ["西语出游", "约时间", "参观", "日记"],
+  },
+  {
+    id: "spanish-goal-mail",
+    title: "读懂社团邮件并回复报名意向",
+    subject: "spanish",
+    targets: ["spanish-pair", "spanish-relative", "spanish-venue", "spanish-condition"],
+    description: "确认举办地、收件对象和报名条件，区别意向与承诺。",
+    task: "读邮件 La reunión es en la sala 2. Los socios que pagan hoy reciben las fotos. Si tuviera tiempo, participaría. 用中文写出会议地点、哪些会员能收到照片、写信人是否已承诺参加。最后将 Les envío las fotos a los socios. 改写成双代词短句。",
+    aliases: ["大学西班牙语", "邮件", "活动通知", "条件句"],
+  },
+  {
+    id: "spanish-goal-menu",
+    title: "给西语餐桌做三张拼读卡",
+    subject: "spanish",
+    targets: ["spanish-spell", "spanish-stress"],
+    description: "用 c 与 qu 拼出同一个辅音，再用重读规则标注点单时应突出的音节。",
+    task: "把可可 cacao、奶酪 queso 和咖啡 café 做成三张卡。先填 ___acao、___eso、___afé 的开头，每空用 c 或 qu。再按 ca-ca-o、que-so、ca-fé 给每张卡圈出重读音节。向同伴解释哪张卡的 u 不发音、哪张有显式重音，读出的三个词开头都应是 /k/。",
+    aliases: ["西语拼读", "菜单", "重音", "字母组合"],
+  },
+  {
+    id: "spanish-goal-posters",
+    title: "校对西语失物招领和寻人公告",
+    subject: "spanish",
+    targets: ["spanish-impersonal"],
+    description: "从介词与名词角色判断 se 后面的动词该用单数还是复数。",
+    task: "待校稿写 Se busca dos mochilas. Se buscan a los propietarios. 已知 buscar 是寻找，dos mochilas 指两个书包，los propietarios 指这些物主。保留第二句中的 a，改正两处变位。将公告译成中文，再解释为什么物品和人都不止一个，动词却应选不同的数。",
+    aliases: ["西语公告", "自复被动", "无人称", "a personal"],
+  },
+]
