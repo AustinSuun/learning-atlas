@@ -167,7 +167,7 @@ export const language: Lesson[] = [
       ["cs-dl", "3.1 softmax 回归", "https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html"],
       ["cs-hep-nlp", "4.1.2 常见激活函数"],
     ],
-    aliases: ["softmax", "归一化", "logits", "分数"],
+    aliases: ["softmax", "归一化", "logits", "候选分数", "模型得分"],
   },
   {
     id: "cs-temperature",

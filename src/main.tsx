@@ -75,7 +75,8 @@ function App(){
         <p>在「设定起点」里可以从熟悉的学段开始，或者只学目标。去<a className="guide-link" href={link('labs')} onClick={()=>showGuide(false)}>动手课</a>按年级选活动，学前请大人陪同。设备有本机普通话语音时，部分课文和题目可以点按朗读。</p>
         <p>先做基础自测，再换个情境试试。可以自己填数、画图或写下思路。系统只核对数字或选项，思路和笔迹留在本页。卡住时可以要提示、补前置知识，或复制问题去问常用的 AI。</p>
         <h3>和孩子聊一句</h3>
-        <p>打开<a className="guide-link" href={link('me','family')} onClick={()=>showGuide(false)}>家长陪学</a>，看看这一课能问什么、听孩子怎么讲。点「一起动手」可在陪学页试做，不改变学习记录。也可以在<a className="guide-link" href={link('me','family',{try:'psychology-help'})} onClick={()=>showGuide(false)}>亲子活动</a>里一起贴画、讲故事，随时暂停或交换角色。</p>
+        <p>打开<a className="guide-link" href={link('me','family')} onClick={()=>showGuide(false)}>家长陪学</a>，看看这一课能问什么、听孩子怎么讲。也可以<a className="guide-link" href={link('me','family',{choose:'1'})} onClick={()=>showGuide(false)}>找课试做</a>，先读例子、试试不同答案，看看怎样提示。这里不改变学习记录。</p>
+        <p>在<a className="guide-link" href={link('me','family',{try:'psychology-help'})} onClick={()=>showGuide(false)}>亲子活动</a>里可以一起贴画、讲故事，随时暂停或交换角色。</p>
         <h3>带走学习记录</h3>
         <p>进度、最近的练习结果、主动保存的挑战草稿和陪学小记都留在当前浏览器里。共用浏览器的人能看到这些内容。换设备或清除数据前，可到「我的学习」导出备份。分享路径链接不会带上个人记录。</p>
         <a className="btn primary" href={link('goals')} onClick={()=>showGuide(false)}>浏览学习路径</a>

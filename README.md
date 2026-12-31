@@ -48,9 +48,13 @@
 
 [家长陪学](https://austinsuun.github.io/learning-atlas/#/me/family)区分打开课程、自己标记已会、答对、看提示和重试。也可以在这里练习如何接话，或手动记下一个有意思的发现。大学课堂提供同伴讨论问题。图中为测试用的示例记录。
 
-有动手课时，点「一起动手」可以在陪学页先试一遍。这里不计分，不修改课程进度。试试[一起贴画](https://austinsuun.github.io/learning-atlas/#/me/family?try=psychology-help)，先问要不要帮忙，听到“我自己来”就松手。也可以[轮流讲故事](https://austinsuun.github.io/learning-atlas/#/me/family?try=education-question-map)，讲完一遍再少看一句提示。7 个小学亲子活动都能交换角色或暂停。关闭、刷新或换活动后从头开始。「复制活动链接」只带活动编号。
-
 ![先倾听再提问的家长陪学页](docs/images/family.png)
+
+想提前熟悉孩子明天要学的课，可以去[找课试做](https://austinsuun.github.io/learning-atlas/#/me/family?choose=1)。按年级和学科筛选，也能直接搜“五年级分数”或“初二物理”。每节课都能预览。这里没有分数，答题和操作不写入课堂记录。
+
+例如孩子把半张纸和四分之一张纸加成了六分之二。打开[分数陪学试做](https://austinsuun.github.io/learning-atlas/#/me/family?try=math-fraction-sum)，在「试做两题」里选 2/6，先看看怎样引导孩子检查结果。切到「讲解与提问」，把一张纸分成两半再拼起来，听听孩子怎么解释。回到「动手试试」，用相同的刻度量一量。来回切换会保留这次试做，关闭或刷新后重新开始。
+
+陪得有点着急时，也可以试试[一起贴画](https://austinsuun.github.io/learning-atlas/#/me/family?try=psychology-help)，先问要不要帮忙，听到“我自己来”就松手。或者[轮流讲故事](https://austinsuun.github.io/learning-atlas/#/me/family?try=education-question-map)，讲完一遍再少看一句提示。7 个小学亲子活动都能交换角色或暂停。换活动后重新开始。复制的试做链接只带课号。
 
 ## 目前能学什么
 
@@ -93,9 +97,16 @@ npx playwright install chromium
 npm run test:e2e
 npm run check:pages
 npm run check:practice
+npm run check:family
 ```
 
-构建包含类型检查、课程内容校验、路径剪枝测试、公式解析、图布局检查和题目乱序筛查。端到端测试使用已构建的 dist，覆盖桌面和手机的年级搜索、科技树首屏视野、滚轮与双指缩放、折叠和全屏后的位置恢复、跳过已会、挑战草稿、学习记录导出与恢复。还会逐节打开动手课，实际加载组件并验证重置和窄屏布局。`npm run check:pages` 会启动临时本地预览，逐科检查三种宽度下的卡片，再以 320 像素的视口逐一打开短课与目标挑战。`npm run check:practice` 逐课打开两轮练习，依次尝试两种错法和正确解法，按题目原文比对每段反馈。两个检查都只操作临时浏览器。安装系统 Edge 的 Windows 机器可直接使用 Edge。设置环境变量 `ATLAS_URL` 可以测试已部署的网站，网址保留末尾斜杠。
+构建包含类型检查、课程内容校验、路径剪枝测试、公式解析、图布局检查和题目乱序筛查。端到端测试使用已构建的 dist，覆盖桌面和手机的年级搜索、科技树首屏视野、滚轮与双指缩放、折叠和全屏后的位置恢复、跳过已会、挑战草稿、学习记录导出与恢复。还会逐节打开动手课，实际加载组件并验证重置和窄屏布局。
+
+- `npm run check:pages` 逐科检查三种宽度下的卡片，再以 320 像素的视口逐一打开短课与目标挑战。
+- `npm run check:practice` 逐课打开两轮练习，依次尝试两种错法和正确解法，按题目原文比对每段反馈。
+- `npm run check:family` 从家长的入口复查每一课的提问、观察建议、讲解和两道练习，验证试做不修改学习记录。
+
+这些检查只操作临时浏览器。安装系统 Edge 的 Windows 机器可直接使用 Edge。设置环境变量 `ATLAS_URL` 后运行 `npm run test:e2e` 可以测试已部署的网站，网址保留末尾斜杠。
 
 ## 扩充课程
 

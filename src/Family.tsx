@@ -1,5 +1,5 @@
-import {useState} from 'react'
-import {ArrowLeft,ArrowRight,BookOpenCheck,ChevronDown,ChevronRight,HeartHandshake,LockKeyhole,MessagesSquare,MessageCircleHeart,History,NotebookPen,Trash2} from 'lucide-react'
+import {Activity,useState} from 'react'
+import {ArrowLeft,ArrowRight,BookOpenCheck,ChevronDown,ChevronRight,HeartHandshake,LockKeyhole,MessagesSquare,MessageCircleHeart,History,NotebookPen,Trash2,Search} from 'lucide-react'
 import {school} from './core'
 import {gradeLabel} from './ages'
 import {areas} from './subjects'
@@ -7,7 +7,9 @@ import {type Reading} from './model'
 import {memoryLength,reviewQueue,useStudy} from './progress'
 import {lessonLink,link} from './route'
 import {WithLesson} from './WithLesson'
-import {CopyButton,Text} from './Practice'
+import {CopyButton,Paragraphs,Quiz,Text} from './Practice'
+import {Speak} from './Speak'
+import {FamilyFinder} from './FamilyFinder'
 import {ReadingTogether} from './ReadingTogether'
 import {Lab} from './Labs'
 import {labIndex} from './labIndex'
@@ -81,21 +83,62 @@ const together=[
 ]
 
 const previewLink=(id:string)=>link('me','family',{try:id})
+const chooseLink=link('me','family',{choose:'1'})
 
-function FamilyActivity({lesson,show,close}:{lesson:string,show:(id:string)=>void,close:()=>void}){
+function PreviewContent({id,pair}:{id:string,pair:boolean}){
+  const point=school.points.get(id)!
+  const lab=labIndex.has(id)
+  const [view,setView]=useState<'lab'|'guide'|'quiz'>(lab?'lab':'guide')
+  const [opened,prepare]=useState(!lab)
+  return <>
+    <div className="preview-options" role="group" aria-label="陪学试做内容" data-preview={id}>
+      {lab&&<button type="button" aria-pressed={view==='lab'} onClick={()=>setView('lab')}>动手试试</button>}
+      <button type="button" aria-pressed={view==='guide'} onClick={()=>{prepare(true);setView('guide')}}>讲解与提问</button>
+      <button type="button" aria-pressed={view==='quiz'} onClick={()=>{prepare(true);setView('quiz')}}>试做两题</button>
+    </div>
+    {lab&&<Activity mode={view==='lab'?'visible':'hidden'}>
+      <Lab id={id} heading={pair?'一起试一试':point.title}/>
+    </Activity>}
+    {opened&&<WithLesson point={point}>{lesson=><>
+      <Activity mode={view==='guide'?'visible':'hidden'}>
+        <div className="preview-reading">
+          <div className="flex"><h3>{lesson.title}</h3>
+            <Speak text={[lesson.hook,lesson.body,lesson.example].join(' ')} label="听讲解"/>
+          </div>
+          <Conversation lesson={lesson}/>
+          <div className="lesson-text">
+            {lesson.hook&&<p className="preview-hook"><Text value={lesson.hook}/></p>}
+            <Paragraphs value={lesson.body}/>
+          </div>
+          <div className="example"><h2>看个例子</h2><Paragraphs value={lesson.example}/></div>
+        </div>
+      </Activity>
+      <Activity mode={view==='quiz'?'visible':'hidden'}>
+        <div className="preview-quiz">
+          <h3>{lesson.title}</h3>
+          <p className="activity-caption">{point.stage==='大学'?'试试不同的答案，和同伴聊聊为什么。':'试试不同的答案，看看哪句提示适合孩子。'}答错也不会进入待复习。</p>
+          <Quiz lesson={lesson} target={point} preview/>
+        </div>
+      </Activity>
+    </>}</WithLesson>}
+  </>
+}
+
+function FamilyActivity({lesson,show,close,choosing=false}:{lesson:string,show:(id:string)=>void,close:()=>void,choosing?:boolean}){
   const pair=together.some(([key])=>key===lesson)
+  const lab=labIndex.has(lesson)
   const url=location.origin+location.pathname+previewLink(lesson)
-  return <Popup title={pair?'小学亲子活动':'一起动手'} extra="family-activity" onClose={close}>
+  return <Popup title={pair?'小学亲子活动':'陪学试做'} extra="family-activity" onClose={close}>
     {pair&&<select className="activity-switch" value={lesson} aria-label="切换亲子活动" onChange={e=>show(e.target.value)}>
         {together.map(([key,title])=><option key={key} value={key}>{title}</option>)}
     </select>}
     <p className="activity-caption">不计分，不改变学习记录。关闭{pair?'或换活动':''}会清空这次操作。</p>
-    <Lab id={lesson} heading={pair?'一起试一试':school.points.get(lesson)!.title}/>
+    <PreviewContent key={lesson} id={lesson} pair={pair}/>
     <div className="buttons">
-      <button type="button" className="btn primary" onClick={close}>回到陪学页</button>
-      <CopyButton key={lesson} value={url} label="复制活动链接" share/>
+      <button type="button" className="btn primary" onClick={close}>{choosing?'回到选课':'回到陪学页'}</button>
+      <CopyButton key={lesson} value={url} label={lab?'复制活动链接':'复制陪学链接'} share/>
     </div>
-    <p className="activity-caption">链接只打开活动，不带学习记录或陪学小记。</p>
+    <p className="activity-caption">链接只带课号，不带学习记录或陪学小记。</p>
   </Popup>
 }
 
@@ -121,7 +164,7 @@ function ParentHelp({open}:{open:(id:string)=>void}){
     </button>}
   </section>
 }
-export function Family({shared}:{shared:string}){
+export function Family({shared,choosing}:{shared:string,choosing:boolean}){
   const {data}=useStudy()
   const rows=familyRows(data)
   const [selected,choose]=useState('')
@@ -129,15 +172,28 @@ export function Family({shared}:{shared:string}){
   const [limit,more]=useState(6)
   const [sample,pick]=useState('math-classify')
   const [local,preview]=useState('')
-  const fromLink=labIndex.has(shared)
+  const fromLink=school.points.has(shared)
   const activity=fromLink?shared:local
   const chosen=rows.find(r=>r.id===selected)??rows[0]
   const point=school.points.get(chosen?.id??sample)!
   const review=new Set(reviewQueue(data))
   const filtered=rows.filter(r=>view==='notes'?!!data.memories[r.id]:view==='review'?review.has(r.id):true)
   const shortDate=new Intl.DateTimeFormat('zh-CN',{month:'short',day:'numeric'})
+  if(choosing)return <><main className="wrap page family">
+    <a className="plain-link" href={familyLink}><ArrowLeft size={15}/>家长陪学</a>
+    <div className="family-banner">
+      <div><h1>找课试做</h1><p>想提前看一眼，或陪孩子一起试试？这里的操作都不会改变学习记录。</p></div>
+      <ReadingTogether/>
+    </div>
+    <FamilyFinder preview={preview}/>
+  </main>
+    {local&&<FamilyActivity lesson={local} show={preview} close={()=>preview('')} choosing/>}
+  </>
   return <><main className="wrap page family">
-    <a className="plain-link" href={link('me')}><ArrowLeft size={15}/>我的学习</a>
+    <div className="family-toolbar">
+      <a className="plain-link" href={link('me')}><ArrowLeft size={15}/>我的学习</a>
+      <a className="btn outline" href={chooseLink}><Search size={16}/>找课试做</a>
+    </div>
     <div className="family-banner">
       <div><h1>家长陪学</h1><p>{!chosen?'第一次陪学，选一件孩子愿意聊的事。':point.stage==='大学'?'一起聊聊今天的新发现。':parentMessage(data.practice[point.id],!!data.memories[point.id])}</p></div>
       <ReadingTogether/>
@@ -164,8 +220,8 @@ export function Family({shared}:{shared:string}){
           {chosen&&<Memory key={point.id} id={point.id}/>}
           <div className="family-actions">
             <a href={chosen?.href??lessonLink(point.id)} className="btn primary">{chosen?'一起回到这节课':'打开这节课'}<ArrowRight size={16}/></a>
-            {labIndex.has(point.id)&&<button type="button" className="btn outline" aria-haspopup="dialog" onClick={()=>preview(point.id)}>
-              <HeartHandshake size={17}/>一起动手</button>}
+            <button type="button" className="btn outline" aria-haspopup="dialog" onClick={()=>preview(point.id)}>
+              <HeartHandshake size={17}/>{labIndex.has(point.id)?'一起动手':'陪学试做'}</button>
           </div>
         </section>
         {rows.length>0&&<section className="surface family-history" aria-label="最近的课">

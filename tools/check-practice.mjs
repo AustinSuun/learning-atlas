@@ -11,7 +11,8 @@ function bundle(key){
   return JSON.parse(readFileSync(dir+file,'utf8'))
 }
 const cache=new Map()
-const ids=process.argv.slice(2)
+const family=process.argv.includes('--family')
+const ids=process.argv.slice(2).filter(s=>s!=='--family')
 const entries=bundle('catalogue').lessons.filter(l=>!ids.length||ids.includes(l.id)).map(({id,title,subject})=>{
   if(!cache.has(subject))cache.set(subject,bundle(subject).lessons)
   const {guide,quiz}=cache.get(subject)[id]
@@ -19,8 +20,9 @@ const entries=bundle('catalogue').lessons.filter(l=>!ids.length||ids.includes(l.
 })
 if(!entries.length||ids.some(id=>!entries.some(l=>l.id===id)))throw Error('请提供有效的课程 ID，或不带参数检查全站。')
 
-async function check(batch){
+async function check({batch,family}){
   const errors=[]
+  const before=family?JSON.stringify(localStorage):''
   const waitFor=async(condition,what)=>{
     const start=performance.now()
     while(!condition()){
@@ -48,13 +50,36 @@ async function check(batch){
   }
   function layout(){
     if(document.documentElement.scrollWidth>innerWidth+1)throw Error('横向溢出')
+    const dialog=document.querySelector('dialog[open]')
+    if(family&&(!dialog||dialog.scrollWidth>dialog.clientWidth+1))throw Error('陪学预览未打开或横向溢出')
     if(document.querySelector('.katex-error'))throw Error('公式渲染失败')
   }
   for(const {id,title,quiz,guide} of batch){
     let stage='加载'
     try{
-      location.hash='#/learn/'+id
-      await waitFor(()=>document.querySelector('.classroom h1')?.textContent===title&&document.querySelector('#quiz .choices'),'课程没有打开')
+      if(family){
+        location.hash='#/me/family?try='+id
+        const menu=()=>document.querySelector('dialog[open] [data-preview="'+id+'"]')
+        await waitFor(menu,'预演没有打开')
+        stage='讲解与提问'
+        await click(menu().querySelector('button:nth-last-child(2)'))
+        const reading=()=>document.querySelector('dialog .preview-reading')
+        await waitFor(()=>reading()?.querySelector('h3')?.textContent===title&&reading().offsetWidth,'讲解没有打开')
+        const details=reading().querySelector('details')
+        equal(text(reading(),'.talk-line'),'“'+guide[4]+'”')
+        details.open=true
+        equal(text(details,'p'),guide[5])
+        for(const selector of ['.lesson-text','.example']){
+          if(!reading().querySelector(selector)?.textContent.trim())throw Error('缺少讲解或例子')
+        }
+        layout()
+        stage='预演练习'
+        await click(menu().querySelector('button:last-child'))
+        await waitFor(()=>document.querySelector('dialog #quiz .choices')?.offsetWidth,'试做没有打开')
+      }else{
+        location.hash='#/learn/'+id
+        await waitFor(()=>document.querySelector('.classroom h1')?.textContent===title&&document.querySelector('#quiz .choices'),'课程没有打开')
+      }
       const root=document.querySelector('#quiz')
       const find=s=>root.querySelector(s)
       const paragraphs=selector=>[...root.querySelectorAll(selector)].map(read)
@@ -77,6 +102,7 @@ async function check(batch){
           const right=index===1
           if(!find(right?'.feedback.pass':'.feedback.retry'))throw Error('核对结果有误')
           equal(paragraphs('.feedback>p').join(''),right?q[4]:clues[index-1])
+          if(family&&(find('.retry-actions a')||text(root,'.feedback strong').includes('待复习')))throw Error('试做不应进入课堂或待复习')
           layout()
           if(!right){
             if(find('.shown-answer')||find('.choices button.correct'))throw Error('未请求就显示了正确选项')
@@ -89,6 +115,7 @@ async function check(batch){
           }
         }
       }
+      if(family&&before!==JSON.stringify(localStorage))throw Error('试做改变了本地记录')
     }catch(e){errors.push([id,stage,e.message])}
   }
   return errors
@@ -112,11 +139,11 @@ try{
       await page.waitForSelector('.personal')
       for(let b=a;b<Math.min(a+200,group.length);b+=25){
         const batch=group.slice(b,b+25)
-        const issues=await page.evaluate(check,batch)
+        const issues=await page.evaluate(check,{batch,family})
         total+=batch.length
         if(issues.length&&failures.length<10)console.error(issues.slice(0,5))
         failures.push(...issues)
-        if(total%250===0||total===entries.length)console.log(total+' 节 · '+total*2+' 道题 · '+total*6+' 次核对计划 · 异常 '+failures.length)
+        if(total%250===0||total===entries.length)console.log((family?'陪学试做 ':'学生课堂 ')+total+' 节 · '+total*2+' 道题 · '+total*6+' 次核对计划 · 异常 '+failures.length)
       }
       await page.close()
     }

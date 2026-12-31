@@ -6,7 +6,25 @@ import {labGroups,labIndex} from '../src/labIndex'
 import {labelGroups,cardTitle} from '../src/labels'
 import {activeSubjects,school,forSubject} from '../src/core'
 import {courseScope,searchIndex} from '../src/search'
-import {grades} from '../src/ages'
+import {grades,includesGrade} from '../src/ages'
+import {familyMatches} from '../src/familySearch'
+
+test('陪学找课覆盖所有课程，按学段、年级和题意找课，家长搜分数先看到数学',()=>{
+  const all=familyMatches('')
+  assert.equal(all.length,school.lessons.length)
+  assert.deepEqual(new Set(all.map(p=>p.id)),new Set(school.points.keys()))
+  assert.equal(familyMatches('分数')[0].id,'math-fraction')
+  assert.equal(familyMatches('候选分数')[0].id,'cs-softmax')
+  assert.equal(familyMatches('math-fraction-sum')[0].title,'通分与分数加减')
+  assert.deepEqual(familyMatches('空空没有这样一节课abcd1234'),[])
+  const math=familyMatches('五年级数学分数')
+  assert.ok(math.some(p=>p.id==='math-fraction-sum'))
+  assert.ok(math.every(p=>p.subject==='math'&&includesGrade(p,5)))
+  const physics=familyMatches('初二物理')
+  assert.ok(physics.length>0&&physics.every(p=>p.subject==='physics'&&includesGrade(p,8)))
+  const science=familyMatches('小学科学')
+  assert.deepEqual(new Set(science.map(p=>p.subject)),new Set(['physics','chemistry','biology','earth']))
+})
 
 test('动手课对应真实知识点，模块和标题齐全，每门学科都能动手',()=>{
   const seen=new Set<string>()

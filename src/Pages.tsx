@@ -346,7 +346,11 @@ function Personal(){
 
 export default function Pages({route}:{route:Route}){
   if(route.page==='goals')return <Goals route={route}/>
-  if(route.page==='me')return route.id==='family'?<Family shared={route.params.get('try')??''}/>:route.id==='practice'?<ShortPractice route={route}/>:<Personal/>
+  if(route.page==='me'&&route.id==='family'){
+    const choosing=route.params.get('choose')==='1'
+    return <Family key={String(choosing)} choosing={choosing} shared={route.params.get('try')??''}/>
+  }
+  if(route.page==='me')return route.id==='practice'?<ShortPractice route={route}/>:<Personal/>
   const item=school.ends.get(route.id)
   if(item&&route.page==='plan')return <Plan item={item} key={route.id} toTask={route.params.get('show')==='task'}/>
   if(item&&'needs' in item&&route.page==='learn'){

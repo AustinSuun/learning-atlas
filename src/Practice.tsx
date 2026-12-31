@@ -56,8 +56,8 @@ function startRound(){
 }
 type Play = ReturnType<typeof startRound>
 
-export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
-  lesson:Reading,target:End,onAttempt?:(solved:boolean)=>void,start?:Round,onPractice?:(result:Outcome)=>void
+export function Quiz({lesson,target,onAttempt,start='base',onPractice,preview=false}:{
+  lesson:Reading,target:End,onAttempt?:(solved:boolean)=>void,start?:Round,onPractice?:(result:Outcome)=>void,preview?:boolean
 }){
   const {attempt}=useStudy()
   const [round,switchTo]=useState<Round>(start)
@@ -93,9 +93,11 @@ export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
     if(answer)return
     update({answer:index,invalid:false,showHint:false})
     const status:Outcome=index!==1?'retry':play.usedSolution?'solution':play.secondTry?'revised':play.usedHint?'hint':'right'
-    attempt(id,round,status)
-    onAttempt?.(index===1)
-    onPractice?.(status)
+    if(!preview){
+      attempt(id,round,status)
+      onAttempt?.(index===1)
+      onPractice?.(status)
+    }
     requestAnimationFrame(()=>{
       const node=result.current
       node?.focus({preventScroll:true})
@@ -128,7 +130,7 @@ export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
   const equivalent=entered&&answer>0?quiz[answer].replace(/[$\s]/g,'').replace(/−/g,'-'):''
   return <div className={'quiz'+(pictures?' picture-quiz':'')} id="quiz" ref={ref} tabIndex={-1} aria-label={extra?'换个情境':'基础自测'} data-round={round}>
     {!probe&&!onPractice&&<div className="quiz-head">
-      <h2>自己试一试</h2>
+      {!preview&&<h2>自己试一试</h2>}
       <div className="rounds" role="group" aria-label="练习题">
         {rounds.map((key,i)=><button key={key} type="button" aria-pressed={key===round} onClick={()=>change(key)}>
           <span>{sets[key].answer===1?<Check size={14}/>:i+1}</span>{i?'换个情境':'基础自测'}
@@ -194,7 +196,7 @@ export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
     </>}
     {answer!==0&&<div tabIndex={-1} ref={result} role="status" className={'feedback '+(solved?'pass':'retry')}>
       <strong>{solved?<CircleCheck size={19}/>:<Lightbulb size={19}/>}
-        {solved?play.secondTry?'这次答对了':extra?'这道新题答对了':'答对了':extra?'这道换题留在待复习':'再想一步，已加入待复习'}</strong>
+        {solved?play.secondTry?'这次答对了':extra?'这道新题答对了':'答对了':preview?'可以从这里给个提示':extra?'这道换题留在待复习':'再想一步，已加入待复习'}</strong>
       {equivalent&&entered!==equivalent&&<p className="same-number">你填的 {entered} 和 {equivalent} 一样大。</p>}
       {solved?<><Paragraphs value={quiz[4]}/><Speak text={quiz[4]} label="听解析"/></>:<>
         <Paragraphs value={cue}/>
@@ -204,11 +206,12 @@ export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
           <button type="button" className="btn outline" onClick={retry}><RotateCcw size={15}/>再试一次</button>
           <button type="button" className="plain-link" aria-expanded={showSolution}
             onClick={()=>update({showSolution:!showSolution,usedSolution:true})}>{showSolution?'收起解法':'看完整解法'}<ChevronDown size={15}/></button>
-          {lesson.needs.map(pid=><a className="plain-link" key={pid} href={lessonLink(pid,target.id)}>补学{school.points.get(pid)!.title}<ChevronRight size={14}/></a>)}
+          {!preview&&lesson.needs.map(pid=><a className="plain-link" key={pid} href={lessonLink(pid,target.id)}>补学{school.points.get(pid)!.title}<ChevronRight size={14}/></a>)}
         </div>
       </>}
       {solved&&!probe&&!onPractice&&<div className="try-next">
-        {sets[extra?'base':'transfer'].answer===1?<p>两道题都答对了。试试看，能把用到的办法讲给别人听吗？</p>:
+        {preview&&<button type="button" className="btn outline" onClick={retry}><RotateCcw size={15}/>再试这道题</button>}
+        {sets[extra?'base':'transfer'].answer===1?(!preview&&<p>两道题都答对了。试试看，能把用到的办法讲给别人听吗？</p>):
           <button type="button" className="btn outline" onClick={()=>change(extra?'base':'transfer')}>{extra?'回到基础自测':'换个情境再练'}<ArrowRight size={15}/></button>}
       </div>}
     </div>}
