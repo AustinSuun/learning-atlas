@@ -87,8 +87,10 @@ function checkWireClearance(graph:Layout){
     }
   }
 }
-test('连线不穿过第三个知识点的卡片区域',()=>{
-  for(const s of activeSubjects)checkWireClearance(placeNodes(visible(forSubject(s).lessons),new Set(),true))
+test('紧凑、标准和宽松行距下，连线不穿过第三个知识点的卡片区域',()=>{
+  for(const pitch of [104,112,152]){
+    for(const s of activeSubjects)checkWireClearance(placeNodes(visible(forSubject(s).lessons),new Set(),true,pitch))
+  }
 })
 test('每条目标路径均可单独展开',()=>{
   for(const goal of school.goals)check(school.plan(goal).all,[],false)

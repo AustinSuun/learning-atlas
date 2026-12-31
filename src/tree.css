@@ -85,10 +85,6 @@
  .tree-page .side-actions .btn{border:0;color:var(--muted);font-size:12px;min-height:24px;padding:4px}
  .node-readout h3{font-size:16px}
 }
-@media(max-width:760px){
-  .map-section.fullscreen{padding:9px}
-  .subject-tree .tree-tools button:last-child{display:flex}
-}
 @media(max-width:365px){
   .tech-top .tree-tools button.fold-all{font-size:0;gap:0;flex:1}
 }

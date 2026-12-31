@@ -85,7 +85,7 @@ try{
     const page=await browser.newPage({viewport:{width:320,height:760},locale:'zh-CN'})
     checkErrors(page)
     await page.goto(url)
-    await page.waitForSelector('.hero')
+    await page.waitForSelector('.subject-tree .board-window')
     const batch=jobs.filter((_,index)=>index%threads===i)
     for(let n=0;n<batch.length;n+=50){
       const chunk=batch.slice(n,n+50)

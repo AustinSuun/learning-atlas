@@ -108,6 +108,7 @@ export function SearchBox({value,onClose}:{value:string,onClose:()=>void}){
         onKeyDown={e=>{
           if(e.nativeEvent.isComposing)return
           if(e.key==='Enter'&&hits>0){
+            e.preventDefault()
             const item=results[active-offset]
             const url=jump&&active===0?jump.href:item&&planLink(item.id)
             if(url){onClose();window.location.hash=url}

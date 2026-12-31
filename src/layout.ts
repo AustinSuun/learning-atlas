@@ -46,7 +46,8 @@ function chooseTrack(tracks:Tracks,options:number[],start:number,end:number,orig
   return chosen
 }
 
-function connect(pairs:Pair[],columns:Cell[][],incoming:Map<Cell,Cell[]>){
+function connect(pairs:Pair[],columns:Cell[][],incoming:Map<Cell,Cell[]>,pitch:number,edge:number){
+  const clearance=Math.min(10,(pitch-tileHeight)/2-5)
   const horizontal:Tracks=new Map(),vertical:Tracks=new Map()
   const stops=columns.map(col=>new Set(col.map(n=>n.row)))
   // 短距离依赖优先占用中间的通道。长线置于底层，交叉处用间隔区分线路。
@@ -70,7 +71,7 @@ function connect(pairs:Pair[],columns:Cell[][],incoming:Map<Cell,Cell[]>){
       const top=Math.min(a.row,b.row),bottom=Math.max(a.row,b.row)
       const slots:number[]=[]
       for(let i=top;i<=bottom+1;i++){
-        for(const shift of [0,-9,9])slots.push(pad+i*stepY+shift)
+        for(const shift of [0,-clearance,clearance])slots.push(edge+i*pitch+shift)
       }
       slots.sort((i,j)=>Math.abs(y-i)+Math.abs(i-v)-Math.abs(y-j)-Math.abs(j-v)
         || Math.abs(i-(y+v)/2)-Math.abs(j-(y+v)/2))
@@ -89,7 +90,8 @@ const year=(l:Lesson)=>grades(l)?.[0]??0
  * 每学段都执行一次拓扑分层。只有前置已经排到左侧的节点才能进入下一列。
  * 年级是同一批候选的排序和留白依据，绝不凭年级自动添加依赖。
  */
-export function placeNodes(lessons:Lesson[],folded:ReadonlySet<Stage>=new Set(),dense=false):Layout{
+export function placeNodes(lessons:Lesson[],folded:ReadonlySet<Stage>=new Set(),dense=false,pitch=stepY):Layout{
+  const edge=dense?10:pad
   const members=new Map(lessons.map(l=>[l.id,l]))
   const ord=new Map(lessons.map((l,i)=>[l.id,i]))
   const depth=new Map<string,number>()
@@ -192,9 +194,9 @@ export function placeNodes(lessons:Lesson[],folded:ReadonlySet<Stage>=new Set(),
   const nodes=columns.flat().sort((a,b)=>a.col-b.col||a.row-b.row)
   for(const n of nodes){
     n.x=pad+half+n.col*stepX
-    n.y=pad+stepY/2+n.row*stepY
+    n.y=edge+pitch/2+n.row*pitch
   }
-  const lines=connect([...edges.values()],columns,incoming)
+  const lines=connect([...edges.values()],columns,incoming,pitch,edge)
   return {nodes,byId,lines,groups,width:Math.max(0,columns.length-1)*stepX+tileWidth+2*pad,
-    height:rows*stepY+2*pad}
+    height:rows*pitch+2*edge}
 }

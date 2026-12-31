@@ -4,29 +4,15 @@ import { ArrowRight, BookOpen, Check, ChevronRight, ChevronDown, History, List, 
 import { useStudy } from './progress'
 import type { Route } from './route'
 import {link, mapLink, planLink} from './route'
-import { activeSubjects, forSubject, school, starters } from './core'
+import { activeSubjects, forSubject, school } from './core'
 import { areas } from './subjects'
 import { gradeLabel, ageHint, grades, includesGrade, ageLabel, years } from './ages'
 import { makeLanes } from './mapData'
 import type {Lane} from './mapData'
 import type { Subject, Point as Lesson } from './model'
-import { Empty, GoalCard, Mark, stageColors } from './ui'
+import { Empty, Mark, stageColors } from './ui'
 
 import { SubjectTree } from './PathTree'
-
-function Hero({open}:{open:(value:string)=>void}) {
-  return <section className="hero">
-    <div className="hero-text">
-      <h1>今天想<span>学会</span>什么？</h1>
-      <button className="home-search" onClick={()=>open('')} aria-label="搜索学习目标或知识点">
-        <Search size={21}/><span>输入学习目标或知识点，找到适合你的路径</span><span className="shortcut"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
-        <span className="primary search-go">找路径 <ArrowRight size={17}/></span>
-      </button>
-      <div className="samples"><span>试试</span>{starters.slice(0,3).map(item=><a key={item.id} href={planLink(item.id)}>{item.title}</a>)}</div>
-    </div>
-    <img className="hero-art" alt="" width="1881" height="836" src="./study.webp" fetchPriority="high"/>
-  </section>
-}
 
 function Catalog({lanes,stage,choose,initial}:{lanes:Lane[],stage:string,choose:(s:string,grade?:number)=>void,initial:number}){
   const {known}=useStudy()
@@ -73,72 +59,88 @@ function Chronology({subject}:{subject:Subject}){
 }
 
 const tabs=[['graph','科技树',Network],['list','列表',List],['history','学科脉络',History]] as const
-function Panel({subject,route}:{subject:Subject,route:Route}){
+function SubjectMenu({subject,tab,stage}:{subject:Subject,tab:string,stage:string}){
+  const [open,show]=useState(false)
+  const menu=useRef<HTMLElement>(null)
+  const trigger=useRef<HTMLButtonElement>(null)
+  useEffect(()=>{
+    if(!open)return
+    const dismiss=(e:Event)=>{if(!menu.current?.contains(e.target as Node))show(false)}
+    const escape=(e:KeyboardEvent)=>{
+      if(e.key==='Escape'){
+        e.preventDefault()
+        show(false)
+        trigger.current?.focus()
+      }
+    }
+    menu.current?.querySelector('.current')?.scrollIntoView({block:'nearest'})
+    document.addEventListener('pointerdown',dismiss)
+    document.addEventListener('focusin',dismiss)
+    document.addEventListener('keydown',escape)
+    return ()=>{
+      document.removeEventListener('pointerdown',dismiss)
+      document.removeEventListener('focusin',dismiss)
+      document.removeEventListener('keydown',escape)
+    }
+  },[open])
+  return <aside className="subject-nav" ref={menu}>
+    <h1><button className="subject-choose" ref={trigger} onClick={()=>show(!open)} aria-expanded={open}
+      aria-label={'切换学科，当前为'+areas[subject].name} aria-controls="subject-menu" title="切换学科">
+      <Mark id={subject} size={20}/>{areas[subject].name}<ChevronDown size={16}/>
+    </button></h1>
+    <div className="subject-menu" id="subject-menu" hidden={!open}>
+      <div className="flex">
+        <b>切换学科</b><span>{activeSubjects.length} 门学科 · {school.lessons.length} 个知识点</span>
+        <a className="plain-link" href={link('goals',subject)}>{areas[subject].name}目标路径<ChevronRight size={15}/></a>
+      </div>
+      <nav aria-label="按学科浏览">
+        {activeSubjects.map(id=><a href={mapLink(id,tab,stage)} key={id} onClick={()=>show(false)}
+          className={subject===id?'current':''} aria-current={id===subject?'page':undefined}><Mark id={id}/><span>{areas[id].name}</span><small>{forSubject(id).lessons.length}</small></a>)}
+      </nav>
+    </div>
+  </aside>
+}
+
+export function Atlas({route}:{route:Route}){
+  const subject=route.subject
   const [large,enlarge]=useState(false)
-  const [showSubjects,show]=useState(false)
-  const section = useRef<HTMLElement>(null)
   const {goals,lessons}=forSubject(subject)
   const lanes=useMemo(()=>makeLanes(subject),[subject])
-  const tabValue=route.params.get('tab')
   const stageValue=route.params.get('stage')??''
   const stage=lanes.some(l=>l.stage===stageValue)?stageValue:''
-  const tab=tabs.some(t=>t[0]===tabValue)?tabValue:'graph'
+  const tab=tabs.find(t=>t[0]===route.params.get('tab'))?.[0]??'graph'
   const year=Number(route.params.get('grade'))
   const grade=year>0&&lessons.some(l=>(!stage||l.stage===stage)&&includesGrade(l,year))?year:0
   const setTab=(t:string,s='',g=0)=>{location.hash=mapLink(subject,t,s,g)}
   useEffect(()=>{
     if(!large)return
-    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')enlarge(false)}
-    document.body.classList.add('full-open')
-    addEventListener('keydown',escape)
-    return ()=>{document.body.classList.remove('full-open');removeEventListener('keydown',escape)}
+    const escape=(e:KeyboardEvent)=>{
+      if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]'))enlarge(false)
+    }
+    window.addEventListener('keydown',escape)
+    return ()=>window.removeEventListener('keydown',escape)
   },[large])
-  useEffect(()=>{
-    if(!large&&route.id && section.current && (section.current.getBoundingClientRect().top<0 || location.hash.includes('stage=')))section.current.scrollIntoView({block:'start'})
-  },[route.hash,large,route.id])
-  return <>
-    <section ref={section} className={'map-section'+(large?' fullscreen':'')} id="subjects">
-      <div className="section-head">
-        <div className="section-title">
-          <h2>知识地图</h2><span>{activeSubjects.length} 门学科 <i>·</i> {school.lessons.length} 个知识点</span>
+  const navigation=<div className="map-navigation">
+    <SubjectMenu subject={subject} tab={tab} stage={stageValue}/>
+    <div className="map-summary">
+      <span>{lessons.length} 个知识点</span>
+      <a href={link('goals',subject)} className="plain-link">{goals.length} 条目标路径<ChevronRight size={15}/></a>
+    </div>
+    <div className="segments" aria-label="知识地图视图">
+      {tabs.map(([key,text,Icon])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key,stageValue,grade)}>
+        <Icon size={16}/>{text}</button>)}
+    </div>
+  </div>
+  return <main className="home">
+    <section className={'map-section'+(large?' fullscreen':'')} id="subjects" aria-label="知识地图">
+      {tab==='graph'?<SubjectTree key={subject} subject={subject} requested={stageValue} grade={grade}
+        change={(s,g)=>setTab('graph',s,g)} isFull={large} onFull={()=>enlarge(!large)} navigation={navigation}/>:<>
+        <div className="map-bar">
+          {navigation}
+          <button className="icon" aria-label={large?'退出全屏':'全屏查看'} title={large?'退出全屏':'全屏查看'} onClick={()=>enlarge(!large)}>{large?<Minimize2 size={17}/>:<Maximize2 size={17}/>}</button>
         </div>
-        <div className="buttons">
-          <div className="segments">
-            {tabs.map(([key,text,Icon])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key,stageValue,grade)}>
-              <Icon size={16}/>{text}</button>)}
-          </div>
-          <button className="icon square" aria-label={large?'退出全屏':'全屏查看'} title={large?'退出全屏':'全屏查看'} onClick={()=>enlarge(!large)}>{large?<Minimize2 size={17}/>:<Maximize2 size={17}/>}</button>
-        </div>
-      </div>
-      <div className="map-card">
-        <aside className="subject-nav">
-          <button className="phone-choose" onClick={()=>show(!showSubjects)} aria-expanded={showSubjects}><Mark id={subject}/>{areas[subject].name}<ChevronDown size={16}/></button>
-          <nav className={showSubjects?'open':''} aria-label="按学科浏览">
-            {activeSubjects.map(id=><a href={mapLink(id,tab??'',stageValue)} key={id} onClick={()=>show(false)}
-              className={subject===id?'current':''} aria-current={id===subject?'page':undefined}><Mark id={id}/><span>{areas[id].name}</span><small>{forSubject(id).lessons.length}</small></a>)}
-          </nav>
-        </aside>
-        <div className="map-body">
-          <div className="map-title">
-            <h3>{areas[subject].name}</h3><span>{lessons.length} 个知识点</span>
-            <a href={link('goals',subject)} className="plain-link">{goals.length} 条目标路径<ChevronRight size={16}/></a>
-          </div>
-          {tab==='graph'&&<SubjectTree key={subject} subject={subject} requested={stageValue} grade={grade} change={(s,g)=>setTab('graph',s,g)} isFull={large} onFull={()=>enlarge(!large)}/>}
-          {tab==='list'&&<Catalog key={subject} lanes={lanes} stage={stage} initial={grade} choose={(s,g)=>setTab('list',s,g)}/>}
-          {tab==='history'&&<Chronology subject={subject}/>}
-        </div>
-      </div>
+        {tab==='list'?<Catalog key={subject} lanes={lanes} stage={stage} initial={grade} choose={(s,g)=>setTab('list',s,g)}/>:<Chronology key={subject} subject={subject}/>}
+      </>}
     </section>
-    {goals.length>0&&<section className="more-goals">
-      <div className="section-head"><h2>{areas[subject].name}能用来做什么？</h2><a href={link('goals',subject)} className="plain-link">全部路径 <ArrowRight size={16}/></a></div>
-      <div className="cards">{goals.slice(0,3).map(g=><GoalCard key={g.id} item={g}/>)}</div>
-    </section>}
-  </>
-}
-
-export function Atlas({open,route}:{open:(value:string)=>void,route:Route}){
-  return <main className="wrap home">
-    <Hero open={open}/>
-    <Panel subject={route.subject} route={route}/>
   </main>
 }

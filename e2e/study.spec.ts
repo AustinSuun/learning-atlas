@@ -47,6 +47,13 @@ test('首页和小学数学科技树可以分年级、收起、放大和按箭�
   await expect(page.locator('[data-skill="math-ratio"]')).toHaveCount(0)
   await button(page,'适应全图').click()
   await button(page,'还原大小').click()
+  if(info.project.name==='desktop'){
+    const board=page.locator('.board-window')
+    await expect.poll(()=>board.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0)
+    await expect(carry).toBeInViewport({ratio:1})
+    await button(page,'放大').click()
+    await button(page,'放大').click()
+  }
   await button(page,'查看右侧分支').click()
   await expect.poll(()=>page.locator('.board-window').evaluate(n=>n.scrollLeft)).toBeGreaterThan(20)
   await carry.click()
@@ -101,6 +108,7 @@ test('搜索跨科目标、调整起点并完成一次诊断自测',async({page}
   await input.fill('大模型如何生成文字')
   await input.press('Enter')
   await expect(page).toHaveURL(/plan\/cs-generate/)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('.side-subject')).toHaveCount(2)
   await button(page,'设定起点').click()
   await page.getByRole('dialog').getByText('跳过这组').first().click()
