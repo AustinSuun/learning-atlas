@@ -7,8 +7,10 @@ import {type Reading} from './model'
 import {memoryLength,reviewQueue,useStudy} from './progress'
 import {lessonLink,link} from './route'
 import {WithLesson} from './WithLesson'
-import {Text} from './Practice'
+import {CopyButton,Text} from './Practice'
 import {ReadingTogether} from './ReadingTogether'
+import {Lab} from './Labs'
+import {labIndex} from './labIndex'
 import {Mark,Popup} from './ui'
 import {familyRows,parentMessage} from './companionship'
 import './family.css'
@@ -68,35 +70,73 @@ export function Conversation({lesson,compact=false}:{lesson:Reading,compact?:boo
   </div>
 }
 
-const situations=[
-  ['怕答错','“咱们先猜一猜吧。你选一个，把拿不准的地方指给我看，我先不说答案。”','把选择权交给孩子。愿意指出一个疑问，今天就有了可以一起想的地方。'],
-  ['不想继续','“我们先停在这里。你想让我记住哪一处，下次从这里接着来？”','让孩子自己挑个停下来的位置。今天能好好收尾，明天就少一点重新开始的压力。'],
-  ['我也不会','“这一步我也拿不准。咱俩一人找一条线索，再拼起来看看？”','可以一起读一遍例子，或点「补一补前置知识」。不必当场把所有问题讲清楚。'],
-  ['我有点急','“我刚才说得有点快。让我缓一缓，我想听你把刚才那句说完。”','给彼此一点时间，听完再问一个小问题。有时放下这道题，陪孩子散个步也很好。'],
-  ['很快就答对','“要是你来当小老师，想给我出一道什么题？我来试试看。”','孩子改一个条件，你把自己的思路说出来。一起想清楚哪里变了，就可以收工了。'],
+const together=[
+  ['education-mistake','陪角色找出走岔的第一步'],
+  ['psychology-help','一起贴画，先问要不要帮忙'],
+  ['education-help','把卡住的地方说给对方听'],
+  ['psychology-signal','换一句心里话，听听两种想法'],
+  ['education-question-map','少看一个提示，轮流讲故事'],
+  ['education-check','合上通知，轮流回想细节'],
+  ['psychology-chunk','把八个字分组，盖住再摆'],
 ]
-function ParentHelp(){
+
+const previewLink=(id:string)=>link('me','family',{try:id})
+
+function FamilyActivity({lesson,show,close}:{lesson:string,show:(id:string)=>void,close:()=>void}){
+  const pair=together.some(([key])=>key===lesson)
+  const url=location.origin+location.pathname+previewLink(lesson)
+  return <Popup title={pair?'小学亲子活动':'一起动手'} extra="family-activity" onClose={close}>
+    {pair&&<select className="activity-switch" value={lesson} aria-label="切换亲子活动" onChange={e=>show(e.target.value)}>
+        {together.map(([key,title])=><option key={key} value={key}>{title}</option>)}
+    </select>}
+    <p className="activity-caption">不计分，不改变学习记录。关闭{pair?'或换活动':''}会清空这次操作。</p>
+    <Lab id={lesson} heading={pair?'一起试一试':school.points.get(lesson)!.title}/>
+    <div className="buttons">
+      <button type="button" className="btn primary" onClick={close}>回到陪学页</button>
+      <CopyButton key={lesson} value={url} label="复制活动链接" share/>
+    </div>
+    <p className="activity-caption">链接只打开活动，不带学习记录或陪学小记。</p>
+  </Popup>
+}
+
+const situations=[
+  ['怕答错','“咱们先猜一猜吧。你选一个，把拿不准的地方指给我看，我先不说答案。”','把选择权交给孩子。愿意指出一个疑问，今天就有了可以一起想的地方。','education-mistake'],
+  ['不想继续','“我们先停在这里。你想让我记住哪一处，下次从这里接着来？”','让孩子自己挑个停下来的位置。今天能好好收尾，明天就少一点重新开始的压力。'],
+  ['我也不会','“这一步我也拿不准。咱俩一人找一条线索，再拼起来看看？”','可以一起读一遍例子。课里如果有「补一补前置知识」，也可以挑一条看看。不必当场把所有问题讲清楚。','education-help'],
+  ['我有点急','“我刚才说得有点快。让我缓一缓，我想听你把刚才那句说完。”','给彼此一点时间，听完再问一个小问题。有时放下这道题，陪孩子散个步也很好。','psychology-help'],
+  ['很快就答对','“要是你来当小老师，想给我出一道什么题？我来试试看。”','孩子改一个条件，你把自己的思路说出来。一起想清楚哪里变了，就可以收工了。','education-question-map'],
+]
+function ParentHelp({open}:{open:(id:string)=>void}){
   const [chosen,choose]=useState(0)
+  const [situation,words,why,task]=situations[chosen]
+  const suggested=together.find(([id])=>id===task)
   return <section className="surface parent-help">
     <h2><MessagesSquare size={19}/>有时，不知道怎么接话</h2>
     <div className="situations" role="group" aria-label="陪学时遇到的事">{situations.map(([name],i)=>
       <button type="button" key={name} aria-pressed={chosen===i} onClick={()=>choose(i)}>{name}</button>)}</div>
-    <div aria-live="polite"><p>{situations[chosen][1]}</p><p className="muted">{situations[chosen][2]}</p></div>
+    <div aria-live="polite"><p>{words}</p><p className="muted">{why}</p></div>
+    {suggested&&<button type="button" className="pair-rehearse" aria-haspopup="dialog" onClick={()=>open(suggested[0])}>
+      <span><small>{situation==='我有点急'?'等都想继续了，再一起试试':'小学亲子活动 · 可以交换角色'}</small>
+        {suggested[1]}</span><ChevronRight size={16}/>
+    </button>}
   </section>
 }
-export function Family(){
+export function Family({shared}:{shared:string}){
   const {data}=useStudy()
   const rows=familyRows(data)
   const [selected,choose]=useState('')
   const [view,filter]=useState<'all'|'notes'|'review'>('all')
   const [limit,more]=useState(6)
   const [sample,pick]=useState('math-classify')
+  const [local,preview]=useState('')
+  const fromLink=labIndex.has(shared)
+  const activity=fromLink?shared:local
   const chosen=rows.find(r=>r.id===selected)??rows[0]
   const point=school.points.get(chosen?.id??sample)!
   const review=new Set(reviewQueue(data))
   const filtered=rows.filter(r=>view==='notes'?!!data.memories[r.id]:view==='review'?review.has(r.id):true)
   const shortDate=new Intl.DateTimeFormat('zh-CN',{month:'short',day:'numeric'})
-  return <main className="wrap page family">
+  return <><main className="wrap page family">
     <a className="plain-link" href={link('me')}><ArrowLeft size={15}/>我的学习</a>
     <div className="family-banner">
       <div><h1>家长陪学</h1><p>{!chosen?'第一次陪学，选一件孩子愿意聊的事。':point.stage==='大学'?'一起聊聊今天的新发现。':parentMessage(data.practice[point.id],!!data.memories[point.id])}</p></div>
@@ -122,7 +162,11 @@ export function Family(){
           </div>}
           <WithLesson key={point.id} point={point}>{lesson=><Conversation lesson={lesson}/>}</WithLesson>
           {chosen&&<Memory key={point.id} id={point.id}/>}
-          <a href={chosen?.href??lessonLink(point.id)} className="btn primary">{chosen?'一起回到这节课':'打开这节课'}<ArrowRight size={16}/></a>
+          <div className="family-actions">
+            <a href={chosen?.href??lessonLink(point.id)} className="btn primary">{chosen?'一起回到这节课':'打开这节课'}<ArrowRight size={16}/></a>
+            {labIndex.has(point.id)&&<button type="button" className="btn outline" aria-haspopup="dialog" onClick={()=>preview(point.id)}>
+              <HeartHandshake size={17}/>一起动手</button>}
+          </div>
         </section>
         {rows.length>0&&<section className="surface family-history" aria-label="最近的课">
           <h2><History size={19}/>最近的课</h2>
@@ -147,7 +191,7 @@ export function Family(){
         </section>}
       </div>
       <aside className="side-col">
-        <ParentHelp/>
+        <ParentHelp open={preview}/>
         <div className="privacy"><h3><LockKeyhole size={15}/>这台设备上的记录</h3>
           <p>每道练习只显示最近一次结果。标记已会、做对题和打开课程会分别说明。多人共用浏览器时，记录会放在一起。</p>
           <p>陪学页不会发给别人。今天没做完，留到下次也可以。</p>
@@ -155,6 +199,10 @@ export function Family(){
       </aside>
     </div>
   </main>
+    {activity&&<FamilyActivity lesson={activity}
+      show={id=>fromLink?location.replace(previewLink(id)):preview(id)}
+      close={()=>{preview('');if(fromLink)location.replace(familyLink)}}/>}
+  </>
 }
 
 export function FamilyButton(){

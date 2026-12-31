@@ -1,6 +1,6 @@
 # 农学编课与任务核对
 
-2026 年 12 月 30 日核对。[课程包](../content/agriculture/index.ts)包括 21 个单元、96 节短课、[35 个实践目标](../content/agriculture/goals.ts)和[11 个发展节点](../content/agriculture/timeline.ts)。每节有一个引入问题、一段讲解、一个算例或观察例和一道带反馈的选择题。课程下方可按章节核对依据。
+2026 年 12 月 30 日核对。[课程包](../content/agriculture/index.ts)包括 21 个单元、96 节短课、[35 个实践目标](../content/agriculture/goals.ts)和[11 个发展节点](../content/agriculture/timeline.ts)。每节有引入问题、讲解、算例或观察例，以及基础自测和换情境练习。课程下方可按章节核对依据。
 
 | 学段 | 短课 | 直接阅读与自测时间 | 课堂作品举例 |
 | --- | ---: | ---: | --- |

@@ -64,6 +64,7 @@
 .quiz .feedback{font-size:16px;scroll-margin-bottom:18px}
 .quiz .feedback.pass{background:#edf9f4;color:#215b4c;border:1px solid #ccebdd}
 .quiz .feedback strong{font-size:16px}
+.feedback .same-number{overflow-wrap:anywhere;font-weight:570}
 .quiz .feedback.retry{background:#fffaee;border:1px solid #f3e0bd;color:#63462b}
 .quiz .feedback.retry strong{color:#8a4909}
 .feedback .speak,.cue .speak{font-size:14px;min-height:36px;margin-top:4px;color:inherit}

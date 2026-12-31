@@ -14,7 +14,7 @@ export function Fraction(){
     </div>)}
     <Slider name="平分成" min={2} max={12} value={d} on={n=>{split(n);take(Math.min(parts,n))}} unit="份"/>
     <Slider name="选中" max={d} value={parts} on={take} unit="份"/>
-    <p className="result">每一份再分成两半，蓝色部分仍占整条的 {fmt(100*parts/d,1)}%。</p>
+    <p className="result">每一份再分成两半，蓝色部分的长度不变，占整条的{1000*parts%d!==0?'约 ': ' '}{fmt(100*parts/d,1)}%。</p>
   </>
 }
 export function Tangent(){

@@ -124,6 +124,8 @@ export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
   }
   const cue=answer===2?firstClue:answer===3?secondClue:hint
   const written=write&&numeric
+  const entered=written&&numeric.fraction?entry.trim().normalize('NFKC').replace(/[\s$]/g,'').replace(/−/g,'-'):''
+  const equivalent=entered&&answer>0?quiz[answer].replace(/[$\s]/g,'').replace(/−/g,'-'):''
   return <div className={'quiz'+(pictures?' picture-quiz':'')} id="quiz" ref={ref} tabIndex={-1} aria-label={extra?'换个情境':'基础自测'} data-round={round}>
     {!probe&&!onPractice&&<div className="quiz-head">
       <h2>自己试一试</h2>
@@ -193,6 +195,7 @@ export function Quiz({lesson,target,onAttempt,start='base',onPractice}:{
     {answer!==0&&<div tabIndex={-1} ref={result} role="status" className={'feedback '+(solved?'pass':'retry')}>
       <strong>{solved?<CircleCheck size={19}/>:<Lightbulb size={19}/>}
         {solved?play.secondTry?'这次答对了':extra?'这道新题答对了':'答对了':extra?'这道换题留在待复习':'再想一步，已加入待复习'}</strong>
+      {equivalent&&entered!==equivalent&&<p className="same-number">你填的 {entered} 和 {equivalent} 一样大。</p>}
       {solved?<><Paragraphs value={quiz[4]}/><Speak text={quiz[4]} label="听解析"/></>:<>
         <Paragraphs value={cue}/>
         {!showSolution&&<Speak text={cue} label="听一听"/>}

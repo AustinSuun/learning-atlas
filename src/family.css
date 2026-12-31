@@ -38,14 +38,15 @@
 .evidence{gap:7px;margin-top:9px;flex-wrap:wrap}
 .evidence span{border-radius:6px;background:#eef6f5;color:#305d59;padding:4px 9px;font-size:13px}
 .observed p{font-size:16px;margin-top:10px;line-height:1.8;color:var(--copy)}
-.family-focus .btn{margin-top:20px}
+.family-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.family-actions .btn{min-height:44px}
 .family-memory{margin-top:15px}
 .family-memory .plain-link{min-height:38px}
 .family-memory .remove-note{color:#73604d;margin-left:16px}
 .family-memory .my-note{border-left:3px solid #eba65d;padding:3px 0 3px 15px;margin:20px 0 5px}
 .family-memory .my-note h3{font-size:15px;color:#8e521b}
 .family-memory .my-note p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;color:#543e2b;line-height:1.8}
-.family-memory+.btn{margin-top:12px}
+.family-memory+.family-actions{margin-top:12px}
 .write-memory label{display:block;line-height:1.7}
 .write-memory textarea{width:100%;display:block;resize:vertical;margin:14px 0 10px;border:1px solid #cfd9eb;border-radius:10px;padding:12px 14px;line-height:1.75;font-size:16px}
 .write-memory textarea:focus{outline:2px solid #5575e5}
@@ -71,6 +72,21 @@
 .situations button[aria-pressed=true]{font-weight:600;color:#254cc1;background:#edf3ff;border-color:#b4caff}
 .parent-help p{font-size:16px;line-height:1.85}
 .parent-help p.muted{font-size:14px;margin-top:12px;color:#58667d}
+.pair-rehearse{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;text-align:left;font-size:15px;line-height:1.65;font-weight:600;border-radius:11px;padding:12px 13px;margin-top:16px;background:#fff7e7;color:#824010;border:1px solid #f1dbb8}
+.pair-rehearse small{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:#82542c}
+.pair-rehearse:hover{background:#ffefce}
+.family-activity{width:min(718px,96vw);overscroll-behavior:contain;scroll-padding-block:70px 16px}
+.family-activity .dialog-inner{padding-top:0}
+.family-activity .popup-head{position:sticky;top:0;padding:13px 0;background:white;border-bottom:1px solid var(--line);z-index:8}
+.family-activity .popup-head button{width:42px;height:42px}
+.family-activity .lab{margin:14px 0}
+.family-activity .lab h2{font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.family-activity .lab>.flex>button{min-height:40px;flex:none}
+.family-activity .activity-caption{color:#516481;font-size:14px;line-height:1.65}
+.family-activity .buttons{flex-wrap:wrap;margin:4px 0 10px;gap:8px}
+.family-activity .buttons .btn{min-height:44px;padding-inline:12px}
+.family-activity .copy-fallback{width:100%;overflow-wrap:anywhere}
+.activity-switch{display:block;margin-bottom:9px;min-height:44px;font-size:16px;max-width:100%;width:325px;border:1px solid #c9d9ee;color:#254b94;background:#f7faff;padding:8px;border-radius:9px}
 .privacy{color:#58667d;padding:4px 12px 0;font-size:14px;line-height:1.85}
 .privacy h3{font-size:14px;color:#455975}
 .privacy p{margin-top:7px}
@@ -107,7 +123,13 @@
  .family-history button>svg{display:none}
  .situations{gap:5px;margin:12px 0 18px}
  .situations button{padding:6px 9px}
- .family-focus>.btn{width:100%}
+ .family-actions .btn{flex:1 0 auto;padding:9px 11px}
+ .family-activity{max-width:100vw;width:100%;max-height:100dvh;height:100dvh;border:none;border-radius:0}
+ .family-activity .dialog-inner{padding:0 14px calc(16px + env(safe-area-inset-bottom))}
+ .family-activity .popup-head{padding:calc(5px + env(safe-area-inset-top)) 0 5px}
+ .family-activity .lab{padding-top:8px}
+ .family-activity .buttons .btn{padding-inline:9px;flex:1 0 auto}
+ .activity-switch{width:100%}
  .btn.family-link{gap:5px;padding:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){

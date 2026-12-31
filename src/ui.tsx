@@ -65,6 +65,7 @@ let find: ReturnType<typeof searchIndex>
 let fullText=false
 const destinations=[
   {terms:['家长','陪学','家长陪学','陪学小记','家长陪伴'],heading:'家长陪学',href:link('me','family'),description:'看看这一课怎么问，记下孩子的原话'},
+  {terms:['亲子','亲子活动','一起动手','亲子陪学'],heading:'小学亲子活动',href:link('me','family',{try:'psychology-help'}),description:'从一起贴画开始，练习先问再帮忙。可换活动、交换角色或暂停'},
   {terms:['错题','错题本','待复习','复习错题','重做错题'],heading:'再试一试',href:link('me','practice',{mode:'review'}),description:'打开上次留下的练习，每轮最多五道'},
   {terms:['复习已会','温习已会','温习','巩固练习'],heading:'温习已会',href:link('me','practice',{mode:'learnt'}),description:'从已会的课里选出一组练习'},
   {terms:['动手课','互动课','互动实验'],heading:'动手课',href:link('labs'),description:'按年级、学科和关键词找活动'},

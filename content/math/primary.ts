@@ -31,8 +31,8 @@ export const primary: Lesson[] = [
     needs: ["math-same-denominator", "math-common-unit"],
     minutes: 4,
     hook: "半杯水再倒进三分之一杯，为什么不能把分母也加起来？",
-    body: "半杯和三分之一杯里的“一份”大小不同。先给同一只杯子画上更细的等分线，让两次水量都能用整数份来数。可以找两个分母的公倍数作新分母。每份再平分成几小份，分母和分子就一起乘几。",
-    example: "把同一只直筒杯的容量平均分成 6 格，半杯有 3 格，三分之一杯有 2 格。合在一起是 5 个六分之一杯，写成 $3/6+2/6=5/6$ 杯。\n如果把分母也相加，会得到 $2/5$ 杯。它连原来的半杯都不到，倒进更多水，水量怎么会变少呢？",
+    body: "半杯和三分之一杯里的“一份”大小不同。先给同一只杯子画上更细的等分线，让两次水量都能用整数份来数。选两个分母的公倍数作新分母。每份再平分成几小份，分母和分子就一起乘几。这一步叫通分。\n现在每格一样大。添水就把格数相加，倒水就把格数相减。格子的大小不变，分母就不变。",
+    example: "把一只直筒杯的容量平均分成 6 格。半杯是 3 格，三分之一杯是 2 格。\n从半杯开始，添三分之一杯，水面升到第 5 格，$3/6+2/6=5/6$ 杯。如果把分母也相加，得到的 $2/5$ 杯连原来的半杯都不到。\n重新从半杯开始，倒出三分之一杯，水面降到第 1 格，$3/6-2/6=1/6$ 杯。把倒出的 2 格加回来检查，正好回到半杯。",
     quiz: ["同一张纸先用去 $1/2$，再用去整张的 $1/4$。共用去多少？", "$3/4$", "$2/6$", "$1/8$", "半张相当于两个四分之一。再加一个四分之一，一共三个四分之一。"],
     refs: [
       ["math-compulsory", "小学部分 · 数与运算（第 24 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=31"],
@@ -40,7 +40,7 @@ export const primary: Lesson[] = [
       ["math-prealgebra-2e", "4.5 Add and Subtract Fractions with Different Denominators", "https://openstax.org/books/prealgebra-2e/pages/4-5-add-and-subtract-fractions-with-different-denominators"],
     ],
     grade: 5,
-    aliases: ["异分母加法"],
+    aliases: ["异分母加法", "异分母减法", "分数相减"],
   },
   {
     id: "math-fraction-product",

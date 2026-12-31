@@ -14,6 +14,10 @@
 | --- | --- |
 | [帮红圆找朋友](https://austinsuun.github.io/learning-atlas/#/learn/math-classify?for=cs-generate) | 先按颜色住进小屋，再改按形状。看看同一张图形卡为什么能换一组朋友。 |
 | [用凑十法做进位加法](https://austinsuun.github.io/learning-atlas/#/learn/math-carry) | 移动两颗珠子，把 8 凑到 10，看看总数为什么不变。 |
+| [用量杯算分数加减](https://austinsuun.github.io/learning-atlas/#/learn/math-fraction-sum?lab=1) | 从半杯倒出三分之一杯。换成 6 格和 12 格的刻度各量一次，看看为什么 1/6 和 2/12 一样多。 |
+| [找出读书会换场地的原因](https://austinsuun.github.io/learning-atlas/#/learn/language-cause?lab=1) | 把纸条放进原因和结果两格。改成先说结果，看看是不是同一件事。 |
+| [看图修改英语句子](https://austinsuun.github.io/learning-atlas/#/learn/english-there?lab=1) | 把书从桌下搬到桌上，分别检查两句话里的 is 和 are。 |
+| [用断掉的尺子量铅笔](https://austinsuun.github.io/learning-atlas/#/learn/physics-measure?lab=1) | 先留下一个位置，再移动铅笔。比较两端读数和它们的差。 |
 | [用网格估计草地覆盖率](https://austinsuun.github.io/learning-atlas/#/learn/biology-patch?lab=1) | 换一张更密的网格，比较 12/16 和 27/36。用手点过的格子解释总点数为什么也要算。 |
 | [接通电路，让灯泡亮起来](https://austinsuun.github.io/learning-atlas/#/learn/physics-loop?lab=1) | 先合上一个开关，再合上另一个，沿着图看电流能不能绕回电池。 |
 | [算清开店卖多少杯才回本](https://austinsuun.github.io/learning-atlas/#/plan/economics-breakeven) | 调整售价和单位成本，比较不同情形下的保本销量。 |
@@ -30,6 +34,8 @@
 
 ![课堂里的凑十法可操作练习](docs/images/carry.png)
 
+孩子说“我知道怎么算，可是为什么要通分？”可以一起试试[纸条、量杯、花田和分果汁这四个活动](docs/math.md#怎样观察孩子有没有理解分数)，每一步都可以指着图讲。
+
 ## 答错以后怎么继续
 
 - 每道题都能先看一条提示。两个干扰项对应两种不同的纠偏。选错后可以重试、展开完整解法，或跳到缺的前置知识。基础题和换情境题分别记录，答错换题保留已通过的基础题。
@@ -42,6 +48,8 @@
 
 [家长陪学](https://austinsuun.github.io/learning-atlas/#/me/family)区分打开课程、自己标记已会、答对、看提示和重试。也可以在这里练习如何接话，或手动记下一个有意思的发现。大学课堂提供同伴讨论问题。图中为测试用的示例记录。
 
+有动手课时，点「一起动手」可以在陪学页先试一遍。这里不计分，不修改课程进度。试试[一起贴画](https://austinsuun.github.io/learning-atlas/#/me/family?try=psychology-help)，先问要不要帮忙，听到“我自己来”就松手。也可以[轮流讲故事](https://austinsuun.github.io/learning-atlas/#/me/family?try=education-question-map)，讲完一遍再少看一句提示。7 个小学亲子活动都能交换角色或暂停。关闭、刷新或换活动后从头开始。「复制活动链接」只带活动编号。
+
 ![先倾听再提问的家长陪学页](docs/images/family.png)
 
 ## 目前能学什么
@@ -51,8 +59,8 @@
 | 知识地图 | 32 门学科，2,876 节短课，4,201 条直接先修关系，274 个学科发展节点 |
 | 学段 | 幼儿园 97 节、小学 492 节、初中 695 节、高中 732 节、大学 860 节 |
 | 学科目标 | 910 个，所有在架短课均至少接入一个学科目标 |
-| 随堂练习 | 每课两道，共 5,752 道。其中 925 道支持直接填数，包括能识别等值分数和精确小数的[通分与分数加减](https://austinsuun.github.io/learning-atlas/#/learn/math-fraction-sum) |
-| 动手课 | 446 节，覆盖全部 32 门学科。幼儿园 97 节、小学 167 节、初中 68 节、高中 60 节、大学 54 节 |
+| 随堂练习 | 每课两道，共 5,752 道。其中 925 道可以自己填数，含 48 道可填等值分数或精确小数的题 |
+| 动手课 | 498 节，覆盖全部 32 门学科。幼儿园 97 节、小学 219 节、初中 68 节、高中 60 节、大学 54 节 |
 | 低龄动手课 | 全部学前课程和建议从一、二年级起步的课程都能直接操作。可按年级和年龄选课，例如[一年级数学](https://austinsuun.github.io/learning-atlas/#/labs/math?stage=小学&grade=1) |
 | 本科入门 | 依据教育部 2026 年目录，覆盖 13 个门类、92 个专业类和 883 个专业。每个专业有独立任务，另有 93 组共同入门问题 |
 | 目标挑战 | 910 个学科目标与 883 个专业任务，共 1,793 份可展开的参考解法或作品示例 |

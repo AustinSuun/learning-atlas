@@ -1,6 +1,6 @@
 # 历史学
 
-[历史课程包](../content/history/index.ts)有 135 节短课、40 个[学习目标](../content/history/goals.ts)和 13 个[学科发展节点](../content/history/timeline.ts)。每节从一个具体问题开始，配有示范、换情境的三选一练习和错因解释。独立课程预计共 584 分钟，未计跨学科补课、访谈、查档或完成作品的时间。
+[历史课程包](../content/history/index.ts)有 135 节短课、40 个[学习目标](../content/history/goals.ts)和 13 个[学科发展节点](../content/history/timeline.ts)。每节从一个具体问题开始，配有示范、基础自测、换情境练习和错因解释。独立课程预计共 584 分钟，未计跨学科补课、访谈、查档或完成作品的时间。
 
 ## 从什么问题开始
 

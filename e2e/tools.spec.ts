@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test'
 test('可以通过搜索回到陪学、错题和动手课',async({page})=>{
   await page.goto('./#/learn/math-classify')
   await expect(page.locator('.question')).toBeVisible()
-  for(const [q,expected] of [['陪学小记','.family-focus'],['错题本','.quick-sheet'],['动手课','.lab-card']]){
+  for(const [q,expected] of [['陪学小记','.family-focus'],['错题本','.quick-sheet'],['动手课','.lab-card'],['亲子活动','.family-activity .stg-box']]){
     await page.getByRole('button',{name:'搜索',exact:true}).click()
     const field=page.getByLabel('搜索目标、学科或知识点',{exact:true})
     await field.fill(q)
