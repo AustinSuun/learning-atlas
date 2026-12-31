@@ -82,7 +82,13 @@
 .finish p,.congrats p{margin-top:10px;line-height:1.85;color:var(--copy)}
 .finish .btn{margin-top:16px}
 .lesson{padding:clamp(22px,3.15vw,43px);font-size:17px;line-height:1.97;color:#273955}
-.lesson h1{font-size:clamp(25px,2.2vw,32px);margin-bottom:18px}
+.lesson .lesson-title{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;margin:12px 0 14px;flex-wrap:wrap}
+.lesson-title>div{display:flex;gap:15px}
+.lesson-title .speak{min-height:38px}
+.lesson .lesson-title h1{font-size:clamp(25px,2.2vw,32px);margin:0;overflow-wrap:anywhere;max-width:100%}
+.lesson-meta .topic{gap:7px}
+.lesson-time{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-left:4px}
+.lesson-meta{gap:10px}
 .lesson h2{font-size:20px}
 .hook{color:#2c53bf;font-size:18px;font-weight:580;line-height:1.7;margin-bottom:19px}
 .lesson-text p+p,.example p+p{margin-top:14px}
@@ -121,6 +127,7 @@
 .sources{border-top:1px solid var(--line);padding-top:17px;margin-top:26px;font-size:14px;color:var(--muted);line-height:1.6}
 .sources summary{font-weight:540}
 .sources summary small{padding-left:5px}
+.sources summary small{display:inline;margin:0}
 .sources a{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-top:15px;color:#37568f}
 .sources a:hover strong{color:var(--blue)}
 .sources small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
@@ -198,6 +205,10 @@
   .filters select{font-size:13px;min-width:0;flex:1;max-width:49%}
   .filters .muted{font-size:13px;width:100%}
   .lesson{padding:18px 16px;font-size:16px;line-height:1.88}
+  .lesson .lesson-title{margin:10px 0}
+  .lesson-title>div{gap:13px}
+  .lesson-meta .topic{gap:5px;font-size:13px}
+  .lesson-meta .subject-mark{width:28px;height:28px}
   .hook{font-size:17px}
   .example{margin-top:18px;padding:15px}
   .lesson .between-tools .plain-link{font-size:13px;gap:4px}
@@ -221,4 +232,9 @@
   .records .pills{gap:3px}.records .pills button{padding:6px 7px}
   .records .result-row>.quiet,.records .result-row>.ok{display:none}
   .record-row small{flex-shrink:0}
+}
+@media(max-width:360px){
+  .lesson-meta .subject-mark{display:none}
+  .lesson-meta .topic{gap:4px}
+  .lesson-meta{gap:4px}
 }

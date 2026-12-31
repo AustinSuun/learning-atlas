@@ -12,7 +12,7 @@ export const reasoning: Lesson[] = [
     minutes: 5,
     hook: "“今天操场积水，所以接力赛应改期。”有人不同意，先问哪一句？",
     body: "结论是说话人想让你接受的判断。前提是他拿来支持判断的理由。把两者分别写成能单独读通的句子，再用“因为……所以……”检查方向。结论也可能放在开头。",
-    example: "“读书会得换地方。原教室正在施工，其他人也听不清朗读。”换地方是建议，施工和听不清是理由。若质疑隔音情况，就定位到了其中一条前提。",
+    example: "“读书会得换地方。原教室正在施工，大家听不清朗读。”先把建议挪到末尾，重说成“因为原教室施工，大家听不清，所以读书会得换地方”。若质疑大家是否真听不清，就在查前提。若提议改时间，就在讨论有没有别的办法。",
     quiz: ["“这幅画应挂在内墙，因为门边阳光直射，颜料容易褪色。”要大家接受的结论是什么？", "应把画挂在内墙", "门边有直射阳光", "颜料容易褪色", "问说话人最后想让大家做什么。阳光和褪色说明为什么要换位置，句子放在最前面的建议才是结论。"],
     refs: [
       ["philosophy-critical", "1.2: Identifying Arguments", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/01%3A_Reconstructing_and_Analyzing_Arguments/1.02%3A_Identifying_Arguments"],
@@ -32,7 +32,7 @@ export const reasoning: Lesson[] = [
     hook: "对方说晚自习最后十分钟安静看书，怎么辩着辩着就成了“禁止讨论”？",
     body: "先保留对方给出的时间、对象和限制词，连同最强的理由复述一遍，请对方确认。把主张夸大成容易打倒的版本再攻击，犯了稻草人谬误。确认后再针对原话提异议。",
     example: "对方提议雨天开放走廊散步，理由是操场湿滑。复述时保留“雨天”和“散步”，再问走廊狭窄会不会拥挤。指责他想把走廊改成跑道，偏离了讨论。",
-    quiz: ["“建议周五允许各组自选一次阅读材料。”哪条质疑直接针对这个方案？", "如何保证周五选的材料适合全组的阅读水平", "每天都取消指定阅读，进度怎么办", "你反对老师挑选书目，为什么还听课", "原倡议限定周五、一次和小组自选。把它说成每天取消指定阅读或反对老师选书，会避开方案原来的难点。"],
+    quiz: ["“建议周五允许各组自选一次阅读材料。”哪条质疑直接针对这个方案？", "如何保证周五选的材料适合全组的阅读水平", "每天都取消指定阅读，进度怎么办", "每个人各选一本，怎么让组员读到同一篇材料", "原倡议限定周五、一次和小组自选。改成每天取消指定阅读或每人各选一本，都换掉了原方案的限制。"],
     refs: [
       ["philosophy-open", "2.3 Developing Good Habits of Mind", "https://openstax.org/books/introduction-philosophy/pages/2-3-developing-good-habits-of-mind"],
       ["philosophy-critical", "4.3: Fallacies of Relevance", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/04%3A_Informal_Fallacies/4.03%3A_Fallacies_of_Relevance"],
@@ -50,8 +50,8 @@ export const reasoning: Lesson[] = [
     minutes: 5,
     hook: "经常迟到的人指出校钟快了，他的话值不值得查？",
     body: "把人和证据分开。若一条理由可以独立检查，就直接去查。若结论只能依靠证人转述，观察条件、相关专长与利益冲突会影响可信度，仍需说明它们怎样影响这次陈述。",
-    example: "批评同学爱迟到，无法校准校钟。拿一个可靠的报时源同时对照，能检查钟差。若他只说“我远远看见慢了五分”，距离才可能与读数可靠性相关。",
-    quiz: ["有人用公开账单指出总数加错了。哪种回应能直接检验这条质疑？", "按账单逐行重算并核对有无遗漏", "指出质疑者昨天也算错题", "请最受欢迎的同学表态", "账单让别人有机会独立核算。以前的失误和谁更受欢迎，都没有改变这一列金额的和。"],
+    example: "把校钟和可靠报时源放在同一时刻比较。报时源显示8点，校钟显示8点05分，就能核到校钟快5分钟。若只剩迟到同学的一句“我隔着操场看快了五分”，距离和能否看清刻度才是值得查的因素。",
+    quiz: ["有人用公开账单指出总数加错了。哪种回应能直接检验这条质疑？", "按账单逐行重算，并核对有没有漏项", "核对质疑者最近几次计算的正确率", "请原先经手这份账单的人回忆是否算过", "按同一列数据重算，可以找出差额在哪一步出现。以往的正确率有助于估计可靠程度，经手人的回忆可了解办理过程，都没有核对这次加法。"],
     refs: [
       ["philosophy-open", "5.5 Informal Fallacies", "https://openstax.org/books/introduction-philosophy/pages/5-5-informal-fallacies"],
       ["philosophy-critical", "4.3: Fallacies of Relevance", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/04%3A_Informal_Fallacies/4.03%3A_Fallacies_of_Relevance"],
@@ -89,7 +89,7 @@ export const reasoning: Lesson[] = [
     hook: "“八成同学想取消排队，所以就应该取消。”赞成票能独自决定吗？",
     body: "事实判断描述情况。规范判断说应该怎样做。由调查结果提出主张时，找出连接它们的价值前提，看看它是否也适用于少数人的处境。争议可能出在统计，也可能出在决定规则。",
     example: "“开放晚间球场能多服务四十人”是一项预测。“应以使用人数最多为首要标准”才把它推向决策。若居民需要安静，就得说明怎样权衡人数和休息。",
-    quiz: ["“老树维护费用最高，因此应最先砍掉。”哪项能直接补出这条推理借用的价值标准？", "决定先砍谁时，削减维护费应压倒其他考虑", "老树比新树高", "维护费用可以按年统计", "高矮和统计周期仍在描述情况。“削减维护费应压倒其他考虑”说明了为什么费用能决定行动，也让人有机会质疑是否忽略了遮阴与生态价值。"],
+    quiz: ["有人说“这棵老树每年维护费最高，因此应该最先砍掉”。哪项最直接补出他给砍树次序设定的价值标准？", "决定先砍哪棵时，应优先处理每年维护费最高的树", "维护费应按人工和材料两项分别列出，再计算合计数", "园方应连续三年用同样的办法记录维护费，方便比较", "三项都带有“应”，但分别规定了砍树次序、费用构成和统计办法。把每年费用最高的树排在最前，才能从费用排名推到行动先后。还要追问，这条规则是否忽略了遮阴、生态等价值。"],
     refs: [
       ["philosophy-high", "必修模块 4《哲学与文化》2.1 价值观差异与冲突、价值判断（第 23 页）", "https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/4a0a03c5d4584a14bd705771cafac96b.pdf#page=26"],
       ["philosophy-open", "8.1 The Fact-Value Distinction", "https://openstax.org/books/introduction-philosophy/pages/8-1-the-fact-value-distinction"],
@@ -108,7 +108,7 @@ export const reasoning: Lesson[] = [
     hook: "勇敢就是完全不害怕吗？怎样让提问推动讨论？",
     body: "先请对方给出一个可重复使用的定义。再找双方都愿意承认的例子，看原定义能否容纳。若双方的判断冲突，问哪一条需要修改。追问的成果也可以是知道原先的答案还差在哪里。",
     example: "“勇敢就是毫不害怕。”一个人不知道脚下有洞而径直走过，算勇敢吗？一个人虽害怕仍向大人求助救人呢？一进一出，提示要考虑对危险的理解和行动的理由。",
-    quiz: ["同伴说“慷慨就是花的钱多”。哪句追问最能检验“花得多就算慷慨”？", "一个人花很多钱只给自己买东西，也算慷慨吗", "你上个月花了多少钱", "哪个同学说话最大声", "要检验的是充分性，应找花得多却可能不慷慨的人。只问花费还没有判断慷慨，音量和定义也无关。"],
+    quiz: ["同伴说“慷慨就是花的钱多”。哪句追问最能检验“花得多就算慷慨”？", "一个人花很多钱只给自己买东西，也算慷慨吗", "你上个月花了多少钱", "有人花钱很少却肯和朋友分享，也算慷慨吗", "要检查的是“花得多就够了”这一个方向。找花费多却未必慷慨的例子最直接。分享少量东西能检查相反的方向，即慷慨是否一定要花很多钱。"],
     refs: [
       ["philosophy-high", "选修模块 3《历史上的哲学家》3.2 苏格拉底、柏拉图与亚里士多德（第 35 页）", "https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/4a0a03c5d4584a14bd705771cafac96b.pdf#page=38"],
       ["philosophy-open", "1.3 Socrates as a Paradigmatic Historical Philosopher", "https://openstax.org/books/introduction-philosophy/pages/1-3-socrates-as-a-paradigmatic-historical-philosopher"],
@@ -125,8 +125,8 @@ export const reasoning: Lesson[] = [
     minutes: 5,
     hook: "“这间活动室很自由，自由的东西都不用付钱，所以活动室免费。”问题出在哪儿？",
     body: "给论证里重复出现的关键词各写一个能放回原句的解释。若前后必须用不同解释，连接两步的共同概念就消失了。不同场合可以一词多义，同一条推理需要交代含义何时改变。",
-    example: "“活动自由”说的是能自主安排活动。“免费”说的是不用交费。换回明确的词，便要另找一条能把自主安排和不收费连起来的前提。",
-    quiz: ["“轻的东西容易拿起。这个任务很轻，所以能单手把它拿起来。”这里的两个“轻”各指什么？", "先指重量小，后指负担小", "都指重量小", "先指颜色浅，后指声音小", "物品能否拿起取决于重量，任务轻常说难度或负担小。字形相同掩盖了属性变化，颜色和声音也不合原句。"],
+    example: "“高的东西要用梯子才能够到。这本书的评价很高，所以要用梯子才能够到这本书。”第一处的“高”可以用距离描述，第二处表示读者很喜欢。把书放在手边，它的评价仍可能很高，结论却不成立。",
+    quiz: ["“轻的东西容易拿起。这个任务很轻，所以能单手把它拿起来。”这里的两个“轻”各指什么？", "先指重量小，后指负担小", "先指重量小，后也指重量小", "先指负担小，后指重量小", "单手拿起说的是物品重量，完成任务时说轻，通常是说难度或负担小。把两个意思按各自出现的次序写回去，前后就接不上了。"],
     refs: [
       ["philosophy-high", "选择性必修模块 3《逻辑与思维》2.4 逻辑错误与基本规律（第 31 页）", "https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/4a0a03c5d4584a14bd705771cafac96b.pdf#page=34"],
       ["philosophy-critical", "1.11: Evaluating Language", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/01%3A_Reconstructing_and_Analyzing_Arguments/1.11%3A_Evaluating_Language"],
@@ -144,8 +144,8 @@ export const reasoning: Lesson[] = [
     minutes: 6,
     hook: "论证得出了一个真的结论，就一定推得对吗？",
     body: "演绎有效指找不到前提全真而结论为假的情形。先假定各个前提成立，试造反例。再把假定撤掉，逐条核实前提。演绎有效并且前提都真的论证称为健全论证。",
-    example: "“所有哺乳动物都会飞，海豚是哺乳动物，所以海豚会飞。”若前两句都成立，结论逃不掉，形式有效。现实里第一句就是假的，整个论证不健全。",
-    quiz: ["“所有三角形都有三条边。这个图形是三角形。所以它有三条边。”若检查后发现图形其实是正方形，哪项诊断准确？", "推理形式有效，第二个前提不真", "结论为假就说明推理形式无效", "只要第一句真，整个论证就健全", "把图形当成三角形时，三边必然跟着来。实际图形不满足第二个前提，伤及健全性，无法用来构造前提全真的反例。"],
+    example: "画两层圈，海豚在哺乳动物圈内。假如“所有哺乳动物都会飞”，就把整个哺乳动物圈放进会飞动物圈，海豚也被包含进去。再查事实，一头不会飞的鲸就能推翻这条假设。它指出的是前提有误，没能造出“前提全真而结论假”的情形。",
+    quiz: ["“所有三角形都有三条边。这个图形是三角形。所以它有三条边。”若检查后发现图形其实是正方形，哪项诊断准确？", "推理形式有效，实际图形不满足第二个前提", "推理形式无效，实际图形给出了反例", "论证健全，关于三角形的第一句符合定义", "假定这个图形真是三角形，就推得它有三条边。换成实际的正方形，结论确实为假，但第二个前提也随之为假。这个正方形能揭示前提有误，不能反驳推理形式。"],
     refs: [
       ["philosophy-critical", "1.6: Validity", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/01%3A_Reconstructing_and_Analyzing_Arguments/1.06%3A_Validity"],
       ["philosophy-critical", "1.7: Soundness", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/01%3A_Reconstructing_and_Analyzing_Arguments/1.07%3A_Soundness"],
@@ -163,8 +163,8 @@ export const reasoning: Lesson[] = [
     minutes: 5,
     hook: "周一至周三来得早都能借到球，周四就一定借得到吗？",
     body: "归纳用已观察的情形支持未观察的结论。比一比样本和要预测的情形在关键条件上有多像，尤其留意漏掉的时段和例外。即使支持很强，结论通常也要给新证据留余地。",
-    example: "前三天都在普通上课日，周四恰逢运动会。需求变了，旧记录就难以保证有球。可以先查往年运动会的借用记录，再给出有条件的预测。",
-    quiz: ["摊主只问了早晨排队的人，就说“全天顾客普遍想提前开门”。补哪类信息最能检查归纳的范围？", "在午后和晚间也抽取顾客询问", "把同一队客人再问三遍", "只请早到顾客写得更详细", "结论涉及全天，样本只来自早晨，恰好可能偏爱早开门。重复提问和收集更长的理由都没有补上其他时段。"],
+    example: "前三天都是普通上课日，小南每天中午都借到了球。周四恰逢运动会。若球被提前借给各队，前三天的记录再准确，也很难预测周四中午的库存。可以先查往年运动会的借用记录，再核对今年备了多少球。",
+    quiz: ["摊主只问了早晨排队的人，就说“全天顾客普遍想提前开门”。补哪类信息最能检查归纳的范围？", "在午后和晚间也抽取顾客询问", "在另外三个上课日早晨分别抽取顾客", "从早晨队伍的前中后段分别抽取顾客", "早晨排队的人可能格外盼望早开门。换日期能扩大天数，换队伍位置能覆盖不同排队次序，但仍漏掉了午后和晚间才来的顾客。"],
     refs: [
       ["philosophy-high", "选择性必修模块 3《逻辑与思维》2.3 演绎、归纳与类比推理（第 31 页）", "https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/4a0a03c5d4584a14bd705771cafac96b.pdf#page=34"],
       ["philosophy-critical", "3.1: Inductive Arguments and Statistical Generalizations", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/03%3A_Evaluating_Inductive_Arguments_and_Probabilistic_and_Statistical_Fallacies/3.01%3A_Inductive_Arguments_and_Statistical_Generalizations"],
@@ -183,7 +183,7 @@ export const reasoning: Lesson[] = [
     hook: "隔壁班实行轮值后更整洁，照搬到我们班会有效吗？",
     body: "类比从甲在某方面的表现推测乙也会如此。先说出促成结果的机制，再挑与机制有关的相似点，最后寻找足以改变结果的差异。相似点的数量不如与结论的关联重要。",
     example: "隔壁班轮值有效，可能因为下课后每组都有整理时间。两个班人数相同，但我班下课即换教室。先调整交接时段再试，比照搬同一张名单更有根据。",
-    quiz: ["一座城市靠遮阳棚降低站台日晒，另一座想借鉴。哪一项差异最该先查？", "两地站台朝向与正午遮蔽范围", "两座城市名字的长短", "当地公交卡的颜色", "遮阳靠挡住入射阳光，朝向能改变阴影落点。地名和卡色相差再多，也没有解释遮阳效果会怎样变。"],
+    quiz: ["一座城市靠遮阳棚降低站台日晒，另一座想借鉴。哪一项差异最该先查？", "两地站台朝向与正午遮蔽范围", "两地公交线路总数与车辆载客量", "两地售票方式与乘车费用的差别", "遮阳靠挡住射向等候者的阳光。朝向会改变阴影落点，线路规模和票价本身却不能告诉我们棚下哪片区域能挡住太阳。"],
     refs: [
       ["philosophy-high", "选择性必修模块 3《逻辑与思维》2.3 演绎、归纳与类比推理（第 31 页）", "https://jnsyz.jinan-edu.cn/cms_files/complat3/3480702/attach/202512/4a0a03c5d4584a14bd705771cafac96b.pdf#page=34"],
       ["philosophy-critical", "3.3: Analogical Arguments", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/03%3A_Evaluating_Inductive_Arguments_and_Probabilistic_and_Statistical_Fallacies/3.03%3A_Analogical_Arguments"],
@@ -200,8 +200,8 @@ export const reasoning: Lesson[] = [
     minutes: 6,
     hook: "一排桌面只有靠窗那张是湿的。怎样区别漏雨和打翻水杯？",
     body: "溯因推理从现象提出候选解释。看各自能解释多少线索、要额外假定什么，再找一项双方预期不同的观察。暂时最好的解释仍可能被第三种解释替代。",
-    example: "漏雨可能在窗框到桌面留下连续水痕，杯子打翻更可能在杯旁有水。若窗框和靠墙一侧湿，杯边干燥，就优先查窗缝，同时保留清洁时溅水的可能。",
-    quiz: ["阅览室灯不亮，可能是整层断电，也可能仅这只灯坏了。哪条新线索最能区分这两种解释？", "同层其他接在市电上的灯现在都亮着", "今天是星期四", "这盏灯昨晚还能亮", "同层其他灯现在亮着，与整层断电冲突，却容许单灯损坏。昨晚正常和今天的日期都能与两种解释相容。"],
+    example: "桌上有水，可能是窗框漏雨，也可能是水杯打翻。先问各自还会留下什么痕迹。漏雨可能从窗框流到桌面，打翻杯子更容易在杯旁留下水。若窗框到桌边有连续水痕，杯旁干燥，就先查窗缝。清洁时溅水等第三种解释仍需考虑。",
+    quiz: ["阅览室只有一盏灯被报告不亮。甲猜整层市电都停了，乙猜只是这只灯损坏。哪条新线索最能区分两种解释？", "同层其他接在市电上的灯现在都亮着", "管理员和读者此刻都看到这只灯没亮", "昨晚闭馆前，这只灯和走廊灯都能亮", "同层其他市电灯现在亮着，与整层断电冲突，却容许单灯损坏。管理员再看一次只确认现象，昨晚正常也容许今天出现两种故障。"],
     refs: [
       ["philosophy-sep", "Abduction · 1.1 Deduction, induction, abduction", "https://plato.stanford.edu/entries/abduction/#DedIndAbd"],
       ["philosophy-critical", "3.2: Inference to the Best Explanation and the Seven Explanatory Virtues", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/03%3A_Evaluating_Inductive_Arguments_and_Probabilistic_and_Statistical_Fallacies/3.02%3A_Inference_to_the_Best_Explanation_and_the_Seven_Explanatory_Virtues"],
@@ -220,7 +220,7 @@ export const reasoning: Lesson[] = [
     hook: "反方举出了真实的例外，还能保留主张吗？",
     body: "把原主张、最强理由和连接规则写出来。给异议标出它反对的是事实、连接规则还是适用范围。若例外只打中一部分，说明为什么缩小范围，留下还能成立的结论和下一步要查的材料。",
     example: "“所有社团都该线上报名，因为便于统计。”异议是部分人缺少设备。它没有否认统计方便，却击中了“方便就能取消其他渠道”。修订为线上汇总，同时接收现场登记。",
-    quiz: ["对“所有教室课间都要开窗通风”，同学提出室外污染严重的例外。哪项回应直接吸收了这个异议？", "增加室外空气合适的条件，并另议污染时的通风方案", "批评同学过分挑剔", "再说一遍新鲜空气的重要性", "异议针对适用条件。保留通风目的并调整执行条件能回应例外，指责对方或重复好处都绕开了问题。"],
+    quiz: ["对“所有教室课间都要开窗通风”，同学提出室外污染严重的例外。哪项回应直接吸收了这个异议？", "增加室外空气合适的条件，并另议污染时的通风方案", "把每次开窗统一改为五分钟并要求各班登记", "重申换气有利健康，请各班严格按原计划执行", "异议针对室外污染严重时是否适用。可保留通风目的，另行考虑这类时段的办法。缩短时长或强调好处，都没有回答污染时是否适合开窗。"],
     refs: [
       ["philosophy-open", "2.6 Writing Philosophy Papers", "https://openstax.org/books/introduction-philosophy/pages/2-6-writing-philosophy-papers"],
       ["philosophy-critical", "1.12: Evaluating a Real-Life Argument", "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Introduction_to_Logic_and_Critical_Thinking_2e_(van_Cleave)/01%3A_Reconstructing_and_Analyzing_Arguments/1.12%3A_Evaluating_a_Real-Life_Argument"],

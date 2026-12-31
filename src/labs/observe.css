@@ -1,0 +1,68 @@
+.ob-lab{display:grid;gap:12px;container-type:inline-size;color:#2b446a;font-size:15px;line-height:1.7;margin-top:14px;font-variant-numeric:tabular-nums;grid-template-columns:minmax(0,1fr)}
+.ob-lab h3{font-size:18px}
+.ob-lab p{margin:0}
+.ob-lab h3+p{margin-top:-7px}
+.ob-lab small{font-size:13px;line-height:1.65;color:#516585}
+.ob-row,.ob-pick,.ob-log>div,.ob-lab button{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ob-row,.ob-log>div{justify-content:space-between}
+.ob-row>span{flex:1 1 120px}
+.ob-lab button{min-width:44px;min-height:44px;padding:7px 13px;background:white;border:1px solid #c1d3ef;justify-content:center;gap:6px;font-weight:570;color:#274aa5;font-size:15px;border-radius:10px}
+.ob-lab button svg{width:17px;height:17px}
+.ob-lab button:hover:enabled{border-color:#527dfa;background:#edf3ff}
+.ob-lab button:disabled{background:#f3f6fc;color:#687790;border-color:#d7deee;cursor:default}
+.ob-lab button[aria-pressed=true],.ob-lab button.ob-primary:enabled{background:#3058d7;color:#fff;border-color:#3058d7}
+.ob-lab button[aria-pressed=true]:hover,.ob-lab button.ob-primary:hover:enabled{background:#173eaf;border-color:#173eaf}
+.ob-lab button:focus-visible,.ob-lab input:focus-visible{outline:3px solid #082f75;outline-offset:2px;z-index:2}
+.ob-lab input[type=range]{flex:1 1 60px;min-width:55px;width:50%;height:44px;margin:0 2px;cursor:pointer;accent-color:#2556cc}
+.ob-lab .ob-scene{display:block;width:100%;max-width:475px;justify-self:center;border-radius:14px}
+.ob-lab .ob-note{background:#e5f3ee;border-radius:10px;color:#175e50;line-height:1.75;padding:11px 14px}
+.ob-log{background:white;padding:4px 14px;border:1px solid #dce5f4;border-radius:10px}
+.ob-log>div{padding:7px 0;font-size:14px}
+.ob-log>div+div{border-top:1px dashed #dde5ef}
+.ob-lawn-pair,.ob-wind-pair{display:grid;align-items:center;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ob-lawn,.ob-compass{position:relative;aspect-ratio:1;width:100%;max-width:318px;justify-self:center}
+.ob-lawn{display:grid;border:1px solid #66977b;border-radius:10px;overflow:hidden}
+.ob-lawn>svg,.ob-compass>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ob-lawn button,.ob-lawn button:hover:enabled,.ob-lawn button[aria-pressed=true],.ob-lawn button[aria-pressed=true]:hover{position:relative;margin:0;min-height:0;min-width:0;background:transparent;border:.5px solid #30494766;display:grid;padding:0;place-items:center;border-radius:0}
+.ob-lawn button:focus-visible{outline-offset:-3px}
+.ob-lawn button:hover:enabled{background:#ffffff47}
+.ob-lawn button span{width:10px;height:10px;display:grid;place-items:center;background:#253c43;border:2px solid white;border-radius:50%}
+.ob-lawn button[aria-pressed=true] span,.ob-lawn .ob-miss span{background:#2453bc;color:white;width:25px;height:25px;font-weight:700}
+.ob-lawn button svg{stroke-width:3}
+.ob-lawn .ob-miss{box-shadow:inset 0 0 0 3px #bc5100}
+.ob-lawn .ob-miss span,.ob-lawn .ob-miss[aria-pressed=true] span{background:#ad450a}
+.ob-counter{display:grid;gap:12px;min-width:0}
+.ob-counter .ob-row{justify-content:start}
+.ob-compass{max-width:286px}
+.ob-compass button{position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:50%;height:46px;width:46px;font-size:14px}
+@container(min-width:510px){
+ .ob-lawn-pair,.ob-wind-pair{grid-template-columns:1.28fr 1fr;gap:20px}
+}
+@container(max-width:340px){
+ .ob-lab button{font-size:14px;padding:7px 9px}
+ .ob-lawn button,.ob-compass button{padding:0}
+ .ob-pick,.ob-row,.ob-log>div{gap:6px}
+ .ob-log{padding:4px 8px}
+ .ob-log>div{font-size:13px}
+ .ob-row>button svg{display:none}
+ .ob-lab .ob-note{padding:10px 12px}
+}
+@container(max-width:268px){
+ .ob-pick button{flex:1 0 60px;padding:5px 4px;font-size:13px}
+ .ob-row,.ob-counter{font-size:14px}
+ .ob-compass button{width:44px;height:44px}
+ .ob-log>div{font-size:12px}
+}
+.ob-lab .ob-scene:has(+.ob-cups){border-radius:12px 12px 0 0}
+.ob-cups{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:14px;background:#e2ecfc;margin-top:-12px;justify-self:center;max-width:475px;width:100%;padding:0 0 5px;border-radius:0 0 12px 12px}
+.ob-cups b{display:block}
+@container(max-width:340px){
+ .ob-shadow text{font-size:15px}
+ .ob-ruler text{font-size:15px}
+}
+@container(max-width:266px){
+ .ob-lab .ob-pick button{padding:4px;text-align:center}
+ .ob-shadow text{font-size:16px}
+ .ob-ruler text{font-size:16px}
+ .ob-cups{font-size:13px}
+}

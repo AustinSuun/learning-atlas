@@ -1,5 +1,15 @@
+import {workshops} from './labs/workshops'
+
 /** 轻量课堂索引。图、搜索和动手课目录均可用，组件及各自样式只在打开该课后加载。 */
 export const labGroups: Record<string, Record<string, string>> = {
+  ...workshops,
+  EarlyMath: {
+    'math-classify':'按颜色和形状，帮图形找朋友',
+    'math-pair':'给小汽车找车位，看看谁有剩',
+    'math-pattern':'拍手和跺脚，接着做一组',
+    'math-shape':'数一数图形的角，再转一转',
+    'math-position':'小球在哪里？换个参照物说一说',
+  },
   Primary: {
     'math-carry':'移动彩珠，凑出一个十',
     'math-count':'把草莓摆成一圈再数',

@@ -12,8 +12,8 @@ export const interaction: Lesson[] = [
     minutes: 5,
     hook: "一个人经常迟到和整条公交线路的乘客一起迟到，值得追问的地方相同吗？",
     body: "社会学的想象力把个人经历同更大的安排联系起来。先看困难有没有集中在某一群人、时段或场所，再找大家共同面对的条件。发现共同模式能提出新解释，不能直接判定某一个人为什么迟到。",
-    example: "小林迟到时，先问他几点出门。若同一线路上的同学连续一周都晚到，就还要核对班次和施工日期。换线路的同学若很少受影响，会让这个比较更有用。",
-    quiz: ["多名住在同一小区的同学突然无法按时提交在线作业。哪项调查最能补上共同条件？", "核查该小区网络维修时间，和其他小区比较", "只让其中一人重新写时间表", "直接认定全班都不愿学习", "问题集中在特定区域和时间，共同网络条件值得检查。个人时间表没有比较，行为模式也不足以推断全班的动机。"],
+    example: "假设甲、乙两条公交线各有 10 名同学。在施工前的星期一，两组各有 1 人迟到。施工后的星期一，甲线有 6 人迟到，乙线仍是 1 人。先查施工是否恰好影响甲线，再核对两条线这几天的到站记录。\n若两条线都变成 6 人迟到，就该再查全校是否改了上课时间。两种记录里甲线的数字相同，要追问的共同条件却不同。",
+    quiz: ["多名住在同一小区的同学突然无法按时提交在线作业。哪项调查最能补上共同条件？", "核查该小区网络维修时间，和其他小区比较", "追踪某位同学每天几时起床、几时写作业", "询问全班最常用哪种在线学习工具", "问题集中在特定小区和时段，把维修时间与提交受阻时间对齐，再找其他小区比较，能检查一项共同条件。个人作息和全班常用工具没有对上这次集中的范围。"],
     refs: [
       ["society-open", "1.1 What Is Sociology?", "https://openstax.org/books/introduction-sociology-3e/pages/1-1-what-is-sociology"],
       ["society-world", "1.1 The Sociological Perspective", "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s04-01-the-sociological-perspective.html"],
@@ -32,7 +32,7 @@ export const interaction: Lesson[] = [
     hook: "没人专门讲过怎样在群里求助，新成员怎么很快学会先说自己试过哪些办法？",
     body: "社会化是人在交往中学习规范、角色和做事方式的过程。辨认学习来自哪里，再看示范、提醒和反馈怎样让一个做法被记住。家人、同伴、学校和媒体可能传递不同期待。",
     example: "新人读到群里几条提问，看见写明步骤的人更快得到帮助。下次他也写出已试的方法，伙伴继续回应。这里同伴既提供样例，又给出反馈。",
-    quiz: ["新队员观察老队员训练后收器材，照做时得到队友感谢。最直接的社会化过程是什么？", "同伴示范与反馈帮助他学会队内规矩", "他的年龄增加了一天", "器材有统一的颜色", "示范告诉他怎样做，感谢让他知道集体认可这种做法。年龄和颜色没有解释具体行为从何学来。"],
+    quiz: ["新队员观察老队员训练后收器材，照做时得到队友感谢。最直接的社会化过程是什么？", "同伴示范与反馈帮助他学会队内规矩", "新队员靠个人反复试错摸索存放方法", "新队员读了训练守则后记住规范", "先看别人收器材，再照着做，最后听到感谢。老队员的动作提供示范，感谢让他知道队伍认可这种做法。这里没有读守则或独自试错的记录。"],
     refs: [
       ["society-open", "5.3 Agents of Socialization", "https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"],
       ["society-world", "4.3 Agents of Socialization", "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s07-03-agents-of-socialization.html"],
@@ -50,9 +50,9 @@ export const interaction: Lesson[] = [
     needs: ["society-roles"],
     minutes: 5,
     hook: "社团负责人和接力队员的任务撞在同一小时，和一份工作里要求太多有何不同？",
-    body: "写出每条要求来自哪个身份。不同角色的要求互不相容，叫角色冲突。同一角色内部的多种要求造成压力，常称角色紧张。前者可以协调角色交接，后者可重排一项职责的优先级。",
+    body: "写出每条要求来自哪个身份。不同角色的要求互不相容，叫角色冲突。同一角色内部的多种要求造成压力，常称角色紧张。若连由谁负责、做到什么程度都没说清，还可能遇到角色模糊。分辨时先问要求是否清楚，再看难以兼顾的两条要求分别来自什么身份。",
     example: "队长要带训，同时作为班代表必须参加会议，两种身份撞期。若只当队长，却既要逐一指导又要两分钟内结束训练，压力就来自同一角色内部。",
-    quiz: ["小雨作为校报记者，既要当天发稿又要逐一核对十份材料，时间很紧。这属于什么？", "同一记者角色内的角色紧张", "两种社会角色之间的冲突", "因为任务多，所以没有角色期待", "时限和核对要求都来自记者这一个身份。任务的条数不能直接当作角色数，压力恰恰来自清楚的期待。"],
+    quiz: ["小雨作为校报记者，既要当天发稿又要逐一核对十份材料，时间很紧。这属于什么？", "同一记者角色内的角色紧张", "两种社会角色之间的冲突", "职责没有说明造成的角色模糊", "用“以什么身份”给两条要求做标记，发稿和核对都标着记者。两条要求本身很清楚，难在同一份职责里要同时满足它们。"],
     refs: [
       ["society-open", "4.3 Social Constructions of Reality", "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"],
       ["society-world", "5.3 Social Interaction in Everyday Life", "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s08-03-social-interaction-in-everyday.html"],
@@ -71,7 +71,7 @@ export const interaction: Lesson[] = [
     hook: "球场边恰巧都穿蓝衣服的人，算一支队伍吗？",
     body: "按一个共同属性归在一起，可以得到社会类别。偶然聚在同一地点可能只构成临时聚集。若成员有持续互动、彼此认同或稳定期待，就更有理由称为社会群体。要先找交往证据。",
     example: "候车厅里背双肩包的人可以被归为一类。此刻等同一班车的陌生人聚在一起。另一群乘客约好每周结伴、轮流查车次，能指出谁属于小组，群体关系就更明确。",
-    quiz: ["哪项最支持把六位跑步者称作稳定的跑步小组？", "每周约跑并轮流领队，缺席会互相通知", "今天刚好都在河边", "六个人的鞋都是白色", "反复合作和相互期待支持群体判断。同一地点只显示聚集，同色鞋只构成共同属性。"],
+    quiz: ["哪项最支持把六位跑步者称作稳定的跑步小组？", "每周约跑并轮流领队，缺席会互相通知", "连续几周都在同一河段晨跑，时段有重合", "六人都买同款跑鞋，也都报了城市马拉松", "轮流领队、缺席互相通知，说明大家反复合作，对彼此有约定。穿同款跑鞋、报名同一场比赛或碰巧在同一时段跑步，都可能发生在互不认识的人身上。"],
     refs: [
       ["society-open", "6.1 Types of Groups", "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"],
       ["society-world", "6.1 Social Groups", "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s09-01-social-groups.html"],
@@ -90,7 +90,7 @@ export const interaction: Lesson[] = [
     hook: "全组举手赞成，能说明每个人私下都认为方案最好吗？",
     body: "从众是受到群体影响后让判断或行为靠近多数。人可能相信别人掌握更多信息，也可能只是担心显得不合群。比较独立作答和看到他人选择后的回答，再问理由，才能区分两种解释。",
     example: "模拟投票里，小杰私下选甲，看到组员都选乙后改选。他说大家更有经验，提示信息影响。若他说只是不想被笑，则更像规范压力。一次改票本身不能替他说出理由。",
-    quiz: ["小组想减轻“怕和别人不一样”的压力，哪项改动最直接？", "先独立匿名作答，再展示总体结果", "让最受欢迎的同学先公开选择", "把少数意见逐一公开点名", "匿名且先独立选择，能减少当面偏离多数的成本。抢先展示领头者意见或公开少数姓名都可能增加压力。"],
+    quiz: ["小组想减轻“怕和别人不一样”的压力，哪项改动最直接？", "先独立匿名作答，再展示总体结果", "先展示上轮高票方案，再请大家轮流表态", "每人先写下自己的看法，再按姓名宣读", "先独立作答，减少跟着前面的人选。再把姓名隐藏起来，减少意见不同被认出来的担心。公开轮流表态或署名宣读都保留了这种压力。"],
     refs: [
       ["society-open", "6.2 Group Size and Structure", "https://openstax.org/books/introduction-sociology-3e/pages/6-2-group-size-and-structure"],
       ["society-open-psych", "12.4 Conformity, Compliance, and Obedience", "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"],
@@ -110,7 +110,7 @@ export const interaction: Lesson[] = [
     hook: "同样是围坐吃饭，有人觉得安静是尊重，有人觉得热烈交谈才算欢迎。如何理解差异？",
     body: "文化提供共享的符号、价值和做法。研究时先弄清当地参与者如何解释，注意内部也有不同意见。把自己熟悉的尺度当成每个人都应遵守的尺度，容易误读。理解来由以后仍可讨论影响和是否合理。",
     example: "一位访客觉得席间安静很冷淡。主人解释，想让大家专心品尝。另一位家人却喜欢边吃边聊。写观察时保留三种声音，避免把一个家庭概括成整个地区。",
-    quiz: ["有人说“他们节庆时晚到，肯定都不尊重人”。最适合先查什么？", "请不同参与者说明约定时间的含义和到场惯例", "只查自己家聚会迟到会受什么批评", "听一人解释后便断言全地区都这样", "需要核实当地约定及人与人之间的差异。只用自己的规则或只问一人，都容易把局部经验推给所有人。"],
+    quiz: ["有人说“他们节庆时晚到，肯定都不尊重人”。最适合先查什么？", "请不同参与者说明约定时间的含义和到场惯例", "查访客自己家乡通常提前几分钟到场", "请一位主持人介绍他家多年来的到场习惯", "需要核实当地约定及人与人之间的差异。只用自己的规则或只问一人，都容易把局部经验推给所有人。"],
     refs: [
       ["society-open", "3.1 What Is Culture?", "https://openstax.org/books/introduction-sociology-3e/pages/3-1-what-is-culture"],
       ["society-world", "3.3 Cultural Diversity", "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s06-03-cultural-diversity.html"],
@@ -128,8 +128,8 @@ export const interaction: Lesson[] = [
     minutes: 5,
     hook: "一次迟还图书后被叫作“不可靠的人”，之后会发生什么？",
     body: "标签理论关注群体如何界定偏离规范的行为，以及这种界定怎样影响被评价者的机会和自我理解。把最初行为、别人加的标签、后续待遇和后来的表现分开记录，避免用标签反过来解释一切。",
-    example: "一位同学只迟还一次书，后来被拒绝担任图书志愿者。即使他按时完成其他任务，也少了展示可靠性的机会。还要观察他是否获得新的机会，不能把未来结果说死。",
-    quiz: ["一位新手被叫作“总出错的人”。哪项资料最能检验这个标签是否改变了他的机会？", "称呼出现前后，他获得独立练习机会的变化", "只检查第一次做错的是哪道题", "把称呼抄进每次观察记录当成性格", "机会变化直接对应标签后的待遇。第一次失误只涉及起点，反复写标签无法证明这个人有什么固定性格。"],
+    example: "某同学迟还了一次书，随后被叫作“不可靠的人”。原来每月有 10 个图书值班名额，他能轮到 2 次。后来仍有 10 个名额，他报名却一次也没排上。\n要查称呼的影响，可看排班人怎样解释，再比较同期报名条件相近的同学。若全馆临时闭馆，所有人都轮不到，同样的零次就有了另一种解释。",
+    quiz: ["一位新手被叫作“总出错的人”。哪项资料最能检验这个标签是否改变了他的机会？", "称呼出现前后，他获得独立练习机会的变化", "复核第一次做错的题和当时的正确步骤", "统计同伴在一周内一共提过几次这个称呼", "要检验的是练习机会有没有变化，先比较称呼前后拿到任务的次数。第一次答错说明起点，称呼次数说明传播情况，都没有记录机会。再查任务总量和同期规则是否也变了。"],
     refs: [
       ["society-open", "7.2 Theoretical Perspectives on Deviance and Crime", "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"],
       ["society-world", "7.2 Explaining Deviance", "https://saylordotorg.github.io/text_sociology-understanding-and-changing-the-social-world-comprehensive-edition/s10-02-explaining-deviance.html"],
@@ -148,7 +148,7 @@ export const interaction: Lesson[] = [
     hook: "“转学生都不熟悉环境，所以不许他们参加导览队。”这句话里有什么不同层次？",
     body: "刻板印象把某种特征笼统归给一类人。偏见指基于所属群体预先形成的评价或态度。歧视表现在因群体身份而施加不利的区别待遇。判断时分开记录说法、态度和实际行动。",
     example: "说“新人都不懂路线”是概括，听见是新人就心生反感是态度，拒绝给所有新人试讲机会则改变了待遇。若确实要熟悉路线，可以给每个人同样的实地测试。",
-    quiz: ["选人时，负责人没有检查个人能力，直接删掉某一类申请者的表格。哪项判断有直接依据？", "已经出现按群体身份区别对待的行为", "只存在尚未采取行动的想法", "能从删表动作断定负责人心里每一种感受", "删表已经改变了机会，因此有行为证据。行为能被记录，却不能直接读出全部动机和感受。"],
+    quiz: ["选人时，负责人没有检查个人能力，直接删掉某一类申请者的表格。哪项判断有直接依据？", "已经出现按群体身份区别对待的行为", "负责人只表达了对这类人的笼统看法", "负责人删表的原因是个人厌恶这类人", "删表已经改变了机会，因此有行为证据。行为能被记录，却不能直接读出全部动机和感受。"],
     refs: [
       ["society-open", "11.3 Prejudice, Discrimination, and Racism", "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"],
       ["society-open-psych", "12.5 Prejudice and Discrimination", "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"],
@@ -167,8 +167,8 @@ export const interaction: Lesson[] = [
     minutes: 5,
     hook: "社区把报名表搬到手机上，为什么有网络的人仍然可能报不上名？",
     body: "数字鸿沟可以出现在设备与连接、使用能力和实际收益等层面。沿着任务逐步看谁能打开、理解、填写、提交，再看提交后能否真正获得服务。只统计联网人数会遗漏后面几关。",
-    example: "报名要扫码、看说明、上传照片并等短信。有人能打开页面，却看不清小字。有人完成申请，仍收不到通知。分别尝试可放大的文字与人工查询，再检查办成率。",
-    quiz: ["社区发现大家都能打开办事网页，却有许多人找不到提交按钮。最该优先检查什么？", "页面操作和可读性是否妨碍完成流程", "只统计家里有几台路由器", "把打开网页的人一律算作办成的人", "页面能打开，卡住的是下一步操作。路由器数量无法定位这个障碍，把打开当办成又会隐藏问题。"],
+    example: "在虚构的 100 次报名尝试里，100 次都打开页面，80 次找到上传入口，只有 60 次提交成功。画成三列，先少了 20 次，再少 20 次。第一处可以试着把按钮写清、放大，第二处要查上传提示。若想知道谁拿到服务，还得追踪提交后的结果。",
+    quiz: ["社区发现大家都能打开办事网页，却有许多人找不到提交按钮。最该优先检查什么？", "页面操作和可读性是否妨碍完成流程", "报名家庭的网络套餐和联网设备数量", "完成申请后收到录取通知的平均时长", "把“打开—提交—收到通知”画成三步。这里已经顺利打开，困难出现在寻找提交入口，先查这一页的文字、按钮位置和操作方式。"],
     refs: [
       ["society-open", "8.1 Technology Today", "https://openstax.org/books/introduction-sociology-3e/pages/8-1-technology-today"],
       ["society-open", "8.3 Global Implications of Media and Technology", "https://openstax.org/books/introduction-sociology-3e/pages/8-3-global-implications-of-media-and-technology"],

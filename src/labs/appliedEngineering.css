@@ -1,0 +1,54 @@
+.aen-lab{container-type:inline-size;min-width:0;color:#203b61;font-variant-numeric:tabular-nums;line-height:1.55;overflow-wrap:anywhere}
+.aen-lab *{box-sizing:border-box}
+.aen-lab .aen-heading{display:block;font-size:17px;line-height:1.45;color:#14366b;margin:13px 0 5px}
+.aen-lab .aen-prompt{font-size:14px;color:#344e72;margin:0 0 13px}
+.aen-lab .aen-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center}
+.aen-figure,.aen-controls{min-width:0}
+.aen-figure{background:#fff;border:1px solid #d4e1f3;border-radius:14px;padding:6px}
+.aen-figure>svg{display:block;width:100%;max-width:425px;height:auto;margin:auto;background:#f4f8ff;border-radius:10px}
+.aen-figure>svg text{font-family:inherit;font-size:16px;font-weight:600;fill:#294673}
+.aen-figure>svg .aen-warm{fill:#a14b09}
+.aen-figure>svg .aen-green{fill:#096958}
+.aen-figure>svg .aen-blue{fill:#1d50b2}
+.aen-lab .aen-legend{display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap;margin:6px 1px 0;font-size:13px}
+.aen-legend span{display:inline-flex;gap:5px;align-items:center}
+.aen-legend i{display:inline-block;width:18px;border-top:3px solid #285ecc}
+.aen-legend .aen-dash{border-top:3px dashed #c55912}
+.aen-legend .aen-dot{width:9px;height:9px;border:2px solid #105847;background:#47c4aa;border-radius:50%}
+.aen-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px;text-align:center}
+.aen-values>div{border-radius:8px;background:#eef4ff;padding:6px 2px;color:#16479f;min-width:0}
+.aen-values>div+div{background:#e4f6f0;color:#075f53}
+.aen-values span{display:block;font-size:13px}
+.aen-values b{display:block;font-size:16px;line-height:1.45}
+.aen-controls{display:grid;gap:11px;align-content:center;container-type:inline-size}
+.aen-group{display:grid;gap:4px;min-width:0}
+.aen-group>.aen-label{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:3px 9px;font-weight:600;font-size:14px}
+.aen-label output{color:#184aa6;font-size:15px;font-weight:700}
+.aen-choices{display:flex;flex-wrap:wrap;gap:5px} @container(max-width:250px){.aen-choices.aen-five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.aen-five button{grid-column:span 2}.aen-five button:nth-child(n+4){grid-column:span 3}}
+.aen-lab button{font:inherit;font-size:14px;font-weight:600;line-height:1.35;padding:6px 8px;border:1px solid #a7c2ec;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;background:white;color:#224886;touch-action:manipulation;display:inline-flex;justify-content:center;align-items:center;gap:4px;flex:1 1 auto}
+.aen-lab button[aria-pressed=true]{background:#275ec2;color:white;border-color:#1a4ba4;box-shadow:inset 0 -2px #163f91}
+.aen-lab button:disabled{cursor:default;opacity:.5}
+.aen-lab button:active:not(:disabled){box-shadow:inset 0 1px 3px #15386b30}
+.aen-lab button:focus-visible,.aen-lab input:focus-visible{outline:3px solid #113e99;outline-offset:3px}
+.aen-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.aen-stepper input{cursor:pointer;height:44px;width:100%;min-width:0;accent-color:#2457b6;margin:0;background:transparent;border:0;padding:0}
+.aen-lab .aen-explain{margin:13px 0 0;display:grid;gap:5px;border:1px solid #c1e3d7;border-radius:12px;padding:11px 13px;color:#134f46;background:#e9f8f1;font-size:14px}
+.aen-lab .aen-explain.aen-watch{background:#fff5e5;color:#733c12;border-color:#edcea4}
+.aen-lab .aen-explain strong{font-size:15px;color:inherit}
+.aen-lab .aen-explain p{margin:0;font-size:inherit;color:inherit;line-height:1.65}
+.aen-lab .aen-math{color:#183966;background:#ffffffb8;border-radius:7px;padding:6px 9px;font-size:14px}
+@media(hover:hover){
+ .aen-lab button:not(:disabled):not([aria-pressed=true]):hover{background:#edf4ff;border-color:#4f80d6}
+}
+@container(min-width:552px){
+ .aen-lab .aen-layout{grid-template-columns:minmax(0,1.34fr) minmax(222px,1fr);gap:17px}
+ .aen-lab .aen-heading{font-size:18px}
+ .aen-lab .aen-prompt,.aen-lab .aen-explain,.aen-lab .aen-math{font-size:15px}
+}
+@container(max-width:280px){
+ .aen-lab .aen-explain{padding:9px}
+ .aen-lab button{padding-inline:6px}
+ .aen-figure{padding:3px}
+ .aen-values b{font-size:15px}
+ .aen-figure>svg text{font-size:17px}
+}

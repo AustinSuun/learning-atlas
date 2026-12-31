@@ -1,0 +1,208 @@
+.yfeel {
+  --yf-ink:#213d64;
+  --yf-rule:#c3d6ee;
+  --yf-deep:#224da4;
+  container:youngfeel / inline-size;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--yf-ink);
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:11px;
+}
+.yfeel .yf-head,.yfeel .yf-row,.yfeel button,.yfeel .yf-line,.yfeel .yf-voice {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.yfeel .yf-head {justify-content:space-between;gap:6px}
+.yfeel .yf-head strong {font-size:17px;line-height:1.5;font-weight:650}
+.yfeel button {
+  color:var(--yf-deep);
+  font-size:15px;
+  font-weight:600;
+  line-height:1.35;
+  border:1.5px solid var(--yf-rule);
+  box-shadow:0 2px 0 #304c790c;
+  border-radius:13px;
+  min-height:44px;
+  min-width:44px;
+  background:#fff;
+  gap:5px;
+  padding:7px 12px;
+  touch-action:manipulation;
+}
+.yfeel button[aria-pressed=true] {
+  background:#e8f1ff;
+  color:#183d90;
+  border-color:#3664ca;
+  box-shadow:inset 0 0 0 1px #3664ca;
+}
+.yfeel .yf-head button {font-size:14px;border-radius:24px;padding-inline:12px}
+.yfeel button:enabled:hover {border-color:#3d68c9;box-shadow:0 2px 5px #122e5c14}
+.yfeel button[aria-pressed=true]:enabled:hover {box-shadow:inset 0 0 0 1px #3664ca}
+.yfeel button:enabled:active {scale:.98}
+.yfeel button:focus-visible {outline:3px solid #245bc7;outline-offset:2px;z-index:2}
+.yfeel button:disabled {opacity:.63}
+.yfeel .yf-mini,.yfeel .yf-big {display:block;width:36px;height:36px;flex:none}
+.yfeel .yf-big {width:50px;height:50px}
+.yfeel .yf-voice {
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:9px;
+  background:#e8f4f1;
+  color:#195c53;
+  border-radius:13px;
+  padding:11px 14px;
+  line-height:1.62;
+  min-height:4.5em;
+  font-size:15px;
+}
+.yfeel .yf-voice svg {flex:none;margin-top:3px}
+.yfeel .yf-voice span {min-width:0;overflow-wrap:anywhere}
+.yfeel .yf-meadow,.yfeel .yf-story {
+  border-radius:17px;
+  overflow:hidden;
+  background:linear-gradient(178deg,#d6eeff 1%,#effaff 69%,#dbefd4 69%);
+}
+.yfeel .yf-meadow {width:min(100%,424px);margin-inline:auto}
+.yfeel .yf-meadow.yf-dusk {background:linear-gradient(180deg,#7c8cc8,#d5d5f7 72%,#b6d7d5 72%)}
+.yfeel .yf-meadow>svg {display:block;width:min(100%,424px);height:auto;margin:auto}
+.yfeel .yf-rule button {min-width:98px}
+.yfeel .yf-songboard {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(6px,2.2cqw,15px);
+  padding:clamp(5px,2.2cqw,13px);
+  border-radius:17px;
+  background:linear-gradient(165deg,#e0edff,#eff6fb);
+}
+.yfeel .yf-songboard>div {display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.yfeel .yf-songboard button {padding:4px}
+.yfeel .yf-songboard .yf-listen {min-height:48px;gap:8px}
+.yfeel .yf-listen span {
+  display:grid;
+  place-items:center;
+  width:21px;
+  height:21px;
+  background:#e5effc;
+  border-radius:50%;
+  font-size:13px;
+}
+.yfeel .yf-songboard .yf-actor {flex-flow:column nowrap;gap:0;padding:4px 0 7px;font-size:14px}
+.yfeel .yf-actor .yf-big {width:clamp(53px,23cqw,104px);height:auto}
+.yfeel .yf-last .yf-listen {background:#fff4cd;border-color:#d2a13d;color:#8b5204}
+.yfeel .yf-last .yf-listen span {background:#f7dc87}
+.yfeel .yf-stage {position:relative;inline-size:min(100%,424px);margin:auto}
+.yfeel .yf-stage .yf-cue {
+  position:absolute;
+  left:59%;
+  top:16%;
+  width:26%;
+  height:66%;
+  border:2px solid #21766a;
+  background:#268174;
+  box-shadow:0 3px 0 #1f665c;
+  color:white;
+  border-radius:16px;
+  padding:3px;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  gap:5px;
+}
+.yfeel .yf-stage .yf-cue b {font-size:clamp(23px,9cqw,42px);line-height:1.05}
+.yfeel .yf-cue span {display:flex;gap:4px;align-items:center;font-size:14px}
+.yfeel .yf-stage .yf-halt {background:#bf5627;border-color:#a74119;box-shadow:0 3px 0 #943813}
+.yfeel .yf-stage .yf-cue:enabled:hover {filter:brightness(.94)}
+.yfeel .yf-glide {transition:transform .42s ease-in-out}
+.yfeel .yf-tock {animation:yfeel-tock .26s ease-out}
+@keyframes yfeel-tock {0%,100%{transform:translateY(0)}37%{transform:translateY(2px) scaleY(.94)}}
+.yfeel .yf-pairs button {gap:6px;padding:4px 10px;flex-wrap:nowrap}
+.yfeel .yf-pairs .yf-big {width:47px;height:47px}
+.yfeel .yf-order {background:#eaf2fc;border-radius:17px;padding:13px 9px;display:grid;gap:8px}
+.yfeel .yf-sentence {text-align:center;font-weight:650}
+.yfeel .yf-line>span {text-align:right;width:3.2em;font-size:15px}
+.yfeel .yf-square {
+  display:grid;
+  place-items:center;
+  width:clamp(54px,20cqw,82px);
+  aspect-ratio:1;
+  color:#6982a3;
+  font-weight:650;
+  border:1.5px dashed #7999c5;
+  border-radius:11px;
+  background:#f9fcff;
+}
+.yfeel .yf-square .yf-big {width:100%;height:auto}
+.yfeel .yf-line:nth-child(2) .yf-square {border-style:solid}
+.yfeel .yf-line .yf-placed {border:2px solid #36977e;background:#e4f7ed}
+.yfeel .yf-choose button,.yfeel .yf-feels button {flex-direction:column;min-width:clamp(60px,20cqw,99px);gap:3px}
+.yfeel .yf-story {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(2px,1cqw,7px);
+  align-items:stretch;
+  padding:clamp(7px,2cqw,13px);
+  background:linear-gradient(178deg,#daefff,#eaf8ff 64%,#cfebcc 64%);
+}
+.yfeel .yf-story button {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  color:var(--yf-ink);
+  background:transparent;
+  padding:6px 0;
+  box-shadow:none;
+  border:1.5px solid transparent;
+  flex-wrap:nowrap;
+}
+.yfeel .yf-story .yf-person[aria-pressed=true] {background:#ffffffa3;border-color:#4175c8;box-shadow:inset 0 0 0 1px #4175c8}
+.yfeel .yf-person>svg,.yfeel .yf-toy>svg {width:min(100%,106px);height:auto;display:block}
+.yfeel .yf-person b,.yfeel .yf-toy span {font-weight:600;border-radius:18px;padding:4px 10px;background:#fff;color:#264a91;min-width:3.4em}
+.yfeel .yf-story .yf-toy {grid-area:1/2}
+.yfeel .yf-toy span {background:#ffe594;color:#744318;box-shadow:0 2px 0 #ce9f43}
+.yfeel .yf-feels {display:grid;grid-template-columns:repeat(4,minmax(0,96px));justify-content:center}
+.yfeel .yf-feels button {padding:6px 0;min-width:0}
+.yfeel .yf-dialog {padding:8px 10px;background:#fff5d6;border-radius:12px;position:relative;color:#714419;font-size:15px}
+.yfeel .yf-dialog::before {content:'';position:absolute;top:100%;left:25%;border:9px solid transparent;border-top-color:#fff5d6}
+.yfeel .yf-seats {display:grid;grid-template-columns:repeat(3,minmax(0,126px));align-items:stretch}
+.yfeel .yf-seats .yf-swap {grid-area:1/2;flex-flow:column nowrap}
+@container youngfeel (max-width:370px) {
+  .yfeel .yf-head strong {font-size:16px}
+  .yfeel .yf-head button {font-size:13px;padding-inline:8px}
+  .yfeel button {padding:5px 8px;gap:3px;font-size:14px}
+  .yfeel .yf-row {gap:6px}
+  .yfeel .yf-big {width:40px;height:40px}
+  .yfeel .yf-voice {font-size:14px;gap:6px;padding:10px;min-height:6.3em}
+  .yfeel .yf-story button {font-size:14px}
+  .yfeel .yf-person b,.yfeel .yf-toy span {padding:4px 6px}
+  .yfeel .yf-seats button {flex-flow:column nowrap;gap:2px}
+  .yfeel .yf-pairs button {padding-inline:4px;gap:3px}
+  .yfeel .yf-pairs .yf-big {width:42px;height:42px}
+}
+@container youngfeel (max-width:275px) {
+  .yfeel .yf-head {gap:4px}
+  .yfeel .yf-head strong {font-size:15px}
+  .yfeel .yf-head button {padding-inline:8px}
+  .yfeel .yf-songboard .yf-listen {gap:2px}
+  .yfeel .yf-listen .yf-mini {width:29px;height:29px}
+  .yfeel .yf-pairs .yf-mini {width:31px;height:31px}
+  .yfeel .yf-dialog {font-size:14px}
+  .yfeel .yf-choose button {min-width:60px}
+  .yfeel .yf-person b,.yfeel .yf-toy span {padding:3px}
+  .yfeel .yf-stage .yf-cue {border-radius:11px;gap:3px}
+  .yfeel .yf-stage+.yf-row button {flex-flow:column nowrap;min-width:84px}
+  .yfeel .yf-cue span {font-size:12px;gap:2px}
+  .yfeel .yf-voice {min-height:7.7em}
+  .yfeel .yf-feels {gap:4px}
+  .yfeel .yf-seats button {font-size:13px;padding:4px 1px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .yfeel * {animation:none;transition:none;scroll-behavior:auto}
+  .yfeel button:enabled:active {scale:none}
+}

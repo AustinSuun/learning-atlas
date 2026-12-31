@@ -13,7 +13,7 @@ export const processing: Lesson[] = [
     hook: "刷新交互窗口后，上次输入的十行程序怎么再执行一遍？",
     body: "用 Python 3 的代码编辑器新建文件。若用 IDLE，在 File 菜单选 New File，把完整代码写进新窗口。保存为 UTF-8 的 `club.py`，在 Run 菜单选 Run Module 或按 F5。复制示例时保留行首空格，交互窗口的提示符和程序输出不用复制。",
     example: "把两行放在同一个文件中运行。输出依次为“开始核对”和“共 5 份”。把 3 改成 4，再次保存并运行，确认总数变为 6。\n`print(\"开始核对\")`\n`print(\"共\", 2 + 3, \"份\")`",
-    quiz: ["要把多行 Python 程序留到明天修改，下面哪种做法便于重新运行？", "把完整代码保存为 .py 文件，重新打开并运行", "只保存输出的截图", "把运行结果复制到新的源文件里", "源文件保留产生结果的指令。截图和输出只能告诉你当时看到了什么，无法代替这些指令重新计算。"],
+    quiz: ["明天要改动并重跑今天的多行 Python 程序。怎样保存能让明天直接在编辑器运行？", "只把源代码和原来的缩进存到 .py 文件", "把交互提示符连同命令一起存到 .py 文件", "把屏幕上的程序输出原样存到 .py 文件", "源文件应保留指令和缩进。交互窗口的提示符由解释器显示，照抄进去会干扰语法。输出记录了答案，没有保存计算步骤。"],
     refs: [
       ["cs-py-library", "IDLE · Run 菜单", "https://docs.python.org/zh-cn/3/library/idle.html#run-menu-editor-window-only"],
       ["cs-py", "2.2.1 源文件的字符编码", "https://docs.python.org/zh-cn/3/tutorial/interpreter.html#source-code-encoding"],
@@ -32,7 +32,7 @@ export const processing: Lesson[] = [
     minutes: 4,
     hook: "颜色名明明都写“蓝”，为什么程序有时会把它们分成两组？",
     body: "`strip()` 返回去掉首尾空白的文字，中间的空格保留。若记录约定以竖线分隔，且内容里绝不会出现这种符号，可用 `split` 拆成列表。编号保留为文字，数量另转成数值。显式指定分隔符时，两个相邻分隔符之间会留下空字段。",
-    example: "一行里保存编号、颜色和件数。运行后看到 007、蓝、4。试着把颜色改成“深 蓝”，观察内部空格还在不在。\n`line = \"007| 蓝 |3\"`\n`parts = line.split(\"|\")`\n`print(parts[0], parts[1].strip(), int(parts[2]) + 1)`",
+    example: "先在两根竖线处拆开，三段分别为 \"007\"、\" 蓝 \" 和 \"3\"。编号直接使用，颜色去掉两端的空格，件数转成整数再加一。运行后看到 007、蓝、4。试着把颜色改成“深 蓝”，观察内部空格还在不在。\n`line = \"007| 蓝 |3\"`\n`parts = line.split(\"|\")`\n`print(parts[0], parts[1].strip(), int(parts[2]) + 1)`",
     quiz: ["按竖线拆开 `\"005||2\"`，结果中间那项是什么？", "空字符串", "数字 0", "字符串 2", "两个分隔符之间没有任何字符，所以保留空字符串。这样末尾的 2 仍能待在表示件数的位置。"],
     refs: [
       ["cs-py-library", "文本序列类型 · str.strip", "https://docs.python.org/zh-cn/3/library/stdtypes.html#str.strip"],
@@ -53,7 +53,7 @@ export const processing: Lesson[] = [
     hook: "还没有准备数据文件，能先试一试读表程序吗？",
     body: "把几行练习数据放进字符串，`\\n` 代表一个换行。用 `io.StringIO` 在内存里创建可以逐行读取的文本对象。显示时用 `strip()` 去掉每行两端的空白和换行。读取会推进当前位置。已经读到末尾时，用 `seek(0)` 回到开头，或者重新创建对象。",
     example: "依次读出“甲”和“乙”，循环走完后重新回到开头，用 readline 再读一次，得到“甲”。整个过程不需要在磁盘准备样本。\n`import io`\n`sample = io.StringIO(\"甲\\n乙\\n\")`\n`for line in sample:`\n`    print(line.strip())`\n`sample.seek(0)`\n`print(sample.readline().strip())`",
-    quiz: ["一个 StringIO 已经由 for 循环读到末尾，怎样用同一个对象从头重读？", "先调用 `seek(0)`", "直接再做一次同样的循环", "把对象的名字换成大写", "读取后位置留在末尾，再循环会立即结束。seek(0) 把当前位置移回开头，名字变化不会影响读取位置。"],
+    quiz: ["一个 StringIO 已经由 for 循环读到末尾，怎样用同一个对象从头重读？", "先调用 `seek(0)`", "直接再做一次同样的循环", "先调用一次 `readline()`", "读完后位置留在末尾。再次循环会立即结束，在末尾调用 readline() 也只能得到空字符串。seek(0) 把当前位置移回开头。"],
     refs: [
       ["cs-py-library", "文本 I/O · io.StringIO", "https://docs.python.org/zh-cn/3/library/io.html#io.StringIO"],
       ["cs-py", "7.2 读写文件", "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html#reading-and-writing-files"],
@@ -71,7 +71,7 @@ export const processing: Lesson[] = [
     minutes: 5,
     hook: "社团名叫“花,鸟”，存进逗号分隔的表后会多出一列吗？",
     body: "CSV 用逗号分隔字段，但双引号里的逗号可以属于内容。用标准库 `csv.DictReader` 读取，首行默认作为列名，之后每一行就能按列名取值。默认读到的普通字段是字符串。只给真正用来计算的列做数值转换。",
-    example: "示例的表头依次是编号、社团、数量。打印得到 007、花,鸟、4。改用 `split(\",\")` 做对照，会把名称拆散。\n`import csv, io`\n`text = 'id,club,n\\n007,\"花,鸟\",3\\n'`\n`for row in csv.DictReader(io.StringIO(text)):`\n`    print(row[\"id\"], row[\"club\"], int(row[\"n\"]) + 1)`",
+    example: "先把表头 id、club、n 画成三格。第二行的双引号围住“花,鸟”，中间的逗号跟着名称进 club 那格。编号原样留下 007，数量 \"3\" 转为整数再加一，打印 007、花,鸟、4。若只在每个逗号处切开，就会误分出四格。\n`import csv, io`\n`text = 'id,club,n\\n007,\"花,鸟\",3\\n'`\n`for row in csv.DictReader(io.StringIO(text)):`\n`    print(row[\"id\"], row[\"club\"], int(row[\"n\"]) + 1)`",
     quiz: ["标准 CSV 的一条记录是 `008,\"山,水\",5`。默认用 csv.reader 读取，得到几个字段，编号是什么？", "3 个字段，编号为文字 008", "4 个字段，编号为文字 008", "3 个字段，编号为整数 8", "引号内的逗号属于名称。编号列默认按原来的文字读取，所以前面两个零都还在。"],
     refs: [
       ["cs-py-library", "csv · DictReader", "https://docs.python.org/zh-cn/3/library/csv.html#csv.DictReader"],
@@ -90,7 +90,7 @@ export const processing: Lesson[] = [
     minutes: 5,
     hook: "一行只写了两个字段，另一行末尾多写一个逗号，这两种问题怎样被发现？",
     body: "先核对 `fieldnames` 和约定的表头。这里约定列名和次序都固定。默认 DictReader 遇到短行，会给缺少的字段填 `None`。长行多出来的字段则放在键 `None` 下。`None in row` 检查的是键，`None in row.values()` 查的是值。",
-    example: "三条记录中，A 行列数正常，B 行缺少数量列，C 行多出一列。程序会先打印 True，再逐行打印有无多列、有无缺列。把 B 行改成 `B,` 比较。\n`import csv, io`\n`rows = csv.DictReader(io.StringIO(\"club,n\\nA,2\\nB\\nC,3,4\\n\"))`\n`print(rows.fieldnames == [\"club\", \"n\"])`\n`for row in rows:`\n`    print(row[\"club\"], None in row, None in row.values())`",
+    example: "先打印 True，表头和预期相同。后两列输出依次回答“多列吗”“缺列吗”。A 有两格，得到 False False。B 只写了一格，n 的值补成 None，得到 False True。C 多出的 4 放在键 None 下，得到 True False。把 B 改成 `B,` 再试。\n`import csv, io`\n`rows = csv.DictReader(io.StringIO(\"club,n\\nA,2\\nB\\nC,3,4\\n\"))`\n`print(rows.fieldnames == [\"club\", \"n\"])`\n`for row in rows:`\n`    print(row[\"club\"], None in row, None in row.values())`",
     quiz: ["表头为 `club,n`，默认 DictReader 读到 `A,`。n 对应什么？", "空字符串", "None", "数值 0", "末尾逗号明确留出了数量这一格，内容长度为零。若只有 A 而缺少分隔符，短行才会给 n 填入 None。"],
     refs: [
       ["cs-py-library", "csv · DictReader", "https://docs.python.org/zh-cn/3/library/csv.html#csv.DictReader"],
@@ -130,7 +130,7 @@ export const processing: Lesson[] = [
     hook: "同一个社团有两张订单，每张数量不同，如何知道共订了多少本书？",
     body: "输入列表每项是一条带社团名与数量的记录。用社团名作字典键，用 `get(name, 0)` 读取当前累计量。每轮加上这一单的实际数量。处理完以后，把各组数量再求和，与从原始有效记录直接加出的总量比较。",
     example: "松组有两张订单，分别订 3 本和 4 本，竹组订 2 本。输出两个组的 7 和 2，最后核对两种算法都得到 9。\n`orders = [[\"松\", 3], [\"竹\", 2], [\"松\", 4]]`\n`totals = {}`\n`all_n = 0`\n`for name, n in orders:`\n`    totals[name] = totals.get(name, 0) + n`\n`    all_n = all_n + n`\n`print(totals)`\n`print(sum(totals.values()), all_n)`",
-    quiz: ["甲组有两张订单，数量分别是 0 和 6。每轮执行 `totals[name] = totals.get(name, 0) + n`，甲组最后的值是多少？", "6", "2", "1", "累加的是每张订单的数量，零加六仍为六。若每轮固定加一，得到的才是订单张数。"],
+    quiz: ["初始 `totals = {}`，甲组有两张订单，数量分别是 0 和 6。每轮执行 `totals[name] = totals.get(name, 0) + n`，其中 n 是本单数量。甲组最后的值是多少？", "6", "2", "1", "首单保留 0，第二单从 0 加上 6 得 6。改成每单加一会得到订单数 2，只数非零订单则是 1。"],
     refs: [
       ["cs-py-library", "映射类型 · dict.get", "https://docs.python.org/zh-cn/3/library/stdtypes.html#dict.get"],
       ["cs-py-library", "内置函数 · sum", "https://docs.python.org/zh-cn/3/library/functions.html#sum"],
@@ -149,7 +149,7 @@ export const processing: Lesson[] = [
     minutes: 5,
     hook: "两组都拿到 8 分，怎样让每次导出的榜单都按约定排序？",
     body: "用 `items()` 取出一对对组名和数量。把一对值当作一个参数，定义排序函数，先返回数量的相反数，再返回组名。这两个值组成元组，比较时依次决定先后。`sorted` 生成新列表，默认升序，所以数量越大越靠前。",
-    example: "先按总数从高到低，再按英文代号从小到大。输出 A 8、C 8、B 2。把 B 的值改为 9 再试。\n`scores = {\"C\": 8, \"B\": 2, \"A\": 8}`\n`def rank(item):`\n`    name, n = item`\n`    return (-n, name)`\n`for name, n in sorted(scores.items(), key=rank):`\n`    print(name, n)`",
+    example: "C、B、A 的排序键依次是 (−8, C)、(−2, B)、(−8, A)。先比第一格，−8 排在 −2 前。两个 −8 再比第二格，A 在 C 前。程序按这个顺序取原来的正分数，依次输出 A 8、C 8、B 2。把 B 改为 9 再试。\n`scores = {\"C\": 8, \"B\": 2, \"A\": 8}`\n`def rank(item):`\n`    name, n = item`\n`    return (-n, name)`\n`for name, n in sorted(scores.items(), key=rank):`\n`    print(name, n)`",
     quiz: ["按 `(-n, name)` 升序排序。A 得 4、C 得 5、B 得 5，输出顺序是什么？", "B、C、A", "C、B、A", "A、B、C", "负五小于负四，所以两组 5 分在前。数量相同再比较代号，字母 B 在 C 之前。"],
     refs: [
       ["cs-py-library", "内置函数 · sorted", "https://docs.python.org/zh-cn/3/library/functions.html#sorted"],
@@ -169,7 +169,7 @@ export const processing: Lesson[] = [
     minutes: 5,
     hook: "把包含逗号的社团名导出后，怎样验证下次打开仍是原来的名字？",
     body: "给 `csv.DictWriter` 指定输出对象和列名顺序。调用 `writeheader()` 写表头，再用 `writerow` 写记录。用 `getvalue()` 查看全部输出，另建一个读取器核对列名和内容。实际打开 CSV 文件读写时，按文档给 open 设置 `newline=\"\"` 和匹配的编码。",
-    example: "这是一次在内存中完成的导出。写入按字段名配对，输出顺序取决于 fieldnames。读回“花,鸟”和数字文本“3”，核对名称仍在一格里。\n`import csv, io`\n`out = io.StringIO(newline=\"\")`\n`writer = csv.DictWriter(out, fieldnames=[\"club\", \"n\"])`\n`writer.writeheader()`\n`writer.writerow({\"n\": 3, \"club\": \"花,鸟\"})`\n`text = out.getvalue()`\n`print(text.strip())`\n`for row in csv.DictReader(io.StringIO(text)):`\n`    print(row[\"club\"], row[\"n\"])`",
+    example: "这是一次在内存中完成的导出。写入按字段名配对，输出顺序取决于 fieldnames。用 `lineterminator=\"\\n\"` 明确每条记录只添一个换行，直接打印不会再多出空行。读回“花,鸟”和数字文本“3”，核对名称仍在一格里。\n`import csv, io`\n`out = io.StringIO(newline=\"\")`\n`writer = csv.DictWriter(out, fieldnames=[\"club\", \"n\"], lineterminator=\"\\n\")`\n`writer.writeheader()`\n`writer.writerow({\"n\": 3, \"club\": \"花,鸟\"})`\n`text = out.getvalue()`\n`print(text.strip())`\n`for row in csv.DictReader(io.StringIO(text)):`\n`    print(row[\"club\"], row[\"n\"])`",
     quiz: ["设 `fieldnames=[\"id\", \"n\"]`，先写表头，再写 `{\"n\": 2, \"id\": \"009\"}`。表头下面的数据行是什么？", "`009,2`", "`2,009`", "`9,2`", "输出按指定列顺序先写 id，后写 n。编号的值是三位文本，写出时两个前导零都保留。"],
     refs: [
       ["cs-py-library", "csv · DictWriter", "https://docs.python.org/zh-cn/3/library/csv.html#csv.DictWriter"],
@@ -189,7 +189,7 @@ export const processing: Lesson[] = [
     minutes: 9,
     hook: "从接到一张订书表到交出汇总，怎样检查哪笔没有算进去？",
     body: "复制完整程序到一个空白 Python 文件。先检查约定的列名。再逐行检查列数、组名和数量，将需复核的记录序号放进 bad。`enumerate(rows, 1)` 给读到的数据记录从 1 起编号，表头不算。汇总后断言组内合计与逐行总数相同，再写出结果。",
-    example: "前两单合格，第 3、4 单缺填或无法转换，第 5 单合格。输出待核对 [3, 4]，结果 A 共 5，B 共 0。改掉坏值重跑，检查待核对名单。\n`import csv, io`\n`text = \"club,n\\nA,2\\nB,0\\nA,\\nB,缺\\nA,3\\n\"`\n`rows = csv.DictReader(io.StringIO(text))`\n`if rows.fieldnames != [\"club\", \"n\"]:`\n`    raise ValueError(\"请核对表头\")`\n`totals = {}`\n`bad = []`\n`amount = 0`\n`for i, row in enumerate(rows, 1):`\n`    if None in row or None in row.values():`\n`        bad.append(i)`\n`        continue`\n`    name = row[\"club\"].strip()`\n`    try:`\n`        n = int(row[\"n\"].strip())`\n`    except ValueError:`\n`        bad.append(i)`\n`        continue`\n`    if name == \"\" or n < 0:`\n`        bad.append(i)`\n`        continue`\n`    totals[name] = totals.get(name, 0) + n`\n`    amount = amount + n`\n`assert sum(totals.values()) == amount`\n`def rank(item):`\n`    name, n = item`\n`    return (-n, name)`\n`out = io.StringIO(newline=\"\")`\n`writer = csv.DictWriter(out, fieldnames=[\"club\", \"n\"])`\n`writer.writeheader()`\n`for name, n in sorted(totals.items(), key=rank):`\n`    writer.writerow({\"club\": name, \"n\": n})`\n`print(\"待核对\", bad)`\n`print(out.getvalue().strip())`",
+    example: "把记录从 1 编到 5。第一单 A 加 2，第二单 B 加 0，也要保留 B。第三单缺填、第四单写“缺”，都不能转成整数，所以 bad 是 [3, 4]。第五单 A 再加 3，变成 5。逐笔总量 2＋0＋3 和分组合计 5＋0 都是 5。试着修正第三单，检查待核对名单和总数会怎样变。\n`import csv, io`\n`text = \"club,n\\nA,2\\nB,0\\nA,\\nB,缺\\nA,3\\n\"`\n`rows = csv.DictReader(io.StringIO(text))`\n`if rows.fieldnames != [\"club\", \"n\"]:`\n`    raise ValueError(\"请核对表头\")`\n`totals = {}`\n`bad = []`\n`amount = 0`\n`for i, row in enumerate(rows, 1):`\n`    if None in row or None in row.values():`\n`        bad.append(i)`\n`        continue`\n`    name = row[\"club\"].strip()`\n`    try:`\n`        n = int(row[\"n\"].strip())`\n`    except ValueError:`\n`        bad.append(i)`\n`        continue`\n`    if name == \"\" or n < 0:`\n`        bad.append(i)`\n`        continue`\n`    totals[name] = totals.get(name, 0) + n`\n`    amount = amount + n`\n`assert sum(totals.values()) == amount`\n`def rank(item):`\n`    name, n = item`\n`    return (-n, name)`\n`out = io.StringIO(newline=\"\")`\n`writer = csv.DictWriter(out, fieldnames=[\"club\", \"n\"], lineterminator=\"\\n\")`\n`writer.writeheader()`\n`for name, n in sorted(totals.items(), key=rank):`\n`    writer.writerow({\"club\": name, \"n\": n})`\n`print(\"待核对\", bad)`\n`print(out.getvalue().strip())`",
     quiz: ["表头为 `club,n`，数据依次为 `A,0`、`B,-1`、`A,7`、`B,`。记录从 1 编号，只收非负整数，哪些记录应进待核对名单？", "第 2、4 条", "第 1、2、4 条", "仅第 4 条", "负数和空数量都需要复核。零是合法订购量，所以 A 的两条记录都参与统计，合计为 7。"],
     refs: [
       ["cs-py-library", "csv · DictReader", "https://docs.python.org/zh-cn/3/library/csv.html#csv.DictReader"],
@@ -209,8 +209,8 @@ export const processing: Lesson[] = [
     needs: ["cs-py-file", "cs-py-report"],
     minutes: 5,
     hook: "已经在内存里算对了，换成文件夹中的订书表后，为什么找不到第一列？",
-    body: "把老师给的 UTF-8 样表放到程序运行目录。读入时 `utf-8-sig` 也能处理开头带字节顺序标记的 UTF-8 文件。保留 `newline=\"\"`，让 csv 模块处理换行。用下方读取片段替换汇总程序里定义 text 的那一行，其他计算保持不变。",
-    example: "准备 orders.csv，三行分别写 `club,n`、`A,2`、`B,1`。替换后应看到 A 为 2、B 为 1。再将末尾两行追加到程序最后，以独占新建模式保存结果。若 summary.csv 已存在，换一个新名字再试。\n`with open(\"orders.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:`\n`    text = f.read()`\n`with open(\"summary.csv\", \"x\", encoding=\"utf-8\", newline=\"\") as f:`\n`    f.write(out.getvalue())`",
+    body: "把老师给的 UTF-8 样表放到程序运行目录。文件开头有时带一个不可见的字节顺序标记，若把它读成第一列名的一部分，程序就认不出 club。用 `utf-8-sig` 读取时，有标记会去掉，无标记也能正常读。保留 `newline=\"\"` 让 csv 模块处理换行。读取和写入之间还要运行上一节的检查与汇总代码。",
+    example: "先把上一节的完整汇总程序留在编辑器里。给 orders.csv 写入三行，依次是 `club,n`、`A,2`、`B,1`。用下面两行替换原来给 text 赋值的那一行，保留后面的检查、汇总和导出步骤。第一次运行应看到 A 为 2、B 为 1。\n`with open(\"orders.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:`\n`    text = f.read()`\n确认屏幕上的汇总正确后，把下面两行接在整份程序末尾。此时 out 已经装好汇总表，可以把它写到新文件。模式 x 遇到已有文件会停止，换个未使用的输出名就能保留旧结果。\n`with open(\"summary.csv\", \"x\", encoding=\"utf-8\", newline=\"\") as f:`\n`    f.write(out.getvalue())`",
     quiz: ["打开输出文件时明确指定模式 `\"x\"`，目标目录已存在同名普通文件。通常会怎样？", "抛出 FileExistsError，保留原文件", "先清空原文件再写入", "自动追加在原文件后面", "x 只在文件还不存在时新建。遇到同名文件会提示冲突，可以检查旧结果或改用新的输出文件名。"],
     refs: [
       ["cs-py-library", "csv · DictReader", "https://docs.python.org/zh-cn/3/library/csv.html#csv.DictReader"],
@@ -231,7 +231,7 @@ export const processing: Lesson[] = [
     minutes: 5,
     hook: "收到一段以花括号开头的文字，怎样找到第二场活动的名称？",
     body: "用标准库 `json.loads` 解析 JSON 字符串。对象变成字典，数组变成列表。先画出路径，遇到字典按键读，遇到列表按从 0 开始的索引读。JSON 中的 null 会变成 Python 的 None，仍需保留缺失信息。",
-    example: "根对象含有 events 数组。取索引 1，得到装着“观星”的字典。输出“观星 None”。把索引换成 0 再看。\n`import json`\n`text = '{\"events\":[{\"name\":\"远足\",\"n\":6},{\"name\":\"观星\",\"n\":null}]}'`\n`data = json.loads(text)`\n`event = data[\"events\"][1]`\n`print(event[\"name\"], event[\"n\"])`",
+    example: "先从最外层字典里取 events，得到一个含两项的列表。第一场的索引是 0，所以取索引 1 得到第二场的字典。它的 name 为“观星”，n 是从 null 读来的 None。屏幕显示“观星 None”。若改取索引 0，会显示“远足 6”。\n`import json`\n`text = '{\"events\":[{\"name\":\"远足\",\"n\":6},{\"name\":\"观星\",\"n\":null}]}'`\n`data = json.loads(text)`\n`event = data[\"events\"][1]`\n`print(event[\"name\"], event[\"n\"])`",
     quiz: ["`data = {\"days\": [{\"n\": 3}, {\"n\": 9}]}`，哪个表达式得到 9？", "`data[\"days\"][1][\"n\"]`", "`data[\"days\"][0][\"n\"]`", "`data[1][\"days\"][\"n\"]`", "先从字典按 days 取列表，再用索引 1 读到第二个对象，最后取它的 n 字段，结果是 9。"],
     refs: [
       ["cs-py-library", "json · loads", "https://docs.python.org/zh-cn/3/library/json.html#json.loads"],

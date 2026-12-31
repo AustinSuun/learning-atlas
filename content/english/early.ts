@@ -11,8 +11,8 @@ export const early: Lesson[] = [
     minutes: 2,
     hook: "两次都在挥手，小熊说的是“你好”还是“再见”？",
     body: "大人拿玩偶从门边探出头，说 Hello!（你好）。等孩子挥手或回应。玩偶转身离开，说 Bye!（再见）。换孩子拿玩偶，听他愿意怎么招呼。",
-    example: "小熊出门时说 Bye! 过一会儿它又从椅背后冒出来。它刚刚回来了，大人便笑着接一句 Hello!",
-    quiz: ["请大人读给孩子听。小兔第一次来家里，刚走到门口，怎么迎接它？", "笑着说 Hello!", "送它走，说 Bye!", "转身假装没看见", "小兔刚来，先打招呼。等它要回家了，再一边挥手一边说 Bye! 孩子只挥手也可以。"],
+    example: "请把椅背当成门。小熊面对你，从门后探头，你说 Hello! 它转身往门后走，你说 Bye! 两次都能挥手，听见哪句话，要看小熊刚来还是要走。",
+    quiz: ["请大人读给孩子听。小兔刚到门口。先用英语打招呼，等它回家时再道别。两次怎样说？", "先 Hello! 再 Bye!", "先 Bye! 再 Hello!", "先 Hello! 再 Hello!", "小兔刚来，挥手说 Hello! 小兔要走了，再挥手说 Bye! 两次都能挥手，开口说的话会变。孩子愿意只做手势也可以。"],
     refs: [
       ["english-guide", "二、语言 · 倾听与表达 · 目标 3 具有文明的语言习惯"],
       ["english-eo", "Teaching Your Child Multiple Languages · By setting"],
@@ -68,7 +68,7 @@ export const early: Lesson[] = [
     minutes: 2,
     hook: "桌上的小球和小车调换位置，还能听出我要哪个吗？",
     body: "大人拿一个球，说 ball，再拿一辆玩具车，说 car。把两件玩具放在一起，说 Ball, please.（请给我球。）让孩子指一指或递过来。",
-    example: "先把球放在左边，说 Ball, please. 孩子递给大人球。把球换到右边再说一遍，球的位置变了，ball 还跟着球。",
+    example: "球在左，小车在右。听见 Ball, please. 就把球递过来。现在交换位置，再听一次 Ball, please. 这次手伸向右边。两次都拿球，手伸的方向却变了。",
     quiz: ["请大人问。把球放在前面，小车放在后面，听到 Car, please. 递什么？", "小车", "小球", "两件都递", "听听开头，car 叫的是小车。please 让话更客气。把小车开到前面再说一次，还是它。"],
     refs: [
       ["english-guide", "二、语言 · 倾听与表达 · 目标 1 认真听并能听懂常用语言"],
@@ -86,7 +86,7 @@ export const early: Lesson[] = [
     minutes: 2,
     hook: "搭小塔时，怎样让递积木的人知道你还想接着搭？",
     body: "大人先给孩子一块大积木。想再要，伸手说 More, please.（还要。）已经够了，就摆摆手说 That’s enough.（够了。）听到够了，大人就停。",
-    example: "小塔才一层，孩子伸手，大人帮他说 More, please. 再给一块。搭到喜欢的高度后，孩子摆手，大人便说 That’s enough. 放下手里的积木。",
+    example: "小塔才一层，孩子伸手，大人轻声示范 More, please. 再给一块。孩子摆手时，大人把积木放下，替孩子说出 That’s enough. 就算孩子只做手势，也把他的意思当回事。",
     quiz: ["换成吹泡泡。请大人问，泡泡刚飞走，你还想看一回，可以怎么说？", "More, please.", "That’s enough.", "Bye!", "再来一回就说 More, please. 摆手说够了，吹泡泡的人就会停。说 Bye! 是在道别。"],
     refs: [
       ["english-guide", "二、语言 · 倾听与表达 · 目标 2 愿意讲话并能清楚地表达"],
@@ -105,8 +105,8 @@ export const early: Lesson[] = [
     minutes: 3,
     hook: "小猫 cat 和帽子 hat 的开头不一样，为什么听起来像一对？",
     body: "请大人慢慢念 cat（猫）、hat（帽子），让孩子听两个词从元音开始的那一截。后面听着一样，就碰一下手。只听声音，不用认字。",
-    example: "大人先念 cat、hat，两个词的尾巴都是 /æt/，碰手。再念 cat、cup（杯子），开头有点像，后面不同，手就分开。",
-    quiz: ["请大人把三个词念给孩子。sun（太阳）和哪个词的尾巴听起来一样？", "fun（乐趣）", "sit（坐）", "fish（鱼）", "把 sun 和 fun 连着念，后半截同是 /ʌn/。sit 只在开头像，fish 的尾巴又换了。一起再碰次手。"],
+    example: "大人先把 cat、hat 拖慢一点念。开头的声音过去后，都能听到 /æt/，两个人碰一下手。再念 cat、cup（杯子），开头都发 /k/，后面却变了，手就分开。",
+    quiz: ["请大人先念 sun（太阳），再念下面三个词。哪个词的小尾巴和 sun 听起来一样？", "fun（乐趣）", "sit（坐）", "fish（鱼）", "把 sun 和 fun 连着念，后半截同是 /ʌn/。sit 只在开头像，fish 的尾巴又换了。一起再碰次手。"],
     refs: [
       ["english-guide", "二、语言 · 倾听与表达 · 目标 1 认真听并能听懂常用语言"],
       ["english-eo", "Tips for Raising a Multilingual Child · Value practice over perfection"],

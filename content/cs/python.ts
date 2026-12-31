@@ -12,7 +12,7 @@ export const python: Lesson[] = [
     minutes: 3,
     hook: "把“你好”写进程序，怎样才能在运行结果里看到它？",
     body: "在 Python 3 解释器中输入一行，按回车就能执行。`print` 是显示结果的命令。括号里放想展示的内容，直接写文字时要用成对的英文引号把它括起来。",
-    example: "依次输入下面两行。第一行显示“雨停了”，第二行显示“出发”，先后次序与程序相同。交互窗口已有的提示符不用输入。\n`print(\"雨停了\")`\n`print(\"出发\")`",
+    example: "在 Python 3 交互窗口里，一次输入一行，提示符不用输入。第一行显示“雨停了”，第二行显示“出发”。注意屏幕留下的是引号之间的文字，外面的命令名、括号和引号不会一起显示。\n`print(\"雨停了\")`\n`print(\"出发\")`",
     quiz: ["运行 `print(\"2 + 3\")`，屏幕显示什么？", "2 + 3", "5", "print", "引号里的内容按原样当作文字。去掉这对引号，解释器才会把加号两边的数相加。"],
     refs: [
       ["cs-hep-prog", "2.2 一种支持Python的编程环境简介"],
@@ -32,7 +32,7 @@ export const python: Lesson[] = [
     minutes: 3,
     hook: "`score = score + 2` 左右两边明明不相等，程序为什么能运行？",
     body: "在 Python 中，单个等号表示赋值。执行时先根据已有的值算出右边，再让左边的名字指向结果。同一名字以后就会读到更新后的值。",
-    example: "第一次给 score 赋值 4。第二行先算 4 加 2，再把 6 记到 score 名下，最后输出 6。\n`score = 4`\n`score = score + 2`\n`print(score)`",
+    example: "在纸上写一张名为 score 的记录卡。第一行先写 4。读第二行时，左手指着旧值 4，右手先在草稿上算 4＋2＝6，再把卡片上的 4 换成 6。第三行读到的就是 6。\n`score = 4`\n`score = score + 2`\n`print(score)`",
     quiz: ["先运行 `n = 7`，再运行 `n = n - 3`，最后打印 n 会看到什么？", "4", "7", "10", "第二行先取出旧值 7，右边减去 3 得 4。完成赋值后，名字 n 对应的新值就是 4。"],
     refs: [
       ["cs-hep-prog", "2.1.2 常量、变量与表达式"],
@@ -112,8 +112,8 @@ export const python: Lesson[] = [
     minutes: 4,
     hook: "判断“至少有一人且人均不少于两本”时，怎样避免人数为零还去做除法？",
     body: "`and` 从左到右检查。只要左边已经是假，整个条件就不能成立，右边无需计算。`or` 在左边已经为真时也会停。把决定后续运算能否进行的检查放在前面。",
-    example: "这里人数为零，第一项得到 False，第二项除法跳过。把人数改成 3，两项就都成立。\n`people = 0`\n`books = 9`\n`print(people > 0 and books / people >= 2)`",
-    quiz: ["执行 `True or (1 / 0 > 2)` 时会怎样？", "得到 True，跳过除法", "一定报除零错误", "得到 False", "左边已经决定整个或条件成立，解释器不再执行右侧。把两边交换就会先遇到除零。"],
+    example: "先在草稿上遮住 and 右边。people 是 0，左边为 False，无论右边怎样都不可能两边同时成立，所以不会做除法。把人数改成 3，左边为 True，才去算 9÷3＝3，3 不小于 2，整式为 True。\n`people = 0`\n`books = 9`\n`print(people > 0 and books / people >= 2)`",
+    quiz: ["在 Python 中执行 `True or (1 / 0 > 2)` 时会怎样？", "得到 True，跳过除法", "尝试计算右边，报除零错误", "跳过右边，结果为 False", "左边为真，已经足以让“或”成立，右边的除法没有执行。若把两个判断交换位置，才会先碰到除零。"],
     refs: [
       ["cs-hep-cs", "3.2.1 逻辑与基本的逻辑运算"],
       ["cs-py", "5.7 深入条件控制", "https://docs.python.org/zh-cn/3/tutorial/datastructures.html#more-on-conditions"],
@@ -151,7 +151,7 @@ export const python: Lesson[] = [
     minutes: 3,
     hook: "要把一份名单从中间分开，怎样让两组既不漏人也不重复？",
     body: "把切片的数字看作元素之间的边界。`a[1:3]` 从索引 1 开始，取到索引 3 之前。左端省略就从头取，右端省略就取到末尾。",
-    example: "把边界放在第 2 项后面，前一段是甲乙，后一段是丙丁。两段拼起来正好还原名单。\n`a = [\"甲\", \"乙\", \"丙\", \"丁\"]`\n`print(a[:2], a[2:])`",
+    example: "把甲乙丙丁排成一队，切点 2 放在乙和丙之间。前段取索引 0、1，后段从索引 2 取到最后。把两段名单放回一起，刚好是原来那一队。\n`a = [\"甲\", \"乙\", \"丙\", \"丁\"]`\n`print(a[:2], a[2:])`",
     quiz: ["`[2, 4, 6, 8, 10][1:4]` 的结果是什么？", "`[4, 6, 8]`", "`[2, 4, 6, 8]`", "`[4, 6, 8, 10]`", "实际读取索引 1、2、3 三处。索引 4 表示切片的结束边界，所以 10 没有被取出。"],
     refs: [
       ["cs-hep-prog", "2.1.5 多元素变量——数组与列表"],
@@ -211,7 +211,7 @@ export const python: Lesson[] = [
     minutes: 4,
     hook: "一周借阅量里有小于 5 的天数，怎样只统计达到 5 的那些天一共借了多少本？",
     body: "先在循环外准备一个总数，从 0 开始。每轮读取一个数，只有通过条件才把它加进去。需要数有几天时，每次改为加 1。最后打印要放在循环外。",
-    example: "遇到 3，总数不变。遇到 5 和 7，依次变为 5 和 12。最后一行与 for 对齐，只输出一次。\n`total = 0`\n`for x in [3, 5, 7]:`\n`    if x >= 5:`\n`        total = total + x`\n`print(total)`",
+    example: "先在纸上写下 total 的初值 0。把 3、5、7 分三轮代入 x。3 小于 5，跳过加法，仍为 0。5 恰好达标，写回 0＋5＝5。7 也达标，写回 5＋7＝12。最后一行与 for 对齐，循环结束才打印一次 12。\n`total = 0`\n`for x in [3, 5, 7]:`\n`    if x >= 5:`\n`        total = total + x`\n`print(total)`",
     quiz: ["只把达到 5 的数加进总和。列表 `[6, 2, 5, 1]` 的最终总和是多少？", "11", "14", "2", "6 和 5 达到下限，两者相加得 11。14 把所有天都算了，2 只回答了符合条件的天数。"],
     refs: [
       ["cs-hep-cs", "10.3.1 利用“累加和”进行优化"],
@@ -230,7 +230,7 @@ export const python: Lesson[] = [
     minutes: 4,
     hook: "要查蓝队得分，必须记住它在列表的第几个位置吗？",
     body: "字典把键和对应的值放在一起。通过键读取或更新，给同一键重新赋值会替换原值。用 `get` 可以说明缺少这个键时先按什么值处理。",
-    example: "蓝队从 2 分增加到 3 分。红队尚未登记，用 get 读取时先按 0 分处理，这次读取不会自动增加一个键。\n`points = {\"蓝\": 2}`\n`points[\"蓝\"] = points[\"蓝\"] + 1`\n`print(points[\"蓝\"], points.get(\"红\", 0))`",
+    example: "先画一行“蓝 → 2”。更新时，等号右边先查蓝队，算出 2＋1＝3，再把这行改成“蓝 → 3”。查红队没找到，get 交回备用值 0。屏幕显示 3 和 0，此时字典中仍然只有蓝这一个键。\n`points = {\"蓝\": 2}`\n`points[\"蓝\"] = points[\"蓝\"] + 1`\n`print(points[\"蓝\"], points.get(\"红\", 0))`",
     quiz: ["先让 `d = {\"甲\": 4}`，再执行 `d[\"甲\"] = 8`。现在 `d[\"甲\"]` 是多少？", "8", "4", "12", "第二次赋值指定的是同一个键，旧值 4 被替换。想在旧值上加 8，需要显式写出加法。"],
     refs: [
       ["cs-py", "5.5 字典", "https://docs.python.org/zh-cn/3/tutorial/datastructures.html#dictionaries"],
@@ -285,8 +285,8 @@ export const python: Lesson[] = [
     minutes: 4,
     hook: "同一个折扣规则要用十次，怎样保证改价时只改一处？",
     body: "用 `def` 给一段计算命名，括号里写它需要的参数。调用时传入具体值。`return` 结束这次调用并交回结果，后面的程序可以接着计算。只打印结果不能替代返回。",
-    example: "这里定义每件 3 元再加固定包装费 2 元的计价函数。传入 4 得 14，传入 1 得 5，合起来输出 19。\n`def cost(n):`\n`    return 3 * n + 2`\n`print(cost(4) + cost(1))`",
-    quiz: ["若函数 f 的函数体只有 `return x + 1`，那么 `f(f(2))` 的结果是多少？", "4", "3", "2", "先把 2 传给内层调用，返回 3。外层拿到这个 3 又加一次 1，最终返回 4。"],
+    example: "每个包裹单独收费，每件 3 元，每包另收 2 元。先分别调用两次，`cost(4)` 返回 14，`cost(1)` 返回 5。把调用处换成返回值，最后一行就相当于 `print(14 + 5)`，输出 19。\n若在函数里只打印费用而没有 return，两次调用虽然会显示数字，却会交回 None，外面的加法就拿不到这两个费用。\n`def cost(n):`\n`    return 3 * n + 2`\n`print(cost(4) + cost(1))`",
+    quiz: ["若 Python 函数 `f(x)` 的函数体只有 `return x + 1`，那么 `f(f(2))` 的结果是多少？", "4", "3", "2", "从最内层开始，f(2) 返回 3。把内层替换成这个 3，剩下 f(3)，再加一次 1，返回 4。"],
     refs: [
       ["cs-hep-prog", "2.1.4 函数定义与函数调用"],
       ["cs-py", "4.8 定义函数", "https://docs.python.org/zh-cn/3/tutorial/controlflow.html#defining-functions"],
@@ -304,7 +304,7 @@ export const python: Lesson[] = [
     minutes: 4,
     hook: "函数里改了 n，为什么外面打印的 n 还是原来的数？",
     body: "每次函数调用都有自己的一组局部名字。参数 n 在这次调用内生效。在函数里把参数名重新绑定到新整数，外面的同名变量仍保留原有绑定。",
-    example: "调用时参数 n 得到 5，在函数内再绑定到 6，返回 6。外层 n 仍然是 5，因此两个打印值不同。\n`def next_number(n):`\n`    n = n + 1`\n`    return n`\n`n = 5`\n`print(next_number(n), n)`",
+    example: "画两列，左列记外层 n，右列记函数里的参数 n。调用前左列是 5，调用时右列也得到 5。函数只把右列的 5 换成 6，再把 6 交给 print。print 的第二项仍然读左列，屏幕显示 6 5。\n`def next_number(n):`\n`    n = n + 1`\n`    return n`\n`n = 5`\n`print(next_number(n), n)`",
     quiz: ["函数 next_number 将整数参数 n 加 1 后返回结果。外层 `n = 8`，只执行 `next_number(n)` 而不接收结果。再打印外层 n 是多少？", "8", "9", "没有值", "函数虽然返回了 9，调用处没有把它赋给外层 n。外层名字仍对应整数 8。"],
     refs: [
       ["cs-py", "9.2 Python 作用域和命名空间", "https://docs.python.org/zh-cn/3/tutorial/classes.html#python-scopes-and-namespaces"],
@@ -321,7 +321,7 @@ export const python: Lesson[] = [
     needs: ["cs-py-list"],
     minutes: 4,
     hook: "把名单赋给另一个名字当备份，为什么新添的人也出现在备份里？",
-    body: "`b = a` 让两个名字指向同一个列表。通过其中一个名字修改列表，另一个名字也会看到变化。对只有数字的一层列表，可以用 `copy()` 单独复制外层，嵌套对象仍可能共享。",
+    body: "在纸上把列表画成方框，变量名画在外面，用箭头指向列表。写 `b = a` 时，给 b 多画一支箭头，指到 a 所指的那个框。无论经哪支箭头改框里的内容，另一边也会看到变化。用 `a.copy()` 才会多一个外层框。若框里还装着小列表，里层对象仍可能共享。",
     example: "b 和 a 指向同一份数据，c 是追加前复制的。运行后 b 是 [1, 2, 3]，c 仍是 [1, 2]。\n`a = [1, 2]`\n`b = a`\n`c = a.copy()`\n`a.append(3)`\n`print(b, c)`",
     quiz: ["`a = [7]`，`b = a`，随后 `b[0] = 9`。此时 `a[0]` 是多少？", "9", "7", "0", "这两处下标都指向同一个列表里的第一个位置。改动的是那个位置的内容。"],
     refs: [
@@ -342,7 +342,7 @@ export const python: Lesson[] = [
     hook: "想算平方根，怎样知道用的是哪一个工具里的函数？",
     body: "模块把相关定义组织在一起。先用 `import` 导入模块，再用“模块名、点、函数名”的方式调用。看文档时还要核对参数和返回值。",
     example: "math 是 Python 标准库中的数学模块。把 81 交给它的 sqrt 函数，得到浮点数 9.0，乘回去可验证其平方是 81。\n`import math`\n`print(math.sqrt(81))`",
-    quiz: ["只执行过 `import math`，怎样调用 math 模块内的平方根函数计算 16 的平方根？", "`math.sqrt(16)`", "`sqrt.math(16)`", "`math(16).sqrt`", "点前面写已经导入的模块名 math，点后面写函数名 sqrt，最后把实参放进括号。"],
+    quiz: ["只执行过 `import math`，怎样调用 math 模块内的平方根函数计算 16 的平方根？", "`math.sqrt(16)`", "`sqrt(16)`", "`math(16).sqrt`", "执行 import math 后，当前作用域中可以直接使用模块名 math。要访问其中的 sqrt，再传入 16，写作 math.sqrt(16)。"],
     refs: [
       ["cs-hep-prog", "2.3.4 math模块——常用数学函数计算模块"],
       ["cs-py", "6.2 标准模块", "https://docs.python.org/zh-cn/3/tutorial/modules.html#standard-modules"],
@@ -361,7 +361,7 @@ export const python: Lesson[] = [
     hook: "用户把“三”输到需要数字的格子里，怎样给出一句看得懂的提示？",
     body: "先看异常信息末行的类型和说明，再沿着显示的行号找到出错操作。把可能失败的转换放在 `try` 里。这里只处理已预料到的 `ValueError`，其他错误保留线索。",
     example: "字符串“三”不符合 int 接受的整数写法，程序转去打印提示。换成字符串“3”，就执行正常分支，打印 3。\n`try:`\n`    n = int(\"三\")`\n`    print(n)`\n`except ValueError:`\n`    print(\"请填整数，例如 3\")`",
-    quiz: ["程序用 int 转换输入，捕获 ValueError 时提示“请填整数”。输入“3.5”会怎样？", "显示请填整数的提示", "直接得到整数 3", "直接得到浮点数 3.5", "带小数点的字符串无法直接按这种写法转换成整数，会触发 ValueError。处理分支随后执行。"],
+    quiz: ["程序对 `input()` 读到的文本调用 `int`，捕获 ValueError 时提示“请填整数”。输入 `3.5` 会怎样？", "显示请填整数的提示", "去掉小数部分，得到整数 3", "按小数读入，得到浮点数 3.5", "文本 \"3.5\" 含小数点，不符合 int 接受的整数字符串写法，会触发 ValueError。程序转到对应的提示分支。"],
     refs: [
       ["cs-py", "8.2 异常", "https://docs.python.org/zh-cn/3/tutorial/errors.html#exceptions"],
       ["cs-py", "8.3 异常的处理", "https://docs.python.org/zh-cn/3/tutorial/errors.html#handling-exceptions"],
@@ -380,8 +380,8 @@ export const python: Lesson[] = [
     minutes: 5,
     hook: "观察记录每行写一种颜色，为什么直接逐行打印会多出空行？",
     body: "用 `open` 按文件名和编码打开文本。`with` 块结束时会关闭文件。逐行读取通常保留原有换行，而 print 默认还会再换一次行。可以只去掉行尾换行再显示。",
-    example: "在程序运行目录准备 UTF-8 文件 colors.txt，第一行写蓝，第二行写绿。读取时把每行末尾的换行去掉，输出就只占两行。\n`with open(\"colors.txt\", encoding=\"utf-8\") as f:`\n`    for line in f:`\n`        print(line.rstrip(\"\\n\"))`",
-    quiz: ["为什么要在打开文件时注明与文件一致的编码？", "让字节按正确的规则还原成文字", "自动把文字按拼音排序", "保证文件一定存在", "读取文本时需要把字节解码。编码不一致可能引起报错或乱码，无法靠它调整顺序或创建缺失的文件。"],
+    example: "在程序运行目录准备 UTF-8 文件 colors.txt，第一行写蓝，第二行写绿。第一行末尾带换行，直接交给 print 时，原换行和 print 额外加的换行会让中间空一行。\n先用 `rstrip(\"\\n\")` 去掉行尾换行，再让 print 补一个。即使文件最后一行原本没有换行，这行的文字也照常保留，输出仍是两行。\n`with open(\"colors.txt\", encoding=\"utf-8\") as f:`\n`    for line in f:`\n`        print(line.rstrip(\"\\n\"))`",
+    quiz: ["用 Python 以文本模式读取一份 UTF-8 文件。写明 `encoding=\"utf-8\"` 主要解决什么问题？", "让文件字节按原规则还原成文字", "把磁盘文件重新保存成 UTF-8", "自动删去每行原有的换行符", "读取文本时需要用相符的规则解码。只读操作不会重写磁盘文件，行尾换行也还需要按显示要求处理。"],
     refs: [
       ["cs-py", "7.2 读写文件", "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html#reading-and-writing-files"],
       ["cs-py", "7.2.1 文件对象的方法", "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html#methods-of-file-objects"],

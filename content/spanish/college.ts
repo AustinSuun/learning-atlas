@@ -11,8 +11,8 @@ export const college: Lesson[] = [
     minutes: 4,
     hook: "相同的 en el aula 3，为什么讲座用 es，讲座用的投影仪却用 está？",
     body: "问具体的人或物在哪里，常用 estar。问一场活动在哪里举行，常用 ser。判断时先看主语指什么，再把中文动词换成“位于”或“举行”试一试。地点持续多久并不能决定选词。",
-    example: "La charla es en el aula 3. 讲座在三号教室举行。El proyector está en el aula 3. 投影仪在三号教室。地点完全一样，主语分别是一场活动和一件物品。",
-    quiz: ["la reunión 是会议，la sala 是会议室。表示“会议在二号会议室举行”，应写哪句？", "La reunión es en la sala 2.", "La reunión está en la sala 2.", "La sala 2 es una reunión.", "本题明确问活动的举办地点，所以选 es en。está en 适合给参会人或设备定位。把会议室放到主语位置再说它是一场会议，意思也变了。"],
+    example: "El concierto es en la plaza.（音乐会在广场举行。）El piano está en la plaza.（钢琴在广场上。）音乐会和钢琴可以在同一个地方，只出现一个晚上。活动用 ser 说举办地，乐器用 estar 说位置。看持续时间分不出这两句。",
+    quiz: ["la reunión 是会议，la sala 是会议室。表示“会议在二号会议室举行”，应写哪句？", "La reunión es en la sala 2.", "La reunión está en la sala 2.", "La reunión es a las dos.", "说明会议在哪里举行，用 es en 加场地。要说桌椅放在哪儿，才会用 está 或 están 给物品定位。a las dos 说的是两点钟，不能表示二号会议室。"],
     refs: [
       ["spanish-secondary", "必修Ⅱ · 第 24 页 · 语法知识 6 SER 和 ESTAR 的主要区别"],
       ["spanish-es-m", "ser vs. estar", "https://learn.bowdoin.edu/spanish-grammar/newgr/ser.htm"],
@@ -31,7 +31,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "Le envío el formulario. 把表格也换成代词，为什么不能直接写 Le lo envío？",
     body: "普通陈述句只有一个变位动词时，接收者代词在前，直接宾语代词在后。le 或 les 遇到 lo、la、los、las 时改成 se。物品的性数仍由后面的代词保留，收件人若不清楚，可以另加 a 加人名。",
-    example: "Le envío el formulario a Ana. 我给安娜发表格。把 el formulario 换成 lo，把 le 改成 se，组合成 Se lo envío a Ana. 需要强调收件人时保留 a Ana。",
+    example: "Le envío el formulario a Ana.（我给安娜发表格。）把 el formulario 换成 lo。接收者 le 要排在 lo 之前，这时 le 变成 se，得到 Se lo envío a Ana. 换成给父母发同一份表格，原来的 les 也会变成 se，写 Se lo envío a mis padres. 若只听到 Se lo envío.，接收者有几人还不清楚。",
     quiz: ["Les envío las fotos a mis padres. 我把照片发给父母。把物品和收件人都改用代词，哪句正确？", "Se las envío.", "Les las envío.", "Se los envío.", "接收者 les 在 las 前改为 se，照片是阴性复数，保留 las。les 不能直接和 las 连用。los 则把照片当成阳性复数。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 5 主格、宾格与与格代词"],
@@ -51,8 +51,8 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "别人说 Espero que participes. 这句话足以说明你已经报名了吗？",
     body: "读邮件时先找主句表达的是希望还是已知事实。Espero que 表示我希望，换了主语后从句常用虚拟式。以规则 -ar 动词为例，去掉 -ar，配 tú 加 -es。Sé que 表示我知道，陈述事实时常接直陈式。",
-    example: "Sé que participas. 我知道你参加。Espero que participes. 我希望你参加。先找 Sé 或 Espero，再判断后面是陈述事实还是表达愿望。仅凭愿望不能确认报名。",
-    quiz: ["confirmar 是确认。你希望一个同伴确认时间，该怎样补全这封邮件？Espero que ___ la hora.", "confirmes", "confirmas", "confirmar", "Espero que 后接以 tú 为主语的小句，规则 -ar 动词在这里换成 -es。confirmas 是直陈式，原形 confirmar 无法承担这个从句的变位动词。"],
+    example: "朋友已经报过行程，你写 Sé que viajas mañana.（我知道你明天出行。）若还在等他定行程，只是希望他明天能走，可写 Espero que viajes mañana. 把 viajar 的 -ar 去掉，直陈式配 tú 常加 -as，表达希望的从句里改加 -es。两句都谈明天，区别在于消息是否已经确认。",
+    quiz: ["confirmar 是确认。邮件里你用 tú 称呼同伴，希望对方确认时间。请补全 Espero que ___ la hora.", "confirmes", "confirmas", "confirmar", "Espero que 后接以 tú 为主语的小句，规则 -ar 动词在这里换成 -es。confirmas 是直陈式，原形 confirmar 无法承担这个从句的变位动词。"],
     refs: [
       ["spanish-secondary", "必修Ⅲ · 第 24 页 · 语法知识 5 虚拟式现在时"],
       ["spanish-es-m", "subjuntivo vs. indicativo", "https://learn.bowdoin.edu/spanish-grammar/newgr/subj.htm"],
@@ -70,9 +70,9 @@ export const college: Lesson[] = [
     needs: ["spanish-present", "spanish-plural"],
     minutes: 5,
     hook: "Los alumnos que trabajan… 和 Los alumnos, que trabajan,… 指的是同一批学生吗？",
-    body: "关系从句紧贴名词、前后没有逗号时，通常用条件筛选一部分对象。用逗号隔开时，常给已经明确的整组对象补充信息。先划去从句，看看是否还知道主句在说哪一群人。",
-    example: "Los alumnos que trabajan estudian de noche. 说的是有工作的那部分学生。Los alumnos, que trabajan, estudian de noche. 说这群学生晚上学习，顺带说明他们都有工作。范围限于文中这群人。",
-    quiz: ["公告写 Los socios que pagan hoy reciben una entrada. socios 是会员，pagan hoy 是今天付款。公告明确承诺给谁一张入场票？", "今天付款的会员", "所有会员，不论何时付款", "只有今天刚入会的人", "que pagan hoy 没有被逗号隔开，限定收票者是今天付费的会员。它没有承诺所有会员都有票，也没有说付款日就是入会日。"],
+    body: "在名词后遇到 que 引出的小句，先看它有没有被逗号隔开。紧贴名词时，它常帮你从一群人中挑出符合条件的人。用逗号隔开时，它常给已经指明的整群人补一句说明。可以先盖住小句，再检查主句所指的范围是否被扩大了。",
+    example: "Los alumnos que trabajan estudian de noche. 说有工作的学生晚上学习。班里另有一个没有工作的学生，句子没说他什么时候学。换成 Los alumnos, que trabajan, estudian de noche. 说的这群学生都在晚上学习，并补充说他们都有工作。若说的是同一批人，第二种说法就容不下那位没有工作的学生。",
+    quiz: ["公告写 Los socios que pagan hoy reciben una entrada. socios 是会员，pagan hoy 是今天付款。公告明确承诺给谁一张入场票？", "今天付款的会员", "昨天或今天付款的会员", "今天办理入会的会员", "que pagan hoy 没有被逗号隔开，限定收票者是今天付费的会员。它没有承诺所有会员都有票，也没有说付款日就是入会日。"],
     refs: [
       ["spanish-es-m", "pronombres relativos", "https://learn.bowdoin.edu/spanish-grammar/newgr/relpron.htm"],
       ["spanish-es-o", "18. La oración compleja: Subordinación adjetival", "https://openbooks.library.umass.edu/gramatica-espanol/chapter/gramatica-avanzada-4-5-la-oracion-compleja-subordinacion-adjetival/"],
@@ -90,7 +90,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "“我正在自习，电话响了。”两个动词都在昨天，为什么不一定选同一个过去时？",
     body: "把正在展开的场景作为背景，常用过去未完成时。把一次发生的事件作为整体推进叙述，常用简单过去时。规则 -ar 动词去尾后，加 -aba 可表示当时我、他或她正在做某事。",
-    example: "Yo estudiaba cuando sonó el teléfono. 我正在学习，电话响了。estudiaba 给出持续的背景，sonó 标出插入的响铃事件。先画一条横线，再把响铃标成线上的一点。",
+    example: "先看 Estudié dos horas.（我学了两小时。）虽然用了两小时，仍可以把整段学习作为一件事来回顾。换成 Yo estudiaba cuando sonó el teléfono.（我当时正在学习，电话响了。）这次把 estudiar 去掉 -ar，接 -aba。把学习画成横线，铃响的一点落在这段背景上。",
     quiz: ["caminar 是步行，empezó a llover 是开始下雨。要突出“安娜当时正走着，突然下起雨来”，补全 Ana ___ cuando empezó a llover.", "caminaba", "caminó", "camina", "散步构成当时正在进行的背景，选 caminaba。caminó 把行走当成一个完整事件，camina 则是现在时。下雨已由 empezó 标明开始。"],
     refs: [
       ["spanish-secondary", "必修Ⅲ · 第 24 页 · 语法知识 3、4 过去未完成时与简单过去时"],
@@ -110,7 +110,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "售票窗口写着 Se venden entradas. 上面没有说谁卖，动词为什么还要用复数？",
     body: "在 se 构成的这类被动句中，受动作影响的事物充当语法主语。先找是哪个东西被出售、出租或征集，再按它的单复数选择第三人称动词。这里先练指物的表达。",
-    example: "Se vende un libro. 有一本书出售。把一本换成多本，写 Se venden libros. 书的数量变了，vende 也随之变为 venden。se 本身不变。",
+    example: "在二手市场贴启事。Se vende una mesa.（出售一张桌子。）若有多张，写 Se venden mesas. 名词换成复数，vende 也随之变为 venden。再换回单数，可以照着写 Se vende una silla.（出售一把椅子。）三张启事都没有说卖家是几个人。",
     quiz: ["alquilar 表示出租，habitaciones 是多个房间。公告“有房间出租”已写好复数名词，应填 Se ___ habitaciones.", "alquilan", "alquila", "alquilamos", "habitaciones 在这个被动句里是复数主语，用第三人称复数 alquilan。alquila 只对应单数。alquilamos 则自行加上了我们这个人称。"],
     refs: [
       ["spanish-secondary", "必修Ⅲ · 第 24 页 · 语法知识 7 主动句、被动句和自复被动句"],
@@ -130,7 +130,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "为什么 Se busca a los testigos. 中有好几位目击者，busca 却没有变复数？",
     body: "se 表示不点明是谁在做动作时，可以构成无人称句。若后面是由人称介词 a 引出的特定人物，他们是直接宾语，动词保持第三人称单数。别把它与按事物数量变位的 se 被动句混用。",
-    example: "Se buscan documentos. 寻找文件，documentos 是复数主语。Se busca a los testigos. 寻找这些目击者，a los testigos 是宾语，所以动词仍为 busca。",
+    example: "先看 Se entrevista a la candidata.（对这位女候选人进行面试。）增加几人，写 Se entrevista a las candidatas. 人数变了，a 后面仍是宾语，entrevista 没变。再比较 Se revisan las solicitudes.（审核这些申请。）没有人物宾语，las solicitudes 是被动句的复数主语，动词也用复数。",
     quiz: ["invitar 表示邀请。要写“邀请这些获奖者”，保留 a los ganadores。哪句符合规范的无人称结构？", "Se invita a los ganadores.", "Se invitan a los ganadores.", "Se invitamos a los ganadores.", "a los ganadores 已用介词 a 标明人物宾语。无人称结构用单数 invita。invitan 把宾语当成复数主语，invitamos 又多出了我们。"],
     refs: [
       ["spanish-secondary", "必修Ⅲ · 第 24 页 · 语法知识 7 主动句、被动句和自复被动句"],
@@ -149,9 +149,9 @@ export const college: Lesson[] = [
     needs: ["spanish-wish", "spanish-scene"],
     minutes: 5,
     hook: "Si tuviera tiempo, participaría. 可以据此把对方登记为“确定参加”吗？",
-    body: "讨论与眼下情况有距离的假设时，si 后可用虚拟式过去未完成时，结果部分用条件式。先认两种形式，tuviera 表示假如有，participaría 表示会参加。这里的过去形式服务于假设，不能单凭词尾判成昨天。",
-    example: "Si tuviera tiempo, participaría. 要是我有时间，我就会参加。先圈 si 引出的前提，再标出依赖前提的结果。对方并未作出无条件承诺。",
-    quiz: ["Si el viaje fuera más barato, iría. 已知 viaje 指旅行，barato 是便宜，iría 是我会去。哪种转述最准确？", "如果旅行再便宜些，我就会去", "旅行已经降价，我昨天去了", "无论价格多少，我一定去", "si 加 fuera 引出尚未落实的价格假设，iría 是依赖它的结果。句中没有过去已出行的记录，也没有去掉价格条件的保证。"],
+    body: "说话人把眼下的情况当作假设来谈时，si 后可用虚拟式过去未完成时，结果部分用条件式。先找 si 引出的前提，再读依赖它的打算。这里的过去形式可以表示与现实有距离，不能只凭它就把事情放在昨天。",
+    example: "Si tuviera tiempo, participaría. 要是我有时间，我就会参加。tuviera 把“有时间”放进假设，participaría 把“参加”放在这个前提下。若负责人需要确认出席，听到这句还得再问。对照 Confirmo mi participación.（我确认参加。）后一条才是明确答复。",
+    quiz: ["同学谈到自己能否出行，说 Si el viaje fuera más barato, iría. 已知 viaje 是旅行，barato 是便宜，ir 是去。怎样记下他的意思？", "要是旅行再便宜些，他就会去", "旅行已经便宜了些，他去过了", "他决定去，希望旅行再便宜些", "si 和 fuera 把“旅行再便宜些”放进假设。iría 表示满足这一前提时他会去。原话没有说已经降价或出行，也没有先答应出行再提出降价的愿望。"],
     refs: [
       ["spanish-es-m", "subjuntivo vs. indicativo", "https://learn.bowdoin.edu/spanish-grammar/newgr/subj.htm"],
       ["spanish-es-o", "19. Oraciones complejas condicionales", "https://openbooks.library.umass.edu/gramatica-espanol/chapter/gramatica-avanzada-4-5-oraciones-complejas-condicionales/"],

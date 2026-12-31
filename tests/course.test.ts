@@ -1,4 +1,5 @@
 import {solutions} from '../content/solutions'
+import {guides} from '../content/coaching'
 import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
 import katex from 'katex'
@@ -94,10 +95,11 @@ test('2026 本科目录的每个专业均有独立任务，每个专业方向均
 })
 
 test('课堂和目标中的数学公式能以受限 KaTeX 解析',()=>{
-  const fields=content.lessons.flatMap(l=>[l.hook??'',l.body,l.example,...l.quiz])
+  const fields=content.lessons.flatMap(l=>[l.hook??'',l.body,l.example,...l.quiz,...guides[l.id].flat()])
   fields.push(...content.goals.flatMap(g=>[g.description,g.task,solutions[g.id]]))
   let count=0
   for(const value of fields){
+    assert.ok(typeof value==='string')
     for(const part of value.match(/\$[^$\n]+\$|\x60[^\x60\n]+\x60/g)??[]){
       if(!part.startsWith('$'))continue
       assert.doesNotThrow(()=>katex.renderToString(part.slice(1,-1),{throwOnError:true,strict:'ignore',trust:false}),part)
@@ -108,7 +110,7 @@ test('课堂和目标中的数学公式能以受限 KaTeX 解析',()=>{
 })
 
 test('发布后按学科分包仍能还原每一课、引用和搜索正文，首页不包含题库',()=>{
-  const files=separate(content,solutions)
+  const files=separate(content,solutions,guides)
   const tasks=files as unknown as Record<string,Record<string,Challenge>>
   assert.deepEqual(Object.keys(solutions).sort(),content.goals.map(g=>g.id).sort())
   assert.equal(files.catalogue.goals.length,content.goals.length)
@@ -123,9 +125,10 @@ test('发布后按学科分包仍能还原每一课、引用和搜索正文，�
   const data=files as unknown as Record<string,ReaderData>
   assert.equal(files.catalogue.lessons.length,content.lessons.length)
   for(const [i,point] of files.catalogue.lessons.entries()){
-    assert.ok(!('quiz' in point||'body' in point||'refs' in point))
+    assert.ok(!('quiz' in point||'body' in point||'refs' in point||'guide' in point))
     const unit=data[point.subject]
-    const detail=unit.lessons[point.id]
+    const {guide,...detail}=unit.lessons[point.id]
+    assert.deepEqual(guide,guides[point.id])
     assert.deepEqual({...point,...detail},content.lessons[i])
     assert.equal(files.text[point.id],detail.body+detail.example)
     for(const [id] of detail.refs)assert.deepEqual(unit.sources[id],school.books.get(id))

@@ -51,7 +51,7 @@ export const primary: Lesson[] = [
     minutes: 4,
     hook: "把 cap 后面添一个 e，帽子怎么变成了披风？",
     body: "在不少“元音字母＋一个辅音字母＋e”的短词里，末尾 e 自己不出声，前面的元音字母常读字母名。这个规律能帮你试读，碰到 have 等例外要单记。",
-    example: "cap 读 /kæp/，是帽子。添 e 成 cape，中间改成 A 的名称音 /eɪ/，读 /keɪp/，是披风。试着来回盖住再露出 e。",
+    example: "写下 cape（披风），盖住最后的 e。现在是 cap（帽子），按 /k/、/æ/、/p/ 拼成 /kæp/。露出 e，首尾仍读 /k/ 和 /p/，只把中间换成字母 A 的名称音 /eɪ/，读 /keɪp/。",
     quiz: ["已知 kit 读 /kɪt/，字母 I 的名称音是 /aɪ/。按这个规律，kite（风筝）怎么读？", "/kaɪt/", "/kɪt/", "/kɪte/", "kite 的 e 不另添一拍，它提示 i 在这个词里读 /aɪ/。/kɪt/ 是没添 e 时的 kit。"],
     refs: [
       ["english-compulsory", "第 19 页 · 表 9 语音知识 · 一级"],
@@ -89,7 +89,7 @@ export const primary: Lesson[] = [
     minutes: 3,
     hook: "为什么 apple 前用 an，uniform 前却可以用 a？",
     body: "第一次随口说一个可数的东西，先听紧挨着冠词的词。开头是元音音素时用 an，辅音音素时用 a。uniform 的开头 /j/ 像 yes 的开头，是辅音。",
-    example: "一个包是 a bag。加上 orange（橙色的），先念到的是发元音开头的 orange，于是改成 an orange bag。包还是同一个。",
+    example: "在两张小纸条上给图片写标签。只写“一个包”，开头先听见 /b/，写 a bag。另一张写“一个橙色的包”，紧跟冠词的是 orange，它以元音开头，写 an orange bag。换了冠词，包的数量没变。",
     quiz: ["egg 开头是元音，big 开头是 /b/。给“一个大鸡蛋”挑标签。", "a big egg", "an big egg", "big an egg", "先读 big，遇到辅音 /b/ 就用 a。an egg 单说合适，加上 big 后要重新听。冠词放在整组词前面。"],
     refs: [
       ["english-compulsory", "附录 4 第 139 页 · 冠词"],
@@ -148,9 +148,9 @@ export const primary: Lesson[] = [
     needs: [],
     minutes: 3,
     hook: "把同一张画从我手里交给你，怎么说清是谁画的？",
-    body: "物品前可以加一个词交代归属。自己的用 my，对方的用 your，提到另一个女孩的用 her。要跟着说话者和所属的人走，拿着东西的人未必就是主人。",
+    body: "把玩具笔交给同伴，先问笔是谁的。说自己的用 my，说听你讲话的人的用 your。向别人介绍时，若主人是那个男孩，可以说 his pen，若是那个女孩，可以说 her pen。笔递到了别人手上，主人并没有换。",
     example: "安安把自己的帽子递给我。她说 my hat（我的帽子）。我拿着帽子对她说 your hat（你的帽子）。转身告诉同学是她的，就说 her hat。",
-    quiz: ["男孩 Bo 把自己的笔借给你。你向老师说明“这是他的笔”，his 表示“他的”。该说哪句？", "This is his pen.", "This is my pen.", "This is your pen.", "笔的主人是 Bo。你用 my 会说成自己的，面对老师说 your 会说成老师的。his 才把笔指回那位男孩。"],
+    quiz: ["男孩 Bo 把自己的笔借给你。现在老师问这支笔是谁的。你怎样用英语向老师说明？", "This is his pen.", "This is my pen.", "This is your pen.", "笔的主人是 Bo。你用 my 会说成自己的，面对老师说 your 会说成老师的。his 才把笔指回那位男孩。"],
     refs: [
       ["english-compulsory", "附录 4 第 139 页 · 代词"],
       ["english-egp", "Possessive adjectives", "https://www.perfect-english-grammar.com/possessive-adjectives.html"],
@@ -168,8 +168,8 @@ export const primary: Lesson[] = [
     minutes: 3,
     hook: "同样是猫、追、小狗，换个顺序谁跑在前面？",
     body: "说一个主动的动作，先摆出做事的人或物，再放动作词，最后放动作指向的对象。可以拿三张纸条逐一摆出来，读完再回想画面。",
-    example: "猫追小狗。做动作的是猫 The cat，表示追赶的动作词是 chases，被追的是小狗 the dog。合起来是 The cat chases the dog.",
-    quiz: ["Ben 拍下了 Mia 的照片。photographs 在这里表示“给……拍照”。哪句传达了这个画面？", "Ben photographs Mia.", "Mia photographs Ben.", "Ben Mia photographs.", "拿相机的是 Ben，先写 Ben，再接动作 photographs，最后写被拍的人 Mia。交换两个人会把相机交给 Mia。"],
+    example: "把“猫追小狗”演给同桌看。谁在追？把 The cat 放在最前面。做什么？接上 chases。追谁？最后放 the dog。读 The cat chases the dog. 再把前后两张卡交换，看看这次谁要跑在前面。",
+    quiz: ["你给一幅照片配英文说明。Ben 拿相机给 Mia 拍照。photographs 在这里表示“给……拍照”。哪句符合这个画面？", "Ben photographs Mia.", "Mia photographs Ben.", "Ben Mia photographs.", "拿相机的是 Ben，先写 Ben，再接动作 photographs，最后写被拍的人 Mia。交换两个人会把相机交给 Mia。"],
     refs: [
       ["english-compulsory", "附录 4 第 140–141 页 · 简单句的基本句型"],
       ["english-es", "5.1 Word Order", "https://saylordotorg.github.io/text_writing-for-success/s09-01-word-order.html"],
@@ -188,7 +188,7 @@ export const primary: Lesson[] = [
     hook: "自我介绍说 I am，换成两个人介绍自己还用 am 吗？",
     body: "说现在是谁或怎么样，先找被介绍的人。I 配 am，you、we、they 和多个名字配 are，he、she、it 或一个名字配 is。be 是这几个形式的原形。",
     example: "我准备好了，说 I am ready. 加上小雨一起，主语变成我们 we，就说 We are ready. 单独说小雨准备好了，换成 Xiaoyu is ready.",
-    quiz: ["你要告诉教练“乐乐和我都累了”，补全 Lele and I ___ tired.", "are", "am", "is", "Lele and I 合起来相当于 we，选 are。靠得最近的 I 只占一半，不能只按它选 am。is 配一个名字时才合适。"],
+    quiz: ["你要告诉教练“乐乐和我都累了”，补全 Lele and I ___ tired.", "are", "am", "is", "Lele and I 合起来相当于 we，所以用 are。紧靠空格的 I 只是其中一位。若只说我累了，用 I am tired. 若只说乐乐累了，用 Lele is tired."],
     refs: [
       ["english-compulsory", "第 21 页 · 表 11 语法知识 · 一级"],
       ["english-compulsory", "附录 4 第 138 页 · 系动词"],
@@ -247,7 +247,7 @@ export const primary: Lesson[] = [
     minutes: 3,
     hook: "铅笔不在笔袋里，怎样问才能让别人直接告诉你地点？",
     body: "确认一个猜测可问 Is it in the bag? 不知道地点时，用 Where 代替那一段位置，把它放到问句最前面，后面跟 is 或 are 和要找的东西。",
-    example: "从 My hat is on the chair. 出发，盖住 on the chair。把 is 放到 my hat 前，再在最前面放 Where，得到 Where is my hat?",
+    example: "写 My hat is on the chair.（我的帽子在椅子上。）把表示地点的 on the chair 盖住，剩下 My hat is ...。现在把 is 移到 my hat 前，在空出来的句首写 Where，读 Where is my hat? 请同桌把藏起来的地点说给你听。",
     quiz: ["你不知道两把钥匙放在哪儿。哪句能直接问出地点？", "Where are my keys?", "Are my keys on the desk?", "Where is my keys?", "想听地点，开头选 Where。keys 是复数，要跟 are。只问是否在桌上，可能只得到一句 No。"],
     refs: [
       ["english-compulsory", "附录 4 第 140 页 · 疑问句"],
@@ -267,8 +267,8 @@ export const primary: Lesson[] = [
     minutes: 4,
     hook: "给新同学介绍图书角，先讲“有一张桌子”还是“有三张椅子”，动词怎么改？",
     body: "用 There is 或 There are 引出眼前有的东西。只列一种可数物品时，往后找名词。一个用 is，多个用 are，最后再补地方。",
-    example: "先看东西，一张桌子是 a desk，写 There is a desk by the window. 换成三张椅子 three chairs，改成 There are three chairs by the window.",
-    quiz: ["请给图画配句子。树上有两只鸟，There ___ two birds in the tree.", "are", "is", "am", "找出被介绍的东西 two birds，它们有两只。后面的 tree 虽然是一棵，只交代地点。am 要和 I 搭配。"],
+    example: "一张桌子在窗边，写 There is a desk by the window. 再搬来一张，窗户还是那扇窗户，改成 There are two desks by the window. 先听 a desk 变成了 two desks，再看 is 跟着变成了什么。",
+    quiz: ["树上有两只鸟。请补全画面说明。There ___ two birds in the tree.", "are", "is", "am", "先遮住交代地点的 in the tree，留下 There ___ two birds. 被介绍的是两只鸟，用 are。把地点加回去也不变。am 和 I 搭配。"],
     refs: [
       ["english-compulsory", "附录 4 第 141 页 · 存现句"],
       ["english-es", "2.2 Subject-Verb Agreement", "https://saylordotorg.github.io/text_writing-for-success/s06-02-subject-verb-agreement.html"],
@@ -326,8 +326,8 @@ export const primary: Lesson[] = [
     minutes: 4,
     hook: "一张照片里两个人正在吃饭，只写 eating 能撑起整句话吗？",
     body: "描述某一刻正在发生的动作，先按主语选 am、is 或 are，再接动词的 -ing 形式。先练可以直接加 ing 的词，如 eat 和 read。",
-    example: "照片上我正在读书，先写 I am，再接 reading，得到 I am reading. 同桌也加入，两个人变成 we，写 We are reading.",
-    quiz: ["操场边，老师问双胞胎此刻在做什么。选出完整回答。", "They are jumping.", "They jumping.", "They is jumping.", "把“正在跳”拆成 are 和 jumping。They 需要 are，漏了它不成完整句，is 则和人数不合。"],
+    example: "小林正在看书，写 Lin is reading. 先用 is 和 Lin 搭配，再接 reading。她的同桌一起读，就变成 Lin and her classmate are reading. 用 They 代替两个人的名字，也可以说 They are reading. 动作没换，和主语配对的小词换了。",
+    quiz: ["操场边，老师指着双胞胎问你“他们现在在做什么？”你看到两人正在跳。选出完整回答。", "They are jumping.", "They jumping.", "They is jumping.", "把“正在跳”拆成 are 和 jumping。They 需要 are，漏了它不成完整句，is 则和人数不合。"],
     refs: [
       ["english-compulsory", "第 21 页 · 表 11 语法知识 · 一级"],
       ["english-compulsory", "附录 4 第 141 页 · 现在进行时"],
@@ -347,7 +347,7 @@ export const primary: Lesson[] = [
     minutes: 3,
     hook: "约在周五三点见面，周五和三点前面能放同一个词吗？",
     body: "给日程写时间，先分清大小。具体几点前用 at，星期几或具体某一天前用 on，月份或年份前用 in。上午等说法还有各自习惯，这里先处理日历上的三种信息。",
-    example: "五月先记 in May。约到周五，写 on Friday。再定下午三点，把两条接起来写 at 3 pm on Friday，读时先确定钟点再看是哪天。",
+    example: "做三张卡。月历上圈五月，卡上写 in May。再圈周五那一格，写 on Friday。最后在钟面上拨出下午三点，写 at 3 pm。通知里要写周五下午三点，就把后两张卡接成 at 3 pm on Friday。",
     quiz: ["把集合时间“星期一上午八点”补齐。Meet ___ 8 am ___ Monday.", "at / on", "on / at", "in / on", "8 am 是钟点，先填 at。Monday 是具体的一天，用 on。把两者对调，日历和钟表的位置就错了。"],
     refs: [
       ["english-compulsory", "附录 4 第 139 页 · 介词"],
@@ -367,8 +367,8 @@ export const primary: Lesson[] = [
     minutes: 4,
     hook: "活动表里有三个教室号，怎样最快找到你要去的那一间？",
     body: "先说清自己在找什么，例如“美术活动在哪”。用活动名定位那一行，再沿同一行找 Room 后面的编号。时间和房间里都可能有数字，最后连着标签读一遍。",
-    example: "Art · 4 pm · Room 6。Music · 3 pm · Room 8。找音乐教室，先点 Music，再读 Room 8。3 是几点，6 在另一行，都不带走。",
-    quiz: ["Swim · Monday · Gate 5。Run · Friday · Gate 2。你参加周五跑步，去哪里集合？", "2 号门", "5 号门", "星期一", "Run 和 Friday 在同一行，沿着它找 Gate，得到 2。5 属于游泳活动，Monday 是日期信息。"],
+    example: "Art · 4 pm · Room 6\nMusic · 3 pm · Room 8\n找音乐教室，先点 Music，手指沿同一行向右滑。碰见 3 pm，读成“下午三点”，继续找，看到 Room 8 才记下 8 号教室。",
+    quiz: ["Swim · Monday · Gate 5\nRun · Friday · Gate 2\nArt · Friday · Gate 3\n你参加周五跑步，去哪里集合？", "2 号门", "5 号门", "3 号门", "先按 Run 找到跑步这一行，再核对 Friday。沿同一行读到 Gate 2，就去 2 号门。5 号门是游泳集合处，3 号门虽也写周五，却对应美术活动。"],
     refs: [
       ["english-compulsory", "第 26 页 · 表 16 理解性技能 · 二级"],
       ["english-esr", "Scanning", "https://www.eapfoundation.com/reading/skills/scanning/"],
@@ -387,7 +387,7 @@ export const primary: Lesson[] = [
     hook: "有人问 Can you come on Friday? 只回答一句 Friday，朋友知道该不该留位子吗？",
     body: "先复述约的是哪天，再对照自己的安排。能去可以说 Yes, I can. Thanks! 去不了可以说 Sorry, I can’t. 也可以再补一个确实有空的日子。",
     example: "周五有课，周六有空。听到 Can you come on Friday? 先说 Sorry, I can’t. 再提议 I can come on Saturday. 朋友就能决定要不要改时间。",
-    quiz: ["朋友约你星期天来画画。你周日有空，也愿意去。哪句既确认又表示感谢？", "Yes, I can. Thank you!", "Sorry, I can’t.", "Is it Sunday?", "先核对日程。能参加就说 Yes, I can，再谢对方。can’t 会把答复变成拒绝，问日期还没有答应。"],
+    quiz: ["朋友问 Can you come and draw with us on Sunday?（你周日能来和我们一起画画吗？）你有空也愿意去。哪句既确认参加，又表示感谢？", "Yes, I can. Thank you!", "Sorry, I can’t. Thanks!", "Is it Sunday? Thank you!", "三句都在感谢朋友。Yes, I can. 明确答应参加，I can’t. 表示不能去，Is it Sunday? 只核对日期。先听朋友最想知道的答复。"],
     refs: [
       ["english-compulsory", "第 23 页 · 表 13 语用知识 · 一级、二级"],
       ["english-ev", "Lesson 17 · Are You Free on Friday?", "https://learningenglish.voanews.com/a/are-you-free-on-friday-lets-learn-english/3355785.html"],

@@ -1,15 +1,20 @@
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState, useSyncExternalStore} from 'react'
 import { ArrowLeft, ArrowRight, BookMarked, Check, CheckCircle2, ChevronRight, Clock3, Download, FileUp, Flag, GitBranch, History, List, ListChecks, NotebookPen, Play, Route as RouteIcon, RotateCcw, Search, Target, Trophy } from 'lucide-react'
 import type { End, RoutePlan } from './graph'
 import {endpoints,studyTime} from './graph'
 import type { Lesson,Reading } from './model'
 import {WithLesson} from './WithLesson'
 import {areas} from './subjects'
-import {gradeLabel,ageHint} from './ages'
+import {gradeLabel,ageHint,grades} from './ages'
 import {school, activeSubjects,subjectGoals,degreeGoals} from './core'
 import {type Route,lessonLink,link,mapLink,planLink} from './route'
-import {parseProgress,useStudy,type RecordState} from './progress'
-import { Empty, GoalCard, Mark, Row, Save, tint } from './ui'
+import {parseProgress,useStudy,reviewQueue,type RecordState} from './progress'
+import { Empty, GoalCard, Mark, Popup, Row, Save, tint } from './ui'
+import {HeartHandshake,MessagesSquare} from 'lucide-react'
+import {Conversation,Family,FamilyButton} from './Family'
+import {PracticeEntry,ShortPractice} from './ShortPractice'
+import {reviewLink} from './companionship'
+import {Speak} from './Speak'
 import { Ask, CopyButton, Paragraphs, Quiz, Sources, Text } from './Practice'
 import {PathTree} from './PathTree'
 import {searchIndex} from './search'
@@ -58,7 +63,7 @@ function Bread({item,lesson}:{item:End,lesson?:Lesson}){
   const major=goal&&item.major
   return <nav className="bread" aria-label="当前位置">
     {lesson?<a href={planLink(item.id)}><ArrowLeft size={15}/>返回学习路径</a>:major?<a href={link('campus','university',{major:major.code})}><ArrowLeft size={15}/>{major.name}专业</a>:<a href={goal?link('goals',item.subject):mapLink(item.subject,'graph',item.stage)}><ArrowLeft size={15}/>{goal?'学习路径':'知识地图'}</a>}
-    <ChevronRight size={14}/><a href={mapLink(item.subject,'graph',goal?'':item.stage)}>{areas[item.subject].name}</a>
+    <ChevronRight size={14}/><a href={mapLink(lesson?.subject??item.subject,'graph',lesson?.stage??(goal?'':item.stage))}>{areas[lesson?.subject??item.subject].name}</a>
     {lesson&&<><ChevronRight size={14}/><span>{lesson.unit}</span></>}
   </nav>
 }
@@ -159,7 +164,12 @@ function Plan({item,toTask}:{item:End,toTask:boolean}){
     </div>
   </main>
 }
-function LessonPage({target,lesson,jump}:{target:End,lesson:Reading,jump:boolean}){
+const narrow=matchMedia('(max-width:830px)')
+function onWidth(change:()=>void){
+  narrow.addEventListener('change',change)
+  return ()=>narrow.removeEventListener('change',change)
+}
+function LessonPage({target,lesson,jump,transfer}:{target:End,lesson:Reading,jump:boolean,transfer:boolean}){
   const {plan,visit,known,mark,data}=useStudy()
   const p=plan(target)
   const inside=p.all.some(n=>n.id===lesson.id)
@@ -170,40 +180,61 @@ function LessonPage({target,lesson,jump}:{target:End,lesson:Reading,jump:boolean
   const reviewed=data.review.includes(lesson.id)
   const last=done&&!p.pending.length
   const [open,toggle]=useState(false)
+  const [chat,showChat]=useState(false)
+  const small=useSyncExternalStore(onWidth,()=>narrow.matches)
+  const senior=lesson.stage==='大学'
+  const playFirst=(grades(lesson)?.[0]??10)<=2&&labIndex.has(lesson.id)
   const active=useRef<HTMLAnchorElement>(null)
   useEffect(()=>{
     visit(target.id,lesson.id)
     const el=active.current
     if(el?.parentElement)el.parentElement.scrollTop=el.offsetTop-el.parentElement.offsetTop-42
   },[lesson.id,target.id])
+  useEffect(()=>{
+    if(!transfer||jump)return
+    const frame=requestAnimationFrame(()=>document.getElementById('quiz')?.scrollIntoView({block:'start'}))
+    return ()=>cancelAnimationFrame(frame)
+  },[transfer,jump])
   return <main className="wrap page study-page classroom">
     <Bread item={target} lesson={lesson}/>
     <div className="columns">
       <div className="content-col">
-        <article className="surface lesson">
-          <div className="flex">
-            <div className="topic inline"><Mark id={lesson.subject}/>{areas[lesson.subject].name} · <span title={ageHint}>{gradeLabel(lesson,true)}</span> <span className="dot"/> <Clock3 size={15}/>{lesson.minutes} 分钟</div>
+        <article className={'surface lesson'+(playFirst?' early-lesson':'')}>
+          <div className="flex lesson-meta">
+            <div className="topic inline"><Mark id={lesson.subject}/>{areas[lesson.subject].name} · <span title={ageHint}>{gradeLabel(lesson,true)}</span><span className="lesson-time"><Clock3 size={15}/>{lesson.minutes} 分钟</span></div>
             <Save id={lesson.id} small/>
           </div>
-          <h1>{lesson.title}</h1>
+          <div className="lesson-title">
+            <h1>{lesson.title}</h1>
+            <div>
+              <Speak text={[lesson.hook,lesson.body,lesson.example].join(' ')} label="听讲解"/>
+              {small&&<button className="plain-link family-toggle" onClick={()=>showChat(true)}>{senior?<><MessagesSquare size={16}/>同伴讨论</>:<><HeartHandshake size={16}/>家长陪学</>}</button>}
+            </div>
+          </div>
+          {chat&&<Popup title={senior?'一起说说看':'陪孩子聊一句'} onClose={()=>showChat(false)}><Conversation lesson={lesson} compact/></Popup>}
           {lesson.hook&&<p className="hook"><Text value={lesson.hook}/></p>}
+          {playFirst&&<Lab id={lesson.id} jump={jump}/>}
           <div className="lesson-text"><Paragraphs value={lesson.body}/></div>
           <div className="example"><h2>看个例子</h2><Paragraphs value={lesson.example}/></div>
-          <Lab id={lesson.id} jump={jump}/>
+          {!playFirst&&<Lab id={lesson.id} jump={jump}/>}
           <div className="between-tools">
             {lesson.needs.length>0?<button className="plain-link" onClick={()=>toggle(!open)} aria-expanded={open}><GitBranch size={16}/>{open?'收起':'补一补'}前置知识</button>:<span/>}
             <Ask lesson={lesson} target={target}/>
           </div>
           {open&&<div className="catchup">{lesson.needs.map(id=><a key={id} href={lessonLink(id,target.id)}>
             <Mark id={school.points.get(id)!.subject}/>{school.points.get(id)!.title}{known.has(id)&&<Check className="ok" size={16}/>}<ChevronRight size={15}/></a>)}</div>}
-          <Quiz key={lesson.id} lesson={lesson} target={target}/>
+          <Quiz key={lesson.id+transfer} lesson={lesson} target={target} start={transfer?'transfer':'base'}/>
           <Sources lesson={lesson}/>
         </article>
         <div className="after-lesson">
           {done?<button className="btn ghost" onClick={()=>mark(lesson.id)}><RotateCcw size={15}/>撤销已会</button>
             :!reviewed?<button className="btn outline" onClick={()=>mark(lesson.id,'self')}><Check size={16}/>我已经会了</button>:<span className="muted">回看例题，再试一次</span>}
-          {(done||reviewed)&&next?<a className="btn primary" href={lessonLink(next.id,target.id)}>{reviewed||p.all.indexOf(next)<index?'回去补学':'下一步'} · {next.title}<ArrowRight size={16}/></a>:
-            !done&&!reviewed?<button className="btn primary" onClick={()=>document.getElementById('quiz')?.scrollIntoView({block:'center',behavior:'smooth'})}>去自测 <ArrowRight size={16}/></button>:
+          {(done||reviewed)&&next?<a className="btn primary" href={lessonLink(next.id,target.id)}>{p.all.indexOf(next)<index?'回去补学':reviewed?'先看下一步':'下一步'} · {next.title}<ArrowRight size={16}/></a>:
+            !done&&!reviewed?<button className="btn primary" onClick={()=>{
+              const quiz=document.getElementById('quiz')
+              if(quiz?.dataset.round==='transfer')quiz.querySelector<HTMLButtonElement>('.rounds button')?.click()
+              else {quiz?.focus({preventScroll:true});quiz?.scrollIntoView({block:'center'})}
+            }}>去自测 <ArrowRight size={16}/></button>:
             <a href={planLink(target.id)} className="btn primary">查看学习路径 <ArrowRight size={15}/></a>}
         </div>
         {last&&<div className="congrats"><Trophy size={26}/><div><h3>路径上的知识点都已学完</h3><p>试着不看例题，用自己的话讲一遍。</p></div></div>}
@@ -215,6 +246,7 @@ function LessonPage({target,lesson,jump}:{target:End,lesson:Reading,jump:boolean
         </div>
       </div>
       <aside className="side-col">
+        {!small&&<Conversation lesson={lesson} compact/>}
         <div className="surface side-box outline-box">
           <span className="tiny">当前路径</span>
           <h3><a href={planLink(target.id)}>{target.title}</a></h3>
@@ -255,11 +287,11 @@ function Backup(){
     }catch{notify('没有导入。请选择本站导出的学习记录 JSON 文件。')}
   }
   return <div className="surface backup">
-    <h3>本地学习记录</h3><p>进度和已保存的挑战草稿都留在当前浏览器中。换设备前可以导出备份，请妥善保管。</p>
+    <h3>本地学习记录</h3><p>进度、练习结果、已保存的挑战草稿和陪学小记都留在当前浏览器中。换设备前可以导出备份，请妥善保管。</p>
     <div className="buttons"><button onClick={output} className="btn outline"><Download size={15}/>导出</button>
       <button onClick={()=>input.current?.click()} className="btn outline"><FileUp size={15}/>导入</button></div>
     <input type="file" ref={input} accept=".json,application/json" hidden onChange={read}/>
-    {pending&&<div className="import-check"><p>备份里有 {Object.keys(pending.learnt).length} 个已会知识点和 {pending.saved.length} 项收藏，另有 {Object.keys(pending.drafts).length} 份挑战草稿。导入会替换这里的记录。</p>
+    {pending&&<div className="import-check"><p>备份里有 {Object.keys(pending.learnt).length} 个已会知识点、{pending.saved.length} 项收藏、{Object.keys(pending.drafts).length} 份挑战草稿和 {Object.keys(pending.memories).length} 条陪学小记。导入会替换这里的记录。</p>
       <button className="btn primary" onClick={()=>{set(pending);confirm(undefined);notify('已恢复备份。')}}>确认替换</button>
       <button className="btn ghost" onClick={()=>confirm(undefined)}>取消</button></div>}
     <p role="status">{notice}</p>
@@ -267,16 +299,17 @@ function Backup(){
 }
 function Personal(){
   const {data,known,plan}=useStudy()
+  const review=reviewQueue(data)
   const tabs=[['recent','最近学习',History],['review','待复习',ListChecks],['saved','我的收藏',BookMarked],['learnt','已会',CheckCircle2],['completed','已完成挑战',Trophy],['drafts','挑战草稿',NotebookPen]] as const
   const [tab,show]=useState<string>('recent')
   const learnt=Array.from(known).sort((a,b)=>data.learnt[b].at-data.learnt[a].at)
-  const ids=tab==='learnt'?learnt:tab==='recent'?data.recent.map(v=>v.id):tab==='review'?data.review:tab==='saved'?data.saved:tab==='drafts'?Object.keys(data.drafts).sort((a,b)=>data.drafts[b].at-data.drafts[a].at):data.completed
+  const ids=tab==='learnt'?learnt:tab==='recent'?data.recent.map(v=>v.id):tab==='review'?review:tab==='saved'?data.saved:tab==='drafts'?Object.keys(data.drafts).sort((a,b)=>data.drafts[b].at-data.drafts[a].at):data.completed
   const passed=learnt.filter(k=>data.learnt[k].how==='quiz')
   const recent=data.recent[0]
   const last=recent&&school.ends.get(recent.id)!
   const next=last&&(plan(last).active.has(recent.lesson)?school.points.get(recent.lesson):plan(last).pending[0])
   return <main className="wrap page personal">
-    <div className="heading"><h1>我的学习</h1></div>
+    <div className="heading"><h1>我的学习</h1><FamilyButton/></div>
     <div className="columns">
       <div className="content-col">
         {last&&<div className="resume">
@@ -286,23 +319,24 @@ function Personal(){
         </div>}
         <section className="surface records">
           <nav className="pills">{tabs.map(([id,name,Icon])=><button key={id} aria-pressed={tab===id} onClick={()=>show(id)}><Icon size={15}/>{name}</button>)}</nav>
+          <PracticeEntry tab={tab}/>
           {!ids.length?<Empty title={tab==='recent'?'从第一个问题开始':'这里还没有记录'} text={tab==='drafts'?'在学习路径最后的小挑战里写下思路，保存后可以在这里继续。':tab==='review'?'答错的题会在这里等你。再做对一次，就可以移出待复习。':'选择一个感兴趣的目标，系统会为你整理需要的知识。'}>
             <a href={link('goals')} className="btn primary">浏览学习路径<ArrowRight size={16}/></a>
           </Empty>:ids.map(id=>{
             const item=school.ends.get(id)!
             return <div className="record-row" key={id}>
-              <Row item={item} href={tab==='drafts'?link('plan',id,{show:'task'}):undefined}/>
+              <Row item={item} href={tab==='drafts'?link('plan',id,{show:'task'}):tab==='review'?reviewLink(data,id):undefined}/>
               {tab==='drafts'&&<a className="btn soft" href={link('plan',id,{show:'task'})}>继续写</a>}
               {tab==='saved'&&<Save small id={id}/>}
               {tab==='learnt'&&<small>{data.learnt[id].how==='quiz'?'自测通过':'自己标记'}</small>}
-              {tab==='review'&&<a className="btn soft" href={lessonLink(id)}>重学</a>}
+              {tab==='review'&&<a className="btn soft" href={reviewLink(data,id)}>{data.review.includes(id)?'重学':'再练换题'}</a>}
             </div>
           })}
         </section>
       </div>
       <aside className="side-col">
         <div className="surface stats">
-          {[[known.size,'已会知识点'],[passed.length,'自测通过'],[data.review.length,'待复习'],[data.completed.length,'完成挑战']].map(([n,t])=><div key={t}><strong>{n}</strong><span>{t}</span></div>)}
+          {[[known.size,'已会知识点'],[passed.length,'自测通过'],[review.length,'待复习'],[data.completed.length,'完成挑战']].map(([n,t])=><div key={t}><strong>{n}</strong><span>{t}</span></div>)}
         </div>
         <Backup/>
       </aside>
@@ -312,13 +346,13 @@ function Personal(){
 
 export default function Pages({route}:{route:Route}){
   if(route.page==='goals')return <Goals route={route}/>
-  if(route.page==='me')return <Personal/>
+  if(route.page==='me')return route.id==='family'?<Family/>:route.id==='practice'?<ShortPractice route={route}/>:<Personal/>
   const item=school.ends.get(route.id)
   if(item&&route.page==='plan')return <Plan item={item} key={route.id} toTask={route.params.get('show')==='task'}/>
   if(item&&'needs' in item&&route.page==='learn'){
     const chosen=school.ends.get(route.params.get('for')??'')
     const target=chosen&&school.plan(chosen).all.some(l=>l.id===item.id)?chosen:item
-    return <WithLesson key={item.id+'-'+target.id} point={item}>{lesson=><LessonPage lesson={lesson} target={target} jump={route.params.get('lab')==='1'}/>}</WithLesson>
+    return <WithLesson key={item.id+'-'+target.id} point={item}>{lesson=><LessonPage lesson={lesson} target={target} jump={route.params.get('lab')==='1'} transfer={route.params.get('practice')==='transfer'}/>}</WithLesson>
   }
   return <main className="wrap page"><Empty title="找不到这个知识点" text="路径可能已经调整。试试按关键词重新搜索。"><a className="btn primary" href="#/">返回知识地图</a></Empty></main>
 }

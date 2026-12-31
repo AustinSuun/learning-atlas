@@ -39,7 +39,7 @@ function App(){
   const previous=useRef('')
   const active=['me','map','campus','labs'].includes(page)?page:page==='learn'&&route.params.get('lab')==='1'?'labs':'goals'
   useEffect(()=>{
-    const title=school.ends.get(id)?.title ?? pages.find(([p])=>p===active)?.[1]
+    const title=page==='me'&&id==='family'?'家长陪学':page==='me'&&id==='practice'?'短练习':school.ends.get(id)?.title ?? pages.find(([p])=>p===active)?.[1]
     document.title=title+' · 超省学习通'
     if(!(page==='campus'&&previous.current==='campus'&&id==='university'))window.scrollTo(0,0)
     previous.current=page
@@ -72,9 +72,12 @@ function App(){
         <h3>查看路径，跳过已会的内容</h3>
         <p>科技树按学习顺序展开学段，箭头从前置知识指向进阶内容。选择顶部的学段可以聚焦，点击树上的阶段标题可以收起或展开分支。未解锁的知识点也能直接试学。点开任意一课，路径会从目标往前找出需要的基础，跨学科合并重复步骤。</p>
         <h3>边学边试</h3>
-        <p>在「设定起点」里可以从指定学段开始，或者只学目标。每节课都有例子和自测。想先实际操作，可以去<a className="guide-link" href={link('labs')} onClick={()=>showGuide(false)}>动手课</a>。答错后可以补前置，也可以复制问题去问自己常用的 AI。学前课程请由大人陪同，和孩子一起动手、口述。</p>
+        <p>在「设定起点」里可以从熟悉的学段开始，或者只学目标。去<a className="guide-link" href={link('labs')} onClick={()=>showGuide(false)}>动手课</a>按年级选活动，学前请大人陪同。设备有本机普通话语音时，部分课文和题目可以点按朗读。</p>
+        <p>先做基础自测，再换个情境试试。可以自己填数、画图或写下思路。系统只核对数字或选项，思路和笔迹留在本页。卡住时可以要提示、补前置知识，或复制问题去问常用的 AI。</p>
+        <h3>和孩子聊一句</h3>
+        <p>打开<a className="guide-link" href={link('me','family')} onClick={()=>showGuide(false)}>家长陪学</a>，看看这一课能问什么、听孩子怎么讲。记下你们都想留住的一句话，也可以下次再来。</p>
         <h3>带走学习记录</h3>
-        <p>进度和主动保存的挑战草稿都留在这个浏览器中。切换设备或清除浏览数据前，到「我的学习」导出备份。分享路径链接不会带上你的个人记录或草稿。</p>
+        <p>进度、最近的练习结果、主动保存的挑战草稿和陪学小记都留在当前浏览器里。共用浏览器的人能看到这些内容。换设备或清除数据前，可到「我的学习」导出备份。分享路径链接不会带上个人记录。</p>
         <a className="btn primary" href={link('goals')} onClick={()=>showGuide(false)}>浏览学习路径</a>
         <a className="btn ghost" href={github+'/issues'} target="_blank" rel="noreferrer">反馈与纠错 <ExternalLink size={13}/></a>
       </div>

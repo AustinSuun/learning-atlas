@@ -1,0 +1,84 @@
+.yc{container:young-code / inline-size;margin-top:12px;color:#29405f;font-size:16px;line-height:1.6}
+.yc .yc-head,.yc .yc-tape,.yc .yc-tools,.yc .yc-repair,.yc button,.yc ol,.yc li,.yc [role=status]{display:flex;align-items:center;justify-content:center;gap:7px}
+.yc .yc-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.yc strong{display:flex;align-items:center;gap:6px;font-size:17px;line-height:1.45;color:#1c3455}
+.yc strong svg{width:31px}
+.yc .yc-main{display:grid;gap:11px;grid-template-columns:minmax(0,1fr);align-items:center}
+.yc .yc-scene{width:min(100%,390px);margin:auto;overflow:hidden;border-radius:15px;background:linear-gradient(#dff2ff,#f2fbff)}
+.yc .yc-scene>svg{display:block;width:100%;height:auto}
+.yc .yc-shift{transition:transform .37s ease}
+.yc .yc-car{transition:transform .3s ease-in-out}
+.yc .yc-rabbit{transition:transform .36s ease-in-out}
+.yc .yc-jump{animation:yc-hop .36s ease-in-out}
+@keyframes yc-hop{50%{transform:translateY(-18px)}}
+.yc button{background:white;border:1px solid #adc5e8;color:#264e9a;min-width:44px;min-height:46px;padding:7px 11px;font-weight:600;border-radius:11px;font-size:15px;gap:5px;line-height:1.4;touch-action:manipulation}
+.yc button:enabled:hover{border-color:#255bc7;box-shadow:0 2px 6px #265ac81b}
+.yc button:enabled:active{transform:translateY(1px)}
+.yc button:focus-visible{outline:3px solid #2654c4;outline-offset:2px}
+.yc button.yc-play{background:#3159d8;color:#fff;border-color:#284ec8}
+.yc button.yc-play:enabled:hover{background:#2648b1}
+.yc .yc-controls{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,400px);margin-inline:auto}
+.yc .yc-controls button{padding:6px 3px}
+.yc .yc-cards button>svg{width:36px;height:38px}
+.yc .yc-sounds{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yc .yc-sounds button>svg{width:37px}
+.yc .yc-arrows{grid-template-columns:repeat(4,minmax(0,1fr))}
+.yc .yc-tape{flex-wrap:wrap;gap:9px 12px}
+.yc ol{padding:0;margin:0;list-style:none;gap:6px}
+.yc li{background:#f0f5fb;border:1.5px dashed #98b0ce;min-height:40px;min-width:44px;color:#557198;border-radius:10px;font-size:14px;font-weight:600;gap:2px}
+.yc li svg{height:26px;width:26px}
+.yc .yc-paired li svg{width:33px;height:36px}
+.yc .yc-waiting{background:#fff;color:#53688d;border-style:solid}
+.yc .yc-used{background:#deebff;border:1.5px solid #91b4e6;color:#204eaa}
+.yc li[aria-current=step]{background:#fff3d3;border-color:#d28a23;box-shadow:inset 0 0 0 1px #d28a23;color:#824115}
+.yc .yc-paired li:nth-child(3){margin-left:9px;position:relative}
+.yc .yc-paired li:nth-child(3)::before{content:"";position:absolute;left:-10px;top:5px;bottom:5px;border-left:2px dotted #93aace}
+.yc .yc-tools button{min-height:44px;font-size:14px;min-width:87px;padding:6px 8px}
+.yc .yc-tools:has(button:nth-child(3)){gap:5px}
+.yc .yc-tools:has(button:nth-child(3)) button{min-width:0;padding:6px 7px}
+.yc .yc-repair{flex-wrap:wrap;gap:10px}
+.yc .yc-repair .yc-controls{width:min(100%,248px);margin:0}
+.yc .yc-repair .yc-controls button{min-height:49px;gap:3px}
+.yc .yc-repair small{font-size:15px;font-weight:700}
+.yc .yc-repair .yc-pass{background:#e2f6ee;border-color:#50a78a;color:#15664d}
+.yc .yc-repair button[aria-current=step]{box-shadow:inset 0 0 0 1px currentColor}
+.yc .yc-repair .yc-error{background:#fff0e8;border-color:#b94c2c;color:#ab381d}
+.yc .yc-repair .yc-error small{font-size:20px}
+.yc .yc-repair .yc-play{min-width:116px}
+.yc [role=status]{margin-top:10px;align-items:flex-start;justify-content:flex-start;min-height:3.2em;gap:5px}
+.yc [role=status] svg{margin-top:3px}
+.yc .yc-good{color:#0a684e;font-weight:580}
+@container young-code (min-width:540px){
+  .yc .yc-main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px 18px}
+  .yc .yc-scene{grid-row:span 2}
+  .yc .yc-main:has(.yc-repair) .yc-scene{grid-row:auto}
+  .yc .yc-cards button{flex-direction:column;gap:2px}
+  .yc .yc-arrows button{gap:2px}
+  .yc .yc-tape{flex-direction:column}
+}
+@container young-code (max-width:360px){
+  .yc strong{font-size:16px}
+  .yc button{font-size:14px;padding:6px 8px}
+  .yc .yc-cards button{flex-direction:column;gap:2px}
+  .yc .yc-repair .yc-controls{flex:1 1 100%}
+  .yc [role=status]{font-size:15px}
+}
+@container young-code (max-width:295px){
+  .yc .yc-controls,.yc .yc-head{gap:5px}
+  .yc .yc-arrows span{display:none}
+  .yc .yc-head button{padding-inline:5px}
+  .yc .yc-tools:has(button:nth-child(3)) button{padding-inline:6px}
+  .yc .yc-tools:has(button:nth-child(3)) button svg{display:none}
+  .yc .yc-sounds button{flex-direction:column;gap:2px}
+  .yc .yc-sounds button>svg{width:31px}
+  .yc li{min-width:42px}
+  .yc .yc-repair .yc-controls{width:100%}
+  .yc [role=status]{min-height:4.8em}
+}
+@container young-code (min-width:540px) and (max-width:580px){
+  .yc .yc-tools:has(button:nth-child(3)) button{padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .yc .yc-shift,.yc .yc-car,.yc .yc-rabbit,.yc button{transition:none}
+  .yc .yc-jump{animation:none}
+}

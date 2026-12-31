@@ -1,0 +1,51 @@
+.yi-play{container-type:inline-size;color:#284365;font-size:16px;line-height:1.6;margin-top:13px}
+.yi-play strong{display:block;color:#20375d;font-size:17px;line-height:1.5}
+.yi-play .yi-stage,.yi-play .yi-boxes{width:min(100%,438px);display:block;border-radius:15px;margin:12px auto;background:linear-gradient(#dff3ff,#f9fcff)}
+.yi-play svg{stroke-linecap:round;stroke-linejoin:round}
+.yi-play .yi-controls,.yi-play .yi-hats,.yi-play button{display:flex;align-items:center;justify-content:center;gap:7px}
+.yi-play .yi-controls{flex-wrap:wrap;gap:8px}
+.yi-play .yi-controls+.yi-controls{margin-top:8px}
+.yi-play button{min-height:46px;min-width:44px;padding:7px 12px;border:1px solid #b8cdea;border-radius:11px;background:white;color:#264e93;touch-action:manipulation;font-size:15px;line-height:1.45;font-weight:600}
+.yi-play button[aria-pressed=true]{background:#e3edff;color:#123f9d;box-shadow:inset 0 0 0 1px #275bcb;border-color:#275bcb}
+.yi-play .yi-action{background:#315bd5;color:white;border-color:#2753c6}
+.yi-play button:enabled:hover{border-color:#295ecb;box-shadow:0 2px 6px #1949a421}
+.yi-play button:focus-visible{outline:3px solid #2257ca;outline-offset:2px}
+.yi-play button:enabled:active{transform:translateY(1px)}
+.yi-play button:disabled{opacity:.55}
+.yi-play [role=status]{display:flex;gap:5px;align-items:flex-start;margin-top:11px;min-height:3.2em}
+.yi-play .yi-good{color:#10664d;font-weight:550}
+.yi-play .yi-good svg{margin-top:3px}
+.yi-play .yi-moving{transition:transform .35s cubic-bezier(.2,.7,.35,1)}
+.yi-play .yi-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:linear-gradient(#e5f3ff 66%,#ffe7bd 66%)}
+.yi-play .yi-boxes button{background:none;border-color:transparent;padding:1px}
+.yi-play .yi-boxes svg{width:100%;display:block}
+.yi-play .yi-tile{position:relative;flex-direction:column;min-width:66px;gap:1px;padding:5px 10px}
+.yi-play .yi-tile>svg:first-child{display:block;width:48px;height:36px}
+.yi-play .yi-tile>.lucide-check{position:absolute;right:2px;top:2px;background:#2455c9;color:white;border-radius:50%;padding:1px}
+.yi-play .yi-hats{gap:3px}
+.yi-play .yi-hats svg.yi-cap{width:48px}
+.yi-play .yi-hats button{padding:8px}
+.yi-play .yi-select{max-width:440px;margin:0 auto}
+.yi-play .yi-book{min-height:58px}
+@container(max-width:440px){
+  .yi-play button{padding-inline:8px;font-size:14px;gap:4px}
+  .yi-play .yi-controls{gap:6px}
+  .yi-play .yi-tile{min-width:60px;gap:1px}
+  .yi-play .yi-select button{flex-direction:column;gap:1px;padding:5px 8px}
+  .yi-play .yi-boxes{padding:6px;gap:4px}
+}
+@container(max-width:330px){
+  .yi-play strong{font-size:16px}
+  .yi-play .yi-controls{gap:5px}
+  .yi-play .yi-controls button{padding-inline:5px}
+  .yi-play [role=status]{font-size:15px;min-height:4.8em}
+  .yi-play .yi-tight button{flex-direction:column;gap:2px;flex:1}
+  .yi-play .yi-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .yi-play .yi-pair button{padding-inline:3px}
+  .yi-play .yi-hatrow{flex-direction:column}
+  .yi-play .yi-hats{gap:16px}
+  .yi-play .yi-hats svg.yi-cap{width:41px}
+}
+@media(prefers-reduced-motion:reduce){
+  .yi-play .yi-moving,.yi-play button{transition:none}
+}

@@ -11,7 +11,7 @@ export const databases: Lesson[] = [
     minutes: 4,
     hook: "一本书被借了三次，书目表里应该有三行相同的书名吗？",
     body: "关系数据库用表组织记录。先约定一行代表什么，再规定各列含义和允许的数据类型。书目与一次借阅是两类不同的记录。把它们分开，就能让一条书目关联多次借阅。",
-    example: "设每本实体书有一个编号。编号 1 的《海》被借两次，编号 2 的《云》未借出。书目表写两行，借阅表写两行借阅事件，后两行都指向编号 1。",
+    example: "给两本实体书编号，1 是《海》，2 是《云》。登记书目，两行。随后《海》被借两次，借阅表增加两行。两行的书号都是 1，各有不同的借阅编号。\n此时两张表恰好都是两行。若再借出一次《海》，只有借阅表变成三行。书目仍是两行，没借过的《云》也仍在书目中。",
     quiz: ["馆里有 3 本书，其中 1 本借过 4 次，另外 2 本没有借过。若借阅表一行记一次借阅，应有几行？", "4 行", "3 行", "1 行", "计数对象是借阅事件。4 次借阅就有 4 条记录，即便它们属于同一本书。3 是实体书的数量。"],
     refs: [
       ["cs-hep-database", "2.1.1 关系数据结构"],
@@ -47,7 +47,7 @@ export const databases: Lesson[] = [
     needs: ["cs-primary-key"],
     minutes: 5,
     hook: "怎样告诉数据库，哪列放数字，哪列放书名？",
-    body: "在空白练习会话里，先用 `CREATE TEMP TABLE` 定义临时表，再用 `INSERT INTO` 写入几行。`integer` 表示整数，`text` 表示文字，`NOT NULL` 要求提供非空值。SQL 文本字面量用单引号。临时表只在当前会话中使用。",
+    body: "在 PostgreSQL 的空白练习会话里，先用 `CREATE TEMP TABLE` 定义临时表，再用 `INSERT INTO` 写入几行。`integer` 表示整数，`text` 表示文字，`NOT NULL` 禁止填入 `NULL`，空字符串仍是一段长度为零的文字。SQL 文本字面量用单引号。临时表只在当前会话中使用。",
     example: "本单元的书目样本有四本，1、2 属于绘本，3、4 属于科普。先执行建表，再执行插入。后面的练习沿用这张临时表。\n`CREATE TEMP TABLE books (id integer PRIMARY KEY, title text NOT NULL, kind text NOT NULL);`\n`INSERT INTO books (id, title, kind) VALUES (1,'海','绘本'), (2,'云','绘本'), (3,'桥','科普'), (4,'山','科普');`",
     quiz: ["books 表中 id 为主键，已有编号 1 的《海》。再用普通 INSERT 插入编号 1、书名“月”、类别“绘本”的记录会怎样？", "主键重复，插入被拒绝", "自动替换原来的《海》", "两行自动共用编号 1", "编号 1 已经属于《海》。主键约束阻止重复，普通 INSERT 不会自动把已有记录改掉。"],
     refs: [
@@ -68,7 +68,7 @@ export const databases: Lesson[] = [
     hook: "只想看绘本的书名，怎样避免把所有列和所有书都列出来？",
     body: "`FROM` 指定数据来自哪张表，`WHERE` 逐行检查条件，`SELECT` 写出结果里要显示的列。筛选可以使用不显示的列。判断相等在 SQL 里通常写一个等号。",
     example: "books 里《海》《云》属于绘本，《桥》《山》属于科普。先看 kind 是否为绘本，再只取 title，结果包含海和云，顺序未指定。\n`SELECT title FROM books WHERE kind = '绘本';`",
-    quiz: ["books 表里的 id 是编号，kind 是类别，title 是书名。哪条语句会只列出科普书的编号？", "`SELECT id FROM books WHERE kind = '科普';`", "`SELECT kind FROM books WHERE id = 3;`", "`SELECT title FROM books;`", "需要显示的是 id，筛选条件限制 kind。按 id = 3 查 kind 只会取那本书的类别，直接查 title 会列出所有书名。"],
+    quiz: ["books 表里的 id 是编号，kind 是类别，title 是书名。哪条语句会只列出科普书的编号？", "`SELECT id FROM books WHERE kind = '科普';`", "`SELECT kind FROM books WHERE id = 3;`", "`SELECT title FROM books WHERE kind = '科普';`", "筛选用 kind，显示用 id。按 id＝3 取 kind 得到一本书的类别，按科普筛选后取 title 则会得到科普书名。"],
     refs: [
       ["cs-hep-database", "4.3.1 数据查询"],
       ["cs-pg", "2.5 Querying a Table", "https://www.postgresql.org/docs/current/tutorial-select.html"],
@@ -85,7 +85,7 @@ export const databases: Lesson[] = [
     minutes: 4,
     hook: "为什么不写排序就取前两本，不能保证每次都是编号最小的两本？",
     body: "SQL 查询没有约定返回顺序时，不能依赖碰巧看到的排列。用 `ORDER BY` 指定排序列，`ASC` 表示升序，`DESC` 表示降序，再用 `LIMIT` 控制条数。遇到并列时，可用唯一编号做第二排序条件。",
-    example: "books 有编号 1 到 4 的四本书。按编号从大到小排，前两项是 4 和 3，对应书名“山”和“桥”。\n`SELECT id, title FROM books ORDER BY id DESC LIMIT 2;`",
+    example: "books 有编号 1 到 4 的四本书。先按编号降序排，得到 4、3、2、1，再截取两行，结果是 4 山、3 桥。\n若先取两行再排序，可能在第一步就只拿到 1、2，再怎么排序也得不到 4、3。若排序列是会重复的类别，想稳定截取前两行，还应追加唯一编号来打破并列。\n`SELECT id, title FROM books ORDER BY id DESC LIMIT 2;`",
     quiz: ["id 列有编号 1、2、3、4 四行。要稳定得到编号最小的一行，查询末尾应写什么？", "`ORDER BY id ASC LIMIT 1`", "`LIMIT 1`", "`ORDER BY id DESC LIMIT 1`", "先升序才能把最小编号放到开头。仅限制条数不会规定顺序，降序则会把最大编号放在前面。"],
     refs: [
       ["cs-hep-database", "4.3.1 数据查询"],
@@ -105,7 +105,7 @@ export const databases: Lesson[] = [
     hook: "书架只有 1 到 4 号书，怎样防止有人把借阅误写成 40 号？",
     body: "借阅表用自己的 id 标识每次借阅，用 book_id 引用书目表的主键。外键约束要求非空引用能在目标表里找到。多个借阅事件可以指向同一本书。这里的 days 记录借阅天数，尚不确定时先留空。",
     example: "在已有 books 的会话里建临时表。借阅 11 和 12 都属于书 1，借阅 13、14 分别属于书 3 和 4。书 2 还没有借阅记录。\n`CREATE TEMP TABLE loans (id integer PRIMARY KEY, book_id integer NOT NULL REFERENCES books(id), days integer);`\n`INSERT INTO loans VALUES (11,1,3), (12,1,NULL), (13,3,8), (14,4,5);`",
-    quiz: ["若 books 只有编号 1 到 4，下面哪条新借阅会违反外键约束？", "新借阅 15 指向书 40", "新借阅 15 指向书 1", "新借阅 15 指向书 2", "书 40 没有对应的书目行。书 1 有过借阅，也仍可被另一条记录引用。书 2 以前没借过，同样可以第一次被引用。"],
+    quiz: ["借阅表的 book_id 是指向 books.id 的外键，借阅编号 15 尚未使用。若 books 只有编号 1 到 4，下面哪条新借阅会违反外键约束？", "新借阅 15 指向书 40", "新借阅 15 指向书 1", "新借阅 15 指向书 2", "书 40 没有对应的书目行。书 1 有过借阅，也仍可被另一条记录引用。书 2 以前没借过，同样可以第一次被引用。"],
     refs: [
       ["cs-hep-database", "2.1.3 关系完整性约束"],
       ["cs-hep-database", "3.2.3 E-R联系类型"],
@@ -123,7 +123,7 @@ export const databases: Lesson[] = [
     minutes: 4,
     hook: "同一天归还和还不知道哪天归还，在数据里怎样区分？",
     body: "SQL 的 `NULL` 表示缺失或未知。已确认借阅 0 天可以填 0，天数未知则保留 NULL。用 `IS NULL` 查找缺失。普通比较遇到 NULL 常得到未知，而 WHERE 只保留结果为真的行。",
-    example: "loans 的四个天数分别是 3、NULL、8、5。下面的查询只选出借阅 12。改写成 days = NULL 不会把它筛选出来。\n`SELECT id FROM loans WHERE days IS NULL;`",
+    example: "借阅编号 11、12、13、14 的天数分别为 3、NULL、8、5。用 `days IS NULL` 逐行判断，结果依次是假、真、假、假，所以只留下 12。\n若写成 `days = NULL`，四次普通比较得到的都是未知。WHERE 要求条件为真，结果就一行也没有。因此不能凭这个空结果断定表里没有缺失值。\n`SELECT id FROM loans WHERE days IS NULL;`",
     quiz: ["一列依次为 0、NULL、2、NULL。条件 `days IS NULL` 选出几行？", "2 行", "3 行", "1 行", "第二和第四行缺值。第一行填了明确的数字 0，它是一个已知数值，不属于空值。"],
     refs: [
       ["cs-hep-database", "4.3.1 数据查询"],
@@ -159,7 +159,7 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "借阅表只有书号，怎样给每一次借阅配上书名？",
     body: "内连接把两个表中满足连接条件的行配成一对。用短别名区分两张表的同名列。一本书若有两条借阅，就会形成两对结果。没有配对的书目行不会出现在这次内连接中。",
-    example: "借阅 11、12 的 book_id 都是 1，书目 1 的 title 是海。连接后会出现两条含“海”的结果。图书 2 没有借阅，结果里没有它。\n`SELECT l.id, b.title FROM loans AS l JOIN books AS b ON l.book_id = b.id;`",
+    example: "沿 loans 逐行配对。借阅 11、12 的 book_id 都是 1，查到书目 1 的 title 是海，所以两行分别得到 (11,海)、(12,海)。借阅 13、14 则配出 (13,桥)、(14,山)。\n这四对是查询结果，展示顺序未指定。书目 2 没有对应借阅，内连接里没有云。若误把两张表的 id 相连，借阅编号 11 到 14 和书号 1 到 4 一个都对不上。\n`SELECT l.id, b.title FROM loans AS l JOIN books AS b ON l.book_id = b.id;`",
     quiz: ["某本书的编号是 3，在借阅表中有 5 条记录的 book_id 等于 3。按 `loans.book_id = books.id` 内连接，这本书贡献几行？", "5 行", "1 行", "0 行", "每条匹配借阅都和书目 3 形成一对。书目主键虽不重复，连接结果里的书名仍可出现多次。"],
     refs: [
       ["cs-hep-database", "2.2.2 附加关系代数运算"],
@@ -178,8 +178,8 @@ export const databases: Lesson[] = [
     minutes: 4,
     hook: "想找出一直没人借的书，内连接为什么帮不上忙？",
     body: "左连接先保证左表每一行能出现在结果中。右侧有匹配就逐条配对，没有匹配就把右侧各列补成 NULL。要筛选从未匹配的行，检查右表中本来保证非空的主键。",
-    example: "以四本书为左表，借阅只涉及 1、3、4 号书。书 2 配不到借阅，其右侧 id 为空。筛选后只剩书名“云”。\n`SELECT b.title FROM books b LEFT JOIN loans l ON b.id = l.book_id WHERE l.id IS NULL;`",
-    quiz: ["书目左连接借阅表 l，允许天数未知。要找完全没有借阅记录的书，为什么不能只检查 `l.days IS NULL`？", "已有借阅也可能还没填天数", "所有书的 days 总是 0", "左连接不允许判断空值", "借阅 12 就是有记录但天数未知。检查本来不允许为空的借阅主键，才能区分没有匹配与某列缺值。"],
+    example: "书 1 有借阅 11 和 12，其中 12 还没填天数。书 2 一次也没借过。做完左连接，借阅 12 那行是 (海,12,NULL)，书 2 补出的行是 (云,NULL,NULL)。三列依次是书名、借阅编号、天数。\n两行的天数都是空的。只有“云”的借阅编号也为空，因为真实借阅的编号不许为空。下面的条件恰好分开了这两种情况。\n`SELECT b.title FROM books b LEFT JOIN loans l ON b.id = l.book_id WHERE l.id IS NULL;`",
+    quiz: ["书目左连接借阅表 l，借阅编号为非空主键，天数允许未知。要找完全没有借阅记录的书，为什么不能只检查 `l.days IS NULL`？", "已有借阅也可能还没填天数", "未配到借阅时，天数会被填成 0", "左连接会丢掉未配到借阅的书", "已有借阅时天数可能没填。完全没借过时，左连接也会给天数补 NULL。借阅主键原本保证非空，所以应检查 `l.id IS NULL`。"],
     refs: [
       ["cs-hep-database", "4.3.1 数据查询"],
       ["cs-pg", "2.6 Joins Between Tables", "https://www.postgresql.org/docs/current/tutorial-join.html"],
@@ -196,7 +196,7 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "把所有书都保留后，为什么没借过的书有时会被算成借过一次？",
     body: "`GROUP BY` 把相同编号的结果放在一组，再对每组做聚合。左连接会保留没有借阅的书，因此它也占一行。要数匹配的借阅，就用 `COUNT(l.id)`，让补出的空值不参与计数。",
-    example: "书 1 匹配两行，书 2 只配到空值，书 3 和 4 各一行。按编号得到的次数依次是 2、0、1、1，合计与真实借阅行数 4 相同。\n`SELECT b.id, COUNT(l.id) FROM books b LEFT JOIN loans l ON b.id = l.book_id GROUP BY b.id ORDER BY b.id;`",
+    example: "左连接后，按书号分别列出借阅编号，得到 1 对应 [11,12]、2 对应 [NULL]、3 对应 [13]、4 对应 [14]。一共五行，其中有一行是为了保留没借过的书补出来的。\n分组后用 `COUNT(l.id)` 数非空编号，依次得到 2、0、1、1，总数 4，和原始借阅表吻合。若用 `COUNT(*)`，第二组也会贡献 1，总数会多算一次。\n`SELECT b.id, COUNT(l.id) FROM books b LEFT JOIN loans l ON b.id = l.book_id GROUP BY b.id ORDER BY b.id;`",
     quiz: ["从书目左连接到借阅表 l，借阅主键为 l.id。某本书完全没有匹配的借阅。按书号分组后，`COUNT(*)` 和 `COUNT(l.id)` 分别是多少？", "1 和 0", "0 和 0", "1 和 1", "左连接为它保留了一行，所以数行得到 1。该行的借阅编号为空，数非空编号就得到 0。"],
     refs: [
       ["cs-hep-database", "4.3.1 数据查询"],
@@ -214,8 +214,8 @@ export const databases: Lesson[] = [
     minutes: 4,
     hook: "找“借过至少两次的书”时，为什么要先把借阅记录按书号分在一起？",
     body: "`WHERE` 在形成分组前筛选原始行。`HAVING` 在分组后根据整组结果决定是否保留。若先删除缺失天数的借阅，再统计次数，问的就变成“已知天数的借阅至少两次”。",
-    example: "样本借阅的书号为 1、1、3、4。先按书号分组，有 2、1、1 三个计数。再要求次数至少 2，剩下书号 1，次数 2。\n`SELECT book_id, COUNT(*) FROM loans GROUP BY book_id HAVING COUNT(*) >= 2;`",
-    quiz: ["同一张表里，想先排除天数未知的记录，再只保留至少三条记录的书号。哪种顺序正确？", "WHERE 去空，GROUP BY 书号，HAVING 限次数", "先用 HAVING 逐行去空，再用 WHERE 限次数", "只用 ORDER BY 书号", "排除未知天数是逐行条件，适合放在 WHERE。至少三条要等分组计数产生后再判断。"],
+    example: "四次借阅的书号为 1、1、3、4。按书号分组，有 2、1、1 三个计数。下面的 HAVING 要求次数至少为 2，留下书号 1，次数 2。\n若在 GROUP BY 前插入 `WHERE days IS NOT NULL`，借阅 12 会在分组前被排除，剩下的书号是 1、3、4。三个组各只有一行，这次 HAVING 连书号 1 也不会留下。\n`SELECT book_id, COUNT(*) FROM loans GROUP BY book_id HAVING COUNT(*) >= 2;`",
+    quiz: ["同一张表里，想先排除天数未知的记录，再只保留至少三条记录的书号。哪种顺序正确？", "WHERE 去空，GROUP BY 书号，HAVING 限次数", "先用 HAVING 逐行去空，再用 WHERE 限次数", "GROUP BY 书号，先限总次数，再去空", "排除未知天数是逐行条件，适合放在 WHERE。至少三条要等分组计数产生后再判断。"],
     refs: [
       ["cs-hep-database", "11.2.6 分组聚集运算"],
       ["cs-pg", "2.7 Aggregate Functions", "https://www.postgresql.org/docs/current/tutorial-agg.html"],
@@ -232,7 +232,7 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "想保留每次借阅的编号，又想知道它是这本书的第几条记录，怎样避免把组折成一行？",
     body: "窗口函数在相关的一组行上计算，为当前行附加一个结果。`PARTITION BY` 说明哪里重新分组计数，窗口内部的 `ORDER BY` 决定计算顺序。最终展示顺序还要由外层排序决定。",
-    example: "这里借阅编号的先后作为编号次序。书 1 对应借阅 11、12，组内序号为 1、2。轮到书 3 和书 4，各自又从 1 开始。原有四条借阅都保留。\n`SELECT id, book_id, ROW_NUMBER() OVER (PARTITION BY book_id ORDER BY id) AS seq FROM loans ORDER BY id;`",
+    example: "先把借阅单按书号分开。书 1 有 11、12，按编号从小到大标上序号 1、2。书 3 和书 4 各有一单，都从 1 开始。外层按 id 升序展示，得到 (11,1,1)、(12,1,2)、(13,3,1)、(14,4,1)。\n只把最外面的排序改成 `ORDER BY id DESC`，14 就排到最前面。书 1 的 12 虽先于 11 显示，序号仍是 2，因为窗口内的编号规则没有改。\n`SELECT id, book_id, ROW_NUMBER() OVER (PARTITION BY book_id ORDER BY id) AS seq FROM loans ORDER BY id;`",
     quiz: ["按书号分区、按借阅编号升序编号。书 8 有借阅编号 4、9、15。编号 9 对应的组内行号是多少？", "2", "9", "3", "在书 8 的分区内，4 排第一，9 排第二，15 排第三。行号反映分区内位置，与原编号的大小不同。"],
     refs: [
       ["cs-hep-database", "4.3.1 数据查询"],
@@ -250,8 +250,8 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "同一本书改了名字，为什么有的系统只需改一行，有的要改几十行？",
     body: "若同一个书号在当前书目中总对应同一个书名，就说书号决定当前书名。把书名重复存入每次借阅，可能出现改了一行却漏掉其他行的更新异常。按依赖拆表，用键连接，可以减少重复维护。",
-    example: "借阅 11、12 都指向书 1。若借阅表也各存一次当前书名，改名时两处都得改。改为只在 books 的 1 号行保存当前书名，loans 保留书号，就能通过连接查到一致结果。若要保存历史名称则需另作设计。",
-    quiz: ["若每个社团编号只对应一个当前社团名，报名表每人一行。怎样减少社团改名时的重复修改？", "把当前社团名单独存入社团表，报名行引用社团编号", "在所有报名行里再多存一次社团名", "把所有报名人合并成一个姓名", "当前社团名依赖社团编号。让社团表统一保存这一事实，报名表就不必逐行同步改名。"],
+    example: "借阅 11 和 12 都引用书号 1，并且各自抄了当前书名“海”。校正书名时若只改借阅 11，就会查到同一个书号对应两个当前名字。\n把当前书名只存到 books 的 1 号行。两条借阅记录只留书号，读的时候按号连接，就都能取到校正后的名字。若还要保留借出当天的名称，那是另一项带时间含义的事实，要另作设计。",
+    quiz: ["若每个社团编号只对应一个当前社团名，报名表每人一行。怎样设计才能只改一处名称，就让每个人查询时看到新名称？", "社团表存当前名，报名行按编号关联", "报名行存当前名和编号，按编号建立索引", "社团表和每条报名行分别存当前名", "当前社团名由社团编号决定。把这项事实集中在社团表，读取时再连接。索引可以帮助定位报名行，却不能免去对重复名称的修改。"],
     refs: [
       ["cs-hep-database", "3.4.1 函数依赖"],
       ["cs-hep-database", "3.4.2 规范化和范式"],
@@ -269,8 +269,8 @@ export const databases: Lesson[] = [
     minutes: 4,
     hook: "第 12 次借阅已经归还，天数填 6。怎样确认不会同时改掉另一次借阅？",
     body: "先用与更新相同的条件做查询，核对选中的行。`UPDATE` 指明表，`SET` 指出要改的列，`WHERE` 约束范围。若省掉 WHERE，整张表里的行都可能受影响。练习只在本单元临时表上运行。",
-    example: "在原始练习表中，借阅 12 的天数为空，书号是 1。先确认只选中这一行，再按唯一借阅编号写入 6。借阅 11 虽然也是书 1，仍保留原来的 3 天。\n`SELECT id, days FROM loans WHERE id = 12;`\n`UPDATE loans SET days = 6 WHERE id = 12;`",
-    quiz: ["借阅表中 id 是事件主键，book_id 是书号。借阅 11、12 指向同一本书 1。只想改借阅 12，最合适的条件是哪条？", "`WHERE id = 12`", "`WHERE book_id = 1`", "省略 WHERE", "id 是借阅事件的主键。按 book_id 会同时选中两次借阅，省略条件则没有划定修改范围。"],
+    example: "原表中借阅 11 和 12 都指向书号 1，天数分别是 3 和 NULL。若用书号预查，两个事件都会被选中。改用借阅编号 12，第一条查询只得到 (12,NULL)。\n核对后更新这条记录，再查同一本书的两次借阅。期望输出 (11,3)、(12,6)，这样既看见目标值已变，也能检查另一行未被误改。\n`SELECT id, days FROM loans WHERE id = 12;`\n`UPDATE loans SET days = 6 WHERE id = 12;`\n`SELECT id, days FROM loans WHERE book_id = 1 ORDER BY id;`",
+    quiz: ["借阅表中 id 是事件主键，book_id 是书号。借阅 11、12 指向同一本书 1。只想改借阅 12，最合适的条件是哪条？", "`WHERE id = 12`", "`WHERE book_id = 1`", "`WHERE book_id = 12`", "id 是借阅事件的主键，能精确选到事件 12。书号 1 会同时选中事件 11 和 12，书号 12 却选不到这两条中的任何一条。"],
     refs: [
       ["cs-hep-database", "4.3.2 数据更新"],
       ["cs-pg", "2.8 Updates", "https://www.postgresql.org/docs/current/tutorial-update.html"],
@@ -287,7 +287,7 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "两条借阅记录需要一起更正，做到一半才发现原始凭据有问题，应该怎么办？",
     body: "把必须共同完成的数据库修改放进同一事务。用 `BEGIN` 开始，核对成功后用 `COMMIT` 提交。发现问题可以在提交前用 `ROLLBACK` 回滚。原子性让事务中的修改作为整体生效或撤回。",
-    example: "在练习表中，借阅 11 为 3 天，13 为 8 天。试改成 4 和 7 后，发现依据不足，执行回滚。再查两行仍是 3 和 8。\n`BEGIN;`\n`UPDATE loans SET days = 4 WHERE id = 11;`\n`UPDATE loans SET days = 7 WHERE id = 13;`\n`ROLLBACK;`",
+    example: "把借阅 11、13 的天数按这个顺序写成一对，最初为 (3,8)。本事务执行第一次更新后读到 (4,8)，第二次后读到 (4,7)。这时两次修改都还没提交。\n发现依据不足，执行回滚。最后一次查询又读到 (3,8)。若两次修改之间已经提交，后面的回滚就无法撤销先前已提交的那一次。\n`BEGIN;`\n`UPDATE loans SET days = 4 WHERE id = 11;`\n`UPDATE loans SET days = 7 WHERE id = 13;`\n`SELECT id, days FROM loans WHERE id IN (11,13) ORDER BY id;`\n`ROLLBACK;`\n`SELECT id, days FROM loans WHERE id IN (11,13) ORDER BY id;`",
     quiz: ["同一事务里成功执行两次普通表更新，在提交前回滚。哪些修改会保留？", "这两次都不保留", "只保留第一次", "两次都永久保留", "回滚撤销该事务中尚未提交的普通表更新。两句更新都在同一事务中执行，均未单独提交。"],
     refs: [
       ["cs-hep-database", "6.2.1 原子性"],
@@ -305,8 +305,8 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "同一个事务内查两次余量，别的事务刚好在中间提交修改，两次结果一定相同吗？",
     body: "在 PostgreSQL 的读已提交级别，每条普通查询取得语句开始时的快照。可重复读则让同一事务中的普通查询沿用同一事务快照。下面假设查询方没有自行修改数据，讨论的是两会话都能访问的普通共享表。",
-    example: "共享表原余量为 5，甲开始事务并查到 5。乙把余量改为 4 并提交。随后甲再查同一行。读已提交下能看到 4，可重复读下仍看到 5。单个会话的临时表不适合做这项双会话实验。",
-    quiz: ["在 PostgreSQL 可重复读事务中，甲首次查到 12，乙随后改成 15 并提交。甲自己没有写入，再次普通查询同一行读到多少？", "12", "15", "27", "甲的首个查询已经取得事务快照。后续普通查询继续使用它，因此看不到乙在此之后提交的 15。"],
+    example: "用一张两会话共享的普通表，余量初始为 5。按时间记三步。甲开始事务，第一次查询读到 5。乙把余量改成 4 并提交。随后甲在原事务里再次查询同一行。\n读已提交下，第二条查询重新取快照，乙已经提交，甲读到 4。可重复读下，甲沿用第一次查询时的快照，仍读到 5。甲结束这个事务再开新事务，若无其他改动，就能读到 4。单个会话的临时表不能用来模拟两个会话的共享读写。",
+    quiz: ["在 PostgreSQL 可重复读事务中，甲首次查到 12，乙随后改成 15 并提交。甲自己没有写入，再次普通查询同一行读到多少？", "12", "15", "等待甲提交后才能读到值", "甲首次读取时已有事务快照。乙之后提交不改变这个快照，普通查询也无须等甲提交，仍然读到 12。"],
     refs: [
       ["cs-hep-database", "6.4.2 读已提交"],
       ["cs-hep-database", "6.4.3 可重复读"],
@@ -324,8 +324,8 @@ export const databases: Lesson[] = [
     minutes: 5,
     hook: "按类别找一本书和找半个图书馆的书，数据库应该走同一条访问路径吗？",
     body: "索引是帮助从检索值定位记录的辅助结构。条件只命中少量记录时，它可能节省读取。若表很小或大部分行都符合条件，直接扫描表有时更划算。可用 EXPLAIN 查看规划器选择的方案。索引还占空间，更新数据时也要维护。",
-    example: "给四行临时书目表的 kind 列建索引。查绘本会匹配两行。运行下面的计划查看语句，留意出现的是顺序扫描还是索引相关扫描。具体选择由统计和代价估计决定。\n`CREATE INDEX books_kind_idx ON books(kind);`\n`EXPLAIN SELECT title FROM books WHERE kind = '绘本';`",
-    quiz: ["查询要返回表中约 95% 的行。计划选择顺序扫描就足以证明索引坏了吗？", "不能，大部分行都要读时顺序扫描可能更便宜", "能，有索引就必须使用", "能，顺序扫描会自动删掉索引", "规划器估计的是整条访问路径的成本。命中率很高时通过索引再访问大量记录，可能比直接扫描更费时。"],
+    example: "练习表只有四行，查绘本就命中两行。下面给 kind 建索引，再查看查询计划。若看到 `Seq Scan`，表示计划按表扫描。若出现索引相关扫描，表示计划会用到索引。具体选择由统计信息与代价估计决定。\n索引里有类别，查询还要求书名。即使很快找到了两条记录的位置，也可能要回表取书名。对很小的表，多走一遍索引未必能省工作。`EXPLAIN` 展示计划，单凭它还得不出实际耗时。\n`CREATE INDEX books_kind_idx ON books(kind);`\n`EXPLAIN SELECT title FROM books WHERE kind = '绘本';`",
+    quiz: ["某查询要返回约 95% 的行，计划采用顺序扫描。哪种解释更符合规划器的代价比较？", "读大部分行时，逐条回表的代价可能更高", "这次未选索引，说明索引结构已经损坏", "这次顺序扫描更省，精确查一行也会更省", "大量记录都需要读取时，先找索引再逐条回表可能更费时。一次查询计划既不能证明索引损坏，也不能代表命中很少记录时的代价。"],
     refs: [
       ["cs-hep-database", "9.1 索引概述"],
       ["cs-hep-database", "10.6.1 线性扫描与索引扫描"],

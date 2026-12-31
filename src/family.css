@@ -1,0 +1,115 @@
+.classroom .side-col{position:static}
+.classroom .outline-box{position:sticky;top:20px}
+.together-art{display:block;width:90px;height:auto}
+.conversation{line-height:1.8;overflow-wrap:anywhere;min-width:0;padding:19px 22px;color:#664128;background:#fff8eb;border-radius:14px;border:1px solid #f4e0c2}
+.talk-intro,.talk-intro h3,.conversation summary,.talk-more,.family h2,.family h3,.family-topic,.family .evidence,.family-history button{display:flex;align-items:center}
+.talk-intro{justify-content:space-between;gap:10px}
+.talk-intro h3{font-size:16px;gap:8px;color:#944810}
+.talk-intro svg.lucide{color:#c46429}
+.talk-intro .together-art{margin:-11px -7px -6px 0;width:78px}
+.talk-line{margin:8px 0;font-size:16px;font-weight:550;color:#583923}
+.conversation summary,.talk-more{display:inline-flex;font-size:14px;min-height:36px;color:#99510e;gap:4px;font-weight:570;list-style:none}
+.conversation summary::-webkit-details-marker{display:none}
+.conversation [open] summary svg{transform:rotate(180deg)}
+.conversation details p{margin:3px 0 8px;color:#684824;font-size:15px}
+.conversation summary:hover,.talk-more:hover{color:#6d3103}
+.talk-more{border-top:1px solid #efdcbc;display:flex;padding-top:9px;justify-content:space-between;margin-top:9px;font-weight:500}
+.family-toggle{display:none}
+.personal .heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn.family-link{background:#fff6e6;color:#944915;border:1px solid #f0dab5;padding:9px 14px}
+.btn.family-link:hover{background:#ffefce}
+.family.wrap{width:min(1096px,91vw);padding-top:24px}
+.family>.plain-link{color:#49608b}
+.family .columns{grid-template-columns:minmax(0,1fr) 338px;gap:20px}
+.family .content-col{display:grid;gap:20px}
+.family-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 22px;padding:13px 5% 9px 34px;border-radius:18px;background:linear-gradient(110deg,#fff4df 24%,#ffedcd 88%);border:1px solid #f4e2c6;color:#755338}
+.family-banner h1{font-size:31px;color:#523523}
+.family-banner p{font-size:17px;margin-top:6px;letter-spacing:.02em}
+.family-banner .together-art{width:195px}
+.family-focus,.family-history{padding:27px 30px;min-width:0;scroll-margin-top:16px}
+.family h2,.family h3{gap:8px}
+.family h2{font-size:22px}
+.family h3{font-size:17px}
+.family h2 svg{color:#4c6bc0}
+.family-topic{font-size:14px;color:#556686;gap:8px;margin:0 0 12px}
+.family time{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.observed{margin:16px 0 18px}
+.observed h3{color:#176d5a}
+.evidence{gap:7px;margin-top:9px;flex-wrap:wrap}
+.evidence span{border-radius:6px;background:#eef6f5;color:#305d59;padding:4px 9px;font-size:13px}
+.observed p{font-size:16px;margin-top:10px;line-height:1.8;color:var(--copy)}
+.family-focus .btn{margin-top:20px}
+.family-memory{margin-top:15px}
+.family-memory .plain-link{min-height:38px}
+.family-memory .remove-note{color:#73604d;margin-left:16px}
+.family-memory .my-note{border-left:3px solid #eba65d;padding:3px 0 3px 15px;margin:20px 0 5px}
+.family-memory .my-note h3{font-size:15px;color:#8e521b}
+.family-memory .my-note p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;color:#543e2b;line-height:1.8}
+.family-memory+.btn{margin-top:12px}
+.write-memory label{display:block;line-height:1.7}
+.write-memory textarea{width:100%;display:block;resize:vertical;margin:14px 0 10px;border:1px solid #cfd9eb;border-radius:10px;padding:12px 14px;line-height:1.75;font-size:16px}
+.write-memory textarea:focus{outline:2px solid #5575e5}
+.write-memory p{font-size:14px;color:var(--muted);line-height:1.75}
+.write-memory .flex,.family-memory .popup .buttons{margin-top:18px}
+.family-memory .popup .btn{margin:0}
+.family-focus h2+.conversation{margin-top:16px}
+.family .conversation .talk-line{font-size:17px;margin:9px 0 5px}
+.family-history h2,.parent-help h2{font-size:18px;line-height:1.55}
+.family-history h2{margin-bottom:15px}
+.family-history .family-row{width:100%;gap:12px;line-height:1.65;border-radius:11px;padding:13px;text-align:left;color:var(--copy);margin:3px 0;overflow-wrap:anywhere}
+.family-history .family-row[aria-pressed=true],.family-history .family-row:hover{background:#f0f5ff}
+.family-history .family-row[aria-pressed=true] b{color:#254ac1}
+.family-history small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#5c6d89}
+.family-history .muted{line-height:1.75;font-size:15px}
+.family-focus:focus{outline:none}
+.family-focus:focus-visible{outline:2px solid #87a6ff;outline-offset:3px}
+.family-history .plain-link{margin:12px auto 0}
+.parent-help{padding:23px}
+.situations{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.situations button{color:#465878;font-size:14px;background:#f2f5fa;border:1px solid transparent;border-radius:9px;padding:7px 11px;min-height:38px}
+.situations button:hover{border-color:#b6ccff}
+.situations button[aria-pressed=true]{font-weight:600;color:#254cc1;background:#edf3ff;border-color:#b4caff}
+.parent-help p{font-size:16px;line-height:1.85}
+.parent-help p.muted{font-size:14px;margin-top:12px;color:#58667d}
+.privacy{color:#58667d;padding:4px 12px 0;font-size:14px;line-height:1.85}
+.privacy h3{font-size:14px;color:#455975}
+.privacy p{margin-top:7px}
+@media(max-width:1050px){
+ .family .columns{grid-template-columns:minmax(0,1fr) 292px}
+ .conversation{padding:16px 18px}
+ .parent-help{padding:17px}
+ .talk-line{font-size:15px}
+}
+@media(max-width:830px){
+ .classroom .outline-box{position:static}
+ .family-toggle{display:inline-flex;color:#974f19;font-size:14px;gap:5px;min-height:38px}
+ .family .columns{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+ .family .side-col,.family .content-col{display:contents}
+ .family .parent-help{order:1}
+ .family .family-history{order:2}
+ .family .privacy{order:3}
+ .family-banner{padding-left:22px}
+ .family-banner .together-art{width:155px}
+ .family-focus,.family-history{padding:22px}
+}
+@media(max-width:640px){
+ .personal .heading h1,.family-banner h1{font-size:24px}
+ .family.wrap{width:calc(100% - 32px)}
+ .family-banner{gap:0;padding:16px 9px 16px 17px;margin:13px 0}
+ .family-banner .together-art{width:33%;min-width:84px}
+ .family-banner p{font-size:15px}
+ .family-focus,.family-history{padding:17px 15px}
+ .family-focus h2{font-size:20px}
+ .family-topic{gap:6px;font-size:13px}
+ .family .conversation .talk-line{font-size:16px}
+ .family-topic time{display:none}
+ .family-history .family-row{gap:8px;padding:10px}
+ .family-history button>svg{display:none}
+ .situations{gap:5px;margin:12px 0 18px}
+ .situations button{padding:6px 9px}
+ .family-focus>.btn{width:100%}
+ .btn.family-link{gap:5px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .classroom *,.family *{transition:none!important;animation:none!important}
+}

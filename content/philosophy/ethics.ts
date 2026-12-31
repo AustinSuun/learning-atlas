@@ -12,7 +12,7 @@ export const ethics: Lesson[] = [
     hook: "延长图书馆开放时间能帮到许多人，为什么还要问最后离开的值班员？",
     body: "后果论根据行动的后果评价行动。功利主义的一种思路是平等考虑各方福祉，比较可选方案的总体净影响。列出受益者、代价承担者、影响的强度与持续时间，再说明哪些后果尚不确定。",
     example: "整晚开放方便二十位读者，但值班员可能错过末班车。若多数人只需多读半小时，增开半小时并安排轮班也许收益接近、代价更小。先查实际离馆时间再比较。",
-    quiz: ["决定是否把公园灯光秀延长一小时，哪份材料最符合后果比较的需要？", "不同方案下游客体验、居民睡眠和用电变化", "只列观众点赞人数", "只看设计者是否出于善意", "要比较可选行动对所有受影响者的利弊。点赞遗漏睡眠代价和程度，良好动机也不能单独说明结果。"],
+    quiz: ["决定是否把公园灯光秀延长一小时，哪份材料最符合后果比较的需要？", "不同方案下游客体验、居民睡眠和用电变化", "各时段游客点赞和购票人数的变化", "设计者希望吸引的客群和设计初衷", "要比较可选行动对所有受影响者的利弊。点赞遗漏睡眠代价和程度，良好动机也不能单独说明结果。"],
     refs: [
       ["philosophy-ethics", "5. Utilitarianism", "https://press.rebus.community/intro-to-phil-ethics/chapter/utilitarianism/"],
       ["philosophy-open", "9.2 Consequentialism", "https://openstax.org/books/introduction-philosophy/pages/9-2-consequentialism"],
@@ -30,7 +30,7 @@ export const ethics: Lesson[] = [
     hook: "赶截止日期时，能谎称自己已经交稿来换取延期吗？",
     body: "康德式检验先写出“在什么情况下，为了什么目的，我打算怎样做”。再设想人人都按这条准则行动，它依赖的制度还能成立吗？也要看是否把他人仅仅当成工具，绕过他自己作决定的机会。",
     example: "“为得到宽限就作虚假保证。”若成为通行准则，听者便难以相信这种保证，手段赖以成功的信任受到破坏。诚实说明进度、请求延期，能让对方依据真实情况决定。",
-    quiz: ["想借器材，明知不会按时归还却保证准时还。哪种质疑直接运用了普遍化检验？", "若借用者都这样保证，出借人还会把保证当作依据吗", "这一次被发现的概率多大", "说这句话能让我多用几天", "普遍化考察准则作为共同规则时是否仍能依靠承诺制度。被发现的风险和个人收益只是在算这一次的得失。"],
+    quiz: ["为借到器材，有人明知不能准时归还，仍保证准时还。哪种质疑直接运用了康德式的普遍化检验？", "若借用者都这样保证，出借人还会信这类保证吗？", "若管理者核对过往记录，这次失信会被发现吗？", "若我多借到几天，这次活动能取得更好的结果吗？", "普遍化考察准则作为共同规则时是否仍能依靠承诺制度。被发现的风险和个人收益只是在算这一次的得失。"],
     refs: [
       ["philosophy-ethics", "6. Kantian Deontology", "https://press.rebus.community/intro-to-phil-ethics/chapter/kantian-deontology/"],
       ["philosophy-open", "9.3 Deontology", "https://openstax.org/books/introduction-philosophy/pages/9-3-deontology"],
@@ -47,8 +47,8 @@ export const ethics: Lesson[] = [
     minutes: 5,
     hook: "看见有人在操场摔倒，冲过去把人拉起就最勇敢吗？",
     body: "德性伦理追问行动显示并培养怎样的品格。亚里士多德谈中道，强调有实践智慧的人要辨别具体对象、时机、风险和目的。适度没有固定数值，行动最大胆的人未必最勇敢。",
-    example: "同伴摔倒时，掉头躲开可能出于畏缩。未看情况就拉人可能添乱。先请老师到场、疏开围观者，在能力范围内承担责任，展示了怎样把关心和判断放在一起。",
-    quiz: ["小组发现报告算错了，哪种做法更体现有分寸的诚实和勇气？", "及时指出算错的步骤，一起核对并更正", "为免尴尬始终不提", "没核实就当众指责某人作弊", "诚实需要面对错误，勇气也需要判断证据和表达方式。隐瞒放弃纠正，直接扣上作弊的帽子又超出了证据。"],
+    example: "同伴摔倒时，你怕说错话，一声不吭地走开，可能错过了帮忙的机会。若没弄清情况就拉人起来，又可能添乱。先请老师到场，提醒旁人留出空间，既面对了困难，也照顾到自己的能力和眼前的风险。",
+    quiz: ["小组即将交报告。你确认一行合计有错，其他数字还没复核，来得及当场修正。哪种回应最体现有分寸的诚实和勇气？", "交稿前指出这行的差额，和组员复核相关结论", "按时交稿以免打乱进度，待评审问到时再作说明", "交稿前提出撤回整份报告，认定各项数据都失实", "已核实的一行值得及时指出，受它影响的结论也要查清。等评审发问可能让错误继续流传，从一行出错推到各项失实又超出了证据。勇气也包括恰当地说明自己还不知道什么。"],
     refs: [
       ["philosophy-ethics", "3. How Can I Be a Better Person? On Virtue Ethics", "https://press.rebus.community/intro-to-phil-ethics/chapter/how-can-i-be-a-better-person-on-virtue-ethics/"],
       ["philosophy-open", "9.4 Virtue Ethics", "https://openstax.org/books/introduction-philosophy/pages/9-4-virtue-ethics"],
@@ -66,7 +66,7 @@ export const ethics: Lesson[] = [
     hook: "照料名单排得很平均，为什么负责联系的人仍然快累垮了？",
     body: "关怀伦理关注具体关系、依赖和回应。画出谁在照顾谁，问受助者真正需要什么，也把提醒、协调和倾听者的时间写出来。善意若压过当事人的声音，照料可能反而增加负担。",
     example: "小组轮流给请假同学送笔记，却总由一人整理、联系和答疑。先问对方需要哪几科、希望多久收到一次。再把整理和答疑轮换，约好一周后听取双方反馈。",
-    quiz: ["同学暂时行动不便，大家抢着推轮椅。按关怀伦理，哪一步最容易被忽略？", "先问本人希望怎样得到帮助，并留意帮助者的负担", "统计每个人推了多少米就结束", "把帮忙拍成合照展示热心", "照料的质量取决于是否回应实际需要，距离不足以代表感受。公开展示还可能忽略当事人的意愿和隐私。"],
+    quiz: ["同学暂时使用轮椅，几位伙伴愿意协助，一人还负责每天协调。按关怀伦理，哪组信息最有助于安排这项帮助？", "本人希望在哪些路段得到帮助，伙伴要花多少时间协调", "各段路线有多远，怎样能让每位伙伴推行的距离相近", "班委推荐哪条无障碍路线，哪几个时段走廊比较空", "路线和距离都有参考价值，但不能代替当事人对帮助的选择。还要看协调、等候等未列在路程表上的工作由谁承担，安排后听取各方反馈。"],
     refs: [
       ["philosophy-ethics", "7. Feminism and Feminist Ethics", "https://press.rebus.community/intro-to-phil-ethics/chapter/feminism-and-feminist-ethics/"],
       ["philosophy-open", "9.6 Feminist Theories of Ethics", "https://openstax.org/books/introduction-philosophy/pages/9-6-feminist-theories-of-ethics"],
@@ -83,8 +83,8 @@ export const ethics: Lesson[] = [
     minutes: 6,
     hook: "两个社团对署名顺序意见相反，能由此断定“对错全由各社团说了算”吗？",
     body: "先区分三个层次。人们怎样判断，是描述问题。该怎样做，是规范问题。一个道德判断凭什么为真或成立，属于元伦理学。要从存在分歧推出对错只取决于群体标准，还缺连接两者的论证。",
-    example: "一方看贡献，一方按姓氏排列。双方都可能在乎公平，却对谁贡献多少掌握不同信息。即使弄清事实后仍有分歧，这也没有单独证明真理必然随群体而变。",
-    quiz: ["下列哪一问属于元伦理学？", "“不公正”能否独立于评价者的态度而成立", "这次应该怎样分配名额", "有多少人支持抽签", "“不公正”能否独立于态度，问的是道德判断的成立条件。怎样分是规范选择，多少人支持是调查事实，三者所需的论证不同。"],
+    example: "同学讨论作品署名。调查谁赞成按贡献排列，可以数票。决定这次该怎么排，需要解释贡献和合作各有什么分量。再问“若大家都赞成，能否仍然不公正”，就把多数意见和公正本身的关系提了出来。知道投票结果还回答不了这一问。",
+    quiz: ["大家讨论实习名额分配。哪一个问题属于元伦理学？", "一种分法是否公正，取决于人们赞不赞同它吗？", "名额有限时，这次应按成绩排队还是抽签分配？", "对这次名额分配，两个班各有多少人支持抽签？", "公正是否取决于赞同，问的是道德判断的成立条件。怎样分是规范选择，多少人支持是调查事实，三者所需的论证不同。"],
     refs: [
       ["philosophy-ethics", "1. Aren’t Right and Wrong Just Matters of Opinion? On Moral Relativism and Subjectivism", "https://press.rebus.community/intro-to-phil-ethics/chapter/arent-right-and-wrong-just-matters-of-opinion-on-moral-relativism-and-subjectivism/"],
       ["philosophy-open", "8.3 Metaethics", "https://openstax.org/books/introduction-philosophy/pages/8-3-metaethics"],
@@ -102,7 +102,7 @@ export const ethics: Lesson[] = [
     hook: "一个人宁愿辛苦排练半年也要登台，怎样判断这半年对他是否值得？",
     body: "享乐主义看快乐与痛苦，欲望满足理论重视愿望是否实现，客观清单理论认为知识、友谊等某些事物本身有益。先分别写出三种标准所需的材料，再判断冲突出在事实还是标准。",
     example: "排练中常有挫折，登台是本人多年心愿，过程里又结识了朋友。疲惫影响感受，愿望实现和友谊提供其他理由。单次满意度没有同时量出这三种意义上的福祉。",
-    quiz: ["一项评价把拥有可靠友谊本身列为生活的好处，即使当事人暂时不想交友。它最接近哪种观点？", "客观清单理论", "只按当下快乐计分", "只看已经表达的愿望能否满足", "友谊在这里独立于当下感受和愿望而有价值。只按快乐或愿望评价，还得知道友谊是否使人快乐或满足心愿。"],
+    quiz: ["有人认为可靠友谊本身使生活更好，即使当事人没盼望交友，也暂时没从友谊中感到快乐。最接近哪种观点？", "客观清单理论", "享乐主义", "欲望满足理论", "题中把友谊本身列为一种好处，符合客观清单理论。若按享乐主义，要说明快乐和痛苦怎样改变。若按欲望满足理论，则要指出哪项愿望得到满足。"],
     refs: [
       ["philosophy-sep", "Well-Being · 4. Theories of Well-being", "https://plato.stanford.edu/entries/well-being/#TheWelBei"],
       ["philosophy-open", "8.4 Well-Being", "https://openstax.org/books/introduction-philosophy/pages/8-4-well-being"],
@@ -120,7 +120,7 @@ export const ethics: Lesson[] = [
     hook: "先知道自己住几楼，再投票选修楼梯还是修电梯，会改变答案吗？",
     body: "罗尔斯的原初状态用无知之幕遮去个人在社会中的位置、天赋等特殊信息，保留一般社会知识，让人为共同制度选择原则。课堂可以借这个方法检查规则是否偏向自己。这个简化练习不能代替他对正义原则的完整论证。",
     example: "设计公共图书室，先假定自己不知道能否爬楼，但知道人们行动能力有差异。比较只设楼上取书点、增设楼下取书点两案。再揭开身份，说明各位置的人能否实际借到书。",
-    quiz: ["想为实习分配制定一条较少偏袒自己的原则，应暂时遮住哪项信息？", "自己会属于哪一组、排在第几名", "岗位所需的基本技能", "可用岗位总数", "个人排名和组别可能诱使人量身定规则。岗位条件和资源总量属于设计可行制度所需的一般背景。"],
+    quiz: ["想为实习分配制定一条较少偏袒自己的原则，应暂时遮住哪项信息？", "自己会属于哪一组、排在第几名", "各类岗位通常需要哪些技能", "本次可供分配的岗位有多少", "个人排名和组别可能诱使人量身定规则。岗位条件和资源总量属于设计可行制度所需的一般背景。"],
     refs: [
       ["philosophy-sep", "Original Position · 3. The Veil of Ignorance", "https://plato.stanford.edu/entries/original-position/#VeilIgno"],
       ["philosophy-sep", "Original Position · 6.1 The Principles of Justice", "https://plato.stanford.edu/entries/original-position/#PrinJust"],
@@ -139,7 +139,7 @@ export const ethics: Lesson[] = [
     hook: "报名表签了名，参加者却误以为录音只供本人复习，这算充分知情吗？",
     body: "伦理上的知情同意要求提供与决定有关的信息，让人能够理解，并能自愿选择。明确用途、接触范围、风险、拒绝或退出办法。需要新用途时，先检查原先许可是否涵盖。签字只能记录选择的一部分。",
     example: "访谈原先只供小组分析，后来想公开播放。先暂停发布，说明公开范围和可能被认出的风险，另行询问并提供拒绝选项。即使同意，也应少披露能识别身份的细节。",
-    quiz: ["参与者知道用途，却被告知拒绝录音就扣掉与研究无关的课程分数。最直接的问题是什么？", "拒绝会遭受惩罚，自愿性受损", "录音设备的性能太低", "说明写得够长就能消除问题", "知道用途不等于能够自由拒绝。惩罚带来压力，换设备或继续增加文字都不能消除这项威胁。"],
+    quiz: ["学生能复述访谈用途，也知道谁能听录音。教师却说拒绝录音就扣一门无关课程的分数。这最直接损害了知情同意的哪项条件？", "参与者能否自由决定是否接受录音", "参与者能否弄懂访谈收集资料的目的", "参与者能否说清哪些人可以接触录音", "能复述用途、知道谁可以听，说明相关信息已有交代。拒绝却要付出不相关的成绩代价，直接影响选择的自愿性。再解释用途或查阅范围也消除不了扣分压力。"],
     refs: [
       ["philosophy-sep", "Informed Consent · 4.2 Comprehension problems", "https://plato.stanford.edu/entries/informed-consent/#ComPro"],
       ["philosophy-sep", "Informed Consent · 5. Voluntary consent", "https://plato.stanford.edu/entries/informed-consent/#VolCon"],
@@ -158,7 +158,7 @@ export const ethics: Lesson[] = [
     hook: "一块没人参观的湿地还值得保护吗？",
     body: "工具价值看它能为其他目标做什么。内在价值主张某种存在或状态本身就值得重视。把一个理由中的受益者和受益方式写出来，再试着撤去这些用途，观察原理由是否仍成立。两类理由可以共同支持一个决定。",
     example: "湿地调蓄洪水，对下游居民有工具价值。即便没有游客，仍可主张物种及其生境本身值得尊重。这是额外的伦理理由，需要明确说明，不能从游客数直接读出。",
-    quiz: ["哪句话明确主张老林有内在价值？", "即使不带来可利用的收益，这片生命群落本身也值得珍惜", "树荫能降低步道温度", "景区门票能增加就业机会", "“群落本身值得珍惜”在撤去外部收益后仍肯定其价值。降温和就业都是有力理由，但它们依赖老林对其他目标的作用。"],
+    quiz: ["三位同学都支持保护一片老林。哪句话明确主张老林有内在价值？", "哪怕没有外部收益，林中生命群落也值得珍惜", "哪怕游客很少，树荫也能给经过的人带来凉意", "哪怕门票很便宜，游客也能给附近居民带来工作", "撤去外部收益后仍把群落本身当作理由，是在主张内在价值。树荫要靠降温给行人带来好处，就业则依赖旅游活动。三人支持同一个决定，用的价值理由却不同。"],
     refs: [
       ["philosophy-sep", "Environmental Ethics · 1. Introduction: The Challenge of Environmental Ethics", "https://plato.stanford.edu/entries/ethics-environmental/#IntChaEnvEth"],
       ["philosophy-open", "10.2 Environmental Ethics", "https://openstax.org/books/introduction-philosophy/pages/10-2-environmental-ethics"],
@@ -176,7 +176,7 @@ export const ethics: Lesson[] = [
     hook: "奖学金系统偏爱晚上在线时间长的人，照料家人的申请者怎样证明自己同样努力？",
     body: "审查自动决策，先区分真正目标和用来替代它的可测指标。再问指标会系统性地遗漏谁，个人能否知道理由、补充材料、得到人工复核。公开计算方式有助于解释，公平还要另行论证。",
     example: "目标是投入程度，系统却只计夜间登录。离线练习和白天学习都被漏掉。试着让评审暂时不知道自己的作息位置，再决定是否接纳作品、反馈记录等替代证据，并安排申诉渠道。",
-    quiz: ["社区用手机打卡次数给志愿者排名。哪项调整同时回应指标偏差和纠错机会？", "接纳线下服务记录，告知排名依据并允许申请复查", "只把打卡次数按两倍计算", "公布计算公式后拒绝受理任何异议", "替代记录能补回未打卡的服务，复查能纠正个案。翻倍保留原有遗漏，公式透明也不能替人改正错误。"],
+    quiz: ["社区用手机打卡次数给志愿者排名。哪项调整同时回应指标偏差和纠错机会？", "接纳线下服务记录，告知排名依据并允许申请复查", "增加打卡时段，让志愿者自行对照公开计分公式", "按原有打卡次数排名，允许复查手机上已登记的次数", "替代记录能补回未打卡的服务，告知与复查让当事人有纠错机会。延长打卡时段不补录线下工作，只核手机次数也会继续漏掉线下服务。"],
     refs: [
       ["philosophy-sep", "Ethics of Artificial Intelligence and Robotics · 2.4 Good Decisions: Fairness & Bias", "https://plato.stanford.edu/entries/ethics-ai/#GooDecFaiBia"],
       ["philosophy-sep", "Ethics of Artificial Intelligence and Robotics · 2.3 Epistemic Issues: Opacity & Explainability", "https://plato.stanford.edu/entries/ethics-ai/#EpiIssOpaExp"],
@@ -195,7 +195,7 @@ export const ethics: Lesson[] = [
     hook: "“我不喜欢这张海报”和“这张海报的构图失衡”，要给出同样的理由吗？",
     body: "个人喜好报告自己的感受。可供讨论的审美判断还要把可感知的特征和体验连接起来。指出位置、色调或节奏，解释它怎样引导注意，再邀请别人提出另一种看法。理由可检验，感受仍可有分歧。",
     example: "海报右上角集中三处亮色，左下留有大片空白。有人觉得视线被拉走，有人恰好读出等待感。遮住一处亮色比较视线变化，能让双方说明各自怎样理解留白。",
-    quiz: ["哪条评论给出了别人可以回到作品中核对的审美理由？", "末段句子突然变短，读起来有急促的追赶感", "大家都说结尾精彩", "作者很有名，所以这篇一定美", "句长变化可以定位，追赶感解释了这种变化的审美作用。声望和赞同人数都没有指出作品怎样产生效果。"],
+    quiz: ["哪条评论给出了别人可以回到作品中核对的审美理由？", "末段句子突然变短，读起来有急促的追赶感", "读者评分很高，说明结尾获得了许多人的喜爱", "作者多次获得写作奖，这篇结尾也值得欣赏", "句长变化可以定位，追赶感解释了这种变化的审美作用。声望和赞同人数都没有指出作品怎样产生效果。"],
     refs: [
       ["philosophy-aesthetic", "5. What Makes an Artwork Beautiful?", "https://press.rebus.community/intro-to-phil-aesthetics/chapter/what-makes-an-artwork-beautiful/"],
       ["philosophy-open", "8.5 Aesthetics", "https://openstax.org/books/introduction-philosophy/pages/8-5-aesthetics"],
@@ -212,8 +212,8 @@ export const ethics: Lesson[] = [
     minutes: 8,
     hook: "朋友交来的展品说明有重要事实错误，开展前只剩半小时，既要守信又要顾及关系，能怎样处理？",
     body: "把已经知道的事实和未确认的风险分开，至少提出两个能做的方案。分别检查后果、对人的尊重和具体照料责任。最后写明优先理由、仍由谁承担代价，以及出现何种新事实会让自己改选。",
-    example: "直接展出可能误导观众，撤掉全部展品又会抹去其他人的劳动。先私下告知朋友，核对出错处，暂时遮住有疑问的文字并标待核。若错误牵涉整个展品，再转为延期说明并分担重做。",
-    quiz: ["组员因照料家人没能完成海报，活动明早开始。哪条建议最完整地处理当前冲突？", "先问本人意愿，协商重分任务并保留真实署名，若无人接手就缩减展板", "取消其全部署名，让别人无条件接手", "为了照顾感受，直接把未完成的内容标为已完成", "协商、真实署名和备用方案兼顾当事人、观众与接手者。全盘取消忽略已有贡献，虚报完成又会误导他人。"],
+    example: "设朋友做了一件展品，说明牌上有一处数字可能错了，其余文字已核对。直接展出可能误导观众，撤掉展品又会抹去其他人的劳动。可先私下告知朋友，核对原表，暂时遮住有疑问的数字并标待核。若它支撑着整件展品的结论，就改为延期展示并分担重做。",
+    quiz: ["组员因照顾家人没能完成海报的最后一栏，其他部分已经交付。活动明早开始。要兼顾真实署名、接手者的负担和明早能展出，哪项安排较完整？", "问清剩余工作，协商谁能接手，按贡献署名，无人接手就缩减展板", "保留已交部分的署名，按原值班表给当晚同学追加任务，照原版展出", "询问谁能接手并准备精简版，最终只给负责最后一栏的人署名", "先查还缺什么、谁有余力，再据实署名。若没人能接手，缩减展板仍可展示已完成的工作。值班不等于有余力加班，只给最后接手者署名又会漏掉原有贡献。"],
     refs: [
       ["philosophy-open", "9.1 Requirements of a Normative Moral Theory", "https://openstax.org/books/introduction-philosophy/pages/9-1-requirements-of-a-normative-moral-theory"],
       ["philosophy-ethics", "5. Utilitarianism", "https://press.rebus.community/intro-to-phil-ethics/chapter/utilitarianism/"],

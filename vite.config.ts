@@ -10,6 +10,7 @@ export default defineConfig(async ({command})=>{
   const courses=release?packageSchool(
     (await tsImport('./content/school.ts',import.meta.url)).content,
     (await tsImport('./content/solutions.ts',import.meta.url)).solutions,
+    (await tsImport('./content/coaching.ts',import.meta.url)).guides,
   ):null
   return {
   base: './',

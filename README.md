@@ -1,8 +1,8 @@
 # 超省学习通
 
-[打开在线学校](https://austinsuun.github.io/learning-atlas/) · [小学数学科技树](https://austinsuun.github.io/learning-atlas/#/map/math?tab=graph&stage=小学) · [动手课](https://austinsuun.github.io/learning-atlas/#/labs) · [本科专业目录](https://austinsuun.github.io/learning-atlas/#/campus/university) · [设计方案](docs/design.md)
+[打开在线学校](https://austinsuun.github.io/learning-atlas/) · [小学数学科技树](https://austinsuun.github.io/learning-atlas/#/map/math?tab=graph&stage=小学) · [动手课](https://austinsuun.github.io/learning-atlas/#/labs) · [家长陪学](https://austinsuun.github.io/learning-atlas/#/me/family) · [本科专业目录](https://austinsuun.github.io/learning-atlas/#/campus/university) · [设计方案](docs/design.md)
 
-从「我想做成什么」倒推「我还需要学什么」。在科技树里选中知识点，沿着前置关系补基础。已经会的部分可以跳过。每一步都有原创讲解、例子、换情境的自测和解析。
+从「我想做成什么」倒推「我还需要学什么」。在科技树里选中知识点，沿着前置关系补基础。已经会的部分可以跳过。每一步都有原创讲解、例子、基础题和换情境练习。遇到困难，可以先拿一条提示，再回到最需要补的那一步。
 
 ![全宽科技树中高亮凑十法的前置知识与后续分支](docs/images/math-tree.png)
 
@@ -12,10 +12,13 @@
 
 | 我想学会 | 可以先试什么 |
 | --- | --- |
+| [帮红圆找朋友](https://austinsuun.github.io/learning-atlas/#/learn/math-classify?for=cs-generate) | 先按颜色住进小屋，再改按形状。看看同一张图形卡为什么能换一组朋友。 |
 | [用凑十法做进位加法](https://austinsuun.github.io/learning-atlas/#/learn/math-carry) | 移动两颗珠子，把 8 凑到 10，看看总数为什么不变。 |
+| [用网格估计草地覆盖率](https://austinsuun.github.io/learning-atlas/#/learn/biology-patch?lab=1) | 换一张更密的网格，比较 12/16 和 27/36。用手点过的格子解释总点数为什么也要算。 |
 | [接通电路，让灯泡亮起来](https://austinsuun.github.io/learning-atlas/#/learn/physics-loop?lab=1) | 先合上一个开关，再合上另一个，沿着图看电流能不能绕回电池。 |
 | [算清开店卖多少杯才回本](https://austinsuun.github.io/learning-atlas/#/plan/economics-breakeven) | 调整售价和单位成本，比较不同情形下的保本销量。 |
 | [弄懂大模型怎样生成文字](https://austinsuun.github.io/learning-atlas/#/plan/cs-generate) | 观察词元的抽样过程，换一个前文，再看下一步的候选。 |
+| [挪一挪向量，观察行列式](https://austinsuun.github.io/learning-atlas/#/learn/math-determinant?lab=1) | 比较平行四边形的底和高，再交换两个向量，解释面积大小和正负号。 |
 | [判断一段史料是否可信](https://austinsuun.github.io/learning-atlas/#/plan/history-check) | 判断两条记录是否互相独立，写清证据能支持的结论。 |
 | [体验人工智能专业](https://austinsuun.github.io/learning-atlas/#/campus/university?major=080717T) | 从数据中选出分类规则，再用未参与选择的样本检查效果。 |
 
@@ -27,6 +30,20 @@
 
 ![课堂里的凑十法可操作练习](docs/images/carry.png)
 
+## 答错以后怎么继续
+
+- 每道题都能先看一条提示。两个干扰项对应两种不同的纠偏。选错后可以重试、展开完整解法，或跳到缺的前置知识。基础题和换情境题分别记录，答错换题保留已通过的基础题。
+- 可以先说、先写、在点阵纸上画一画，也能在适合的题目里自己填数。只自动核对选项或数字。自由书写和画板用于思考，离开后不保存。部分课文和题目可以用设备上的普通话语音朗读。
+- 在[我的学习](https://austinsuun.github.io/learning-atlas/#/me)打开[待复习练习](https://austinsuun.github.io/learning-atlas/#/me/practice?mode=review)或[温习已会](https://austinsuun.github.io/learning-atlas/#/me/practice?mode=learnt)。一轮最多五题，跳过不改变之前的结果。
+
+## 家长怎样帮上忙
+
+在课堂旁边或手机上的「家长陪学」里，找一句能直接问孩子的话，再展开「听听孩子怎么说」看具体线索。比如孩子会算 7 减 2，可以画七条鱼，遮住几条，只露出两条，让孩子说说怎样才能知道手底下有几条。
+
+[家长陪学](https://austinsuun.github.io/learning-atlas/#/me/family)区分打开课程、自己标记已会、答对、看提示和重试。也可以在这里练习如何接话，或手动记下一个有意思的发现。大学课堂提供同伴讨论问题。图中为测试用的示例记录。
+
+![先倾听再提问的家长陪学页](docs/images/family.png)
+
 ## 目前能学什么
 
 | 范围 | 内容 |
@@ -34,14 +51,16 @@
 | 知识地图 | 32 门学科，2,876 节短课，4,201 条直接先修关系，274 个学科发展节点 |
 | 学段 | 幼儿园 97 节、小学 492 节、初中 695 节、高中 732 节、大学 860 节 |
 | 学科目标 | 910 个，所有在架短课均至少接入一个学科目标 |
-| 动手课 | 75 节，覆盖全部 32 门学科。可按学段、学科和关键词筛选，多节课会从不同角度使用同一种练习 |
+| 随堂练习 | 每课两道，共 5,752 道。其中 925 道支持直接填数，包括能识别等值分数和精确小数的[通分与分数加减](https://austinsuun.github.io/learning-atlas/#/learn/math-fraction-sum) |
+| 动手课 | 446 节，覆盖全部 32 门学科。幼儿园 97 节、小学 167 节、初中 68 节、高中 60 节、大学 54 节 |
+| 低龄动手课 | 全部学前课程和建议从一、二年级起步的课程都能直接操作。可按年级和年龄选课，例如[一年级数学](https://austinsuun.github.io/learning-atlas/#/labs/math?stage=小学&grade=1) |
 | 本科入门 | 依据教育部 2026 年目录，覆盖 13 个门类、92 个专业类和 883 个专业。每个专业有独立任务，另有 93 组共同入门问题 |
 | 目标挑战 | 910 个学科目标与 883 个专业任务，共 1,793 份可展开的参考解法或作品示例 |
 | 示例 | 小学数学 104 个知识点，160 条小学内部先修，37 处分叉、52 处汇合 |
 
 建议年级按六三学制和六周岁入学估算，九年级及以下显示大致年龄。可以从任何阶段试学。学前活动由成人陪伴。专业任务带你试做一项基本工作，真实学位课程、实习与资格要求请查各校培养方案。没有开设完整语言课的专业也可从给定材料尝试比对、编校等基础工作。
 
-本站在浏览器里计算路径，无需账号。进度、错题、收藏和主动保存的挑战草稿保存在当前浏览器的本地存储。更换设备或清除数据前，可以在「我的学习」里导出 JSON。导入前会提示确认替换。备份包含已保存的草稿，请自行妥善保管。分享路径不会附带个人进度或草稿。站内没有自动发送 AI 提问的接口。
+本站在浏览器里计算路径，无需账号。进度、每题最近一次结果、收藏和主动保存的挑战草稿、陪学小记保存在当前浏览器里。共用浏览器的人能看到同一份记录。更换设备或清除数据前，可以在「我的学习」里导出 JSON。导入前会提示确认替换。备份包含草稿和小记，请自行妥善保管。分享路径不会附带个人记录。站内没有自动发送 AI 提问的接口。
 
 ## 资料和校验
 
@@ -52,7 +71,7 @@
 
 ## 本地开发
 
-使用 Node.js 22.18 以上版本及 npm。目录检查另需 Python 3.11 以上版本。开发时直接加载课程源文件，生产构建将正文、自测、引用以及挑战与解法按学科分包，搜索正文延迟到打开搜索框时加载。互动练习按模块加载。
+使用 Node.js 22.18 以上版本及 npm。目录检查另需 Python 3.11 以上版本。开发时直接加载课程源文件，生产构建将正文、两轮练习、陪学引导、引用以及挑战与解法按学科分包，搜索正文延迟到打开搜索框时加载。互动练习按模块加载。
 
 ```sh
 npm ci
@@ -65,18 +84,19 @@ python tools/catalog/check.py
 npx playwright install chromium
 npm run test:e2e
 npm run check:pages
+npm run check:practice
 ```
 
-构建包含类型检查、课程内容校验、路径剪枝测试、公式解析、图布局检查和题目乱序筛查。端到端测试使用已构建的 dist，覆盖桌面和手机的年级搜索、科技树首屏视野、滚轮与双指缩放、折叠和全屏后的位置恢复、跳过已会、挑战草稿、学习记录导出与恢复。还会逐节打开动手课，实际加载组件并验证重置和窄屏布局。`npm run check:pages` 会启动临时本地预览，逐科检查三种宽度下的卡片，再以 320 像素的视口逐一打开短课与目标挑战。安装系统 Edge 的 Windows 机器可直接使用 Edge。设置环境变量 `ATLAS_URL` 可以测试已部署的网站，网址保留末尾斜杠。
+构建包含类型检查、课程内容校验、路径剪枝测试、公式解析、图布局检查和题目乱序筛查。端到端测试使用已构建的 dist，覆盖桌面和手机的年级搜索、科技树首屏视野、滚轮与双指缩放、折叠和全屏后的位置恢复、跳过已会、挑战草稿、学习记录导出与恢复。还会逐节打开动手课，实际加载组件并验证重置和窄屏布局。`npm run check:pages` 会启动临时本地预览，逐科检查三种宽度下的卡片，再以 320 像素的视口逐一打开短课与目标挑战。`npm run check:practice` 逐课打开两轮练习，依次尝试两种错法和正确解法，按题目原文比对每段反馈。两个检查都只操作临时浏览器。安装系统 Edge 的 Windows 机器可直接使用 Edge。设置环境变量 `ATLAS_URL` 可以测试已部署的网站，网址保留末尾斜杠。
 
 ## 扩充课程
 
 1. 阅读[产品方案](docs/design.md)和[数据类型](src/model.ts)。先写学习者最后能独立完成的动作，再挑出缺一不可的前置。跨学科引用同一 ID。
-2. 在 `content/<学科>/` 里写课程、出处、目标和脉络。自测数组依次为题干、正确项、两个干扰项与解析。前台会打乱选项，题干和解析都要能独立读懂。
+2. 在 `content/<学科>/` 里写课程、出处、目标和脉络。自测数组依次为题干、正确项、两个干扰项与解析。前台会打乱选项，题干和解析都要能独立读懂。按照[随堂练习与陪学引导格式](content/coaching/README.md)补齐换题、纠偏和陪学问题。
 3. 在[学科入口](content/index.ts)合并课程包。专业任务用[原目录代码](content/majors/types.ts)关联，终点只填知识点 ID。发布前用 [graph.ts](src/graph.ts) 和测试检查路径，避免多余前置和重名 ID。
 4. 把目标的参考解法写在 [content/solutions](content/solutions/) 中，用同一目标 ID。写清计算依据、单位和必要假设。开放题给出一件可以比照的作品，并说明判断标准。构建会检查目标与解答一一对应。
 5. 在 [src/labels](src/labels/) 为长课名写短标题，保证同科唯一。卡片之外保留原题，两种题名都能搜索。
-6. 互动模型放在 `src/labs/`，导出以知识点 ID 为键的 `activities`，在 [labIndex.ts](src/labIndex.ts) 登记模块名和动作。触摸、键盘、窄屏、数值边界和重置都需要实测。
+6. 互动模型放在 `src/labs/`，导出以知识点 ID 为键的 `activities`，在 [catalogue](src/labs/catalogue/) 为每课写一个动作标题，并把同名模块接入 [workshops.ts](src/labs/workshops.ts)。触摸、键盘、窄屏、数值边界和重置都需要实测。
 
 ## 发布
 

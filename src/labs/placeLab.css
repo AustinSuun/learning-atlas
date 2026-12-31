@@ -1,0 +1,110 @@
+.plx-lab {
+  --plx-ink:#213d5b;
+  --plx-blue:#254fbc;
+  --plx-green:#086f63;
+  --plx-amber:#95490a;
+  --plx-line:#c4d5ea;
+  margin-top:12px;
+  container-type:inline-size;
+  font-variant-numeric:tabular-nums;
+  line-height:1.6;
+  color:var(--plx-ink);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.plx-lab .plx-heading {font-size:17px;line-height:1.4;display:block;color:#193c72}
+.plx-lab .plx-intro {margin:5px 0 12px;color:#3d566e}
+.plx-lab .plx-small {font-size:13px;color:#465d78;display:block;line-height:1.55}
+.plx-lab .plx-graphic {display:block;margin:10px auto;width:min(100%,480px);height:auto;
+  background:white;border-radius:14px;box-shadow:0 1px 5px #2642730c,inset 0 0 0 1px #d5e3f3}
+.plx-graphic text {font-family:inherit}
+.plx-lab .plx-row {display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-block:8px}
+.plx-lab button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+  min-width:44px;padding:7px 11px;font-size:14px;font-weight:550;line-height:1.35;
+  color:#2d4d7c;background:white;border:1px solid var(--plx-line);border-radius:10px;
+}
+.plx-lab button:not(:disabled):hover {border-color:#4976c0;background:#e4f1ff}
+.plx-lab button[aria-pressed=true] {background:var(--plx-blue);border-color:var(--plx-blue);color:white}
+.plx-lab button[aria-pressed=true]:hover {background:#183f98}
+.plx-lab :is(button,input,select):focus-visible {outline:3px solid #315fcf;outline-offset:2px;z-index:1}
+.plx-choice {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.plx-choice button {flex:1 1 auto}
+.plx-control {display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:0 10px;align-items:center;
+  font-size:14px;font-weight:550;margin-top:10px;color:#354f6e}
+.plx-control b {justify-self:end;text-align:right;color:var(--plx-blue)}
+.plx-control input {grid-column:1/-1;accent-color:var(--plx-blue);background:transparent;cursor:pointer;width:100%;min-width:0;height:44px;margin:0}
+.plx-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.plx-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+.plx-stat {background:#e9f1ff;border-radius:11px;padding:9px 12px;font-size:14px;color:#2d4f8b;line-height:1.5}
+.plx-stat:nth-child(2) {background:#fff1d9;color:#874715}
+.plx-stat b {display:block;font-size:18px;line-height:1.5}
+.plx-status {display:block;margin:11px 0 7px;background:#e4f6f0;color:#135f4b;
+  border-left:4px solid #289878;padding:10px 13px;border-radius:5px 11px 11px 5px;font-size:15px}
+.plx-status b {font-weight:700}
+.plx-math {background:#fff;border:1px solid #d5e2f1;padding:9px 12px;border-radius:11px;margin:9px 0;font-size:14px}
+.plx-math>div+div {margin-top:5px}
+.plx-lab .plx-map {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:min(100%,345px);margin:10px auto}
+.plx-map button.plx-cell {position:relative;padding:3px 0;border-radius:8px;min-height:50px;gap:4px;
+  font-size:16px;background:#f3eee3;border-color:#d5c7ab;color:#6f5835}
+.plx-map button.plx-cell[data-area=true] {color:#1c4d7e;background:#e0effe;border-color:#95bde1}
+.plx-map button.plx-cell[data-route=true] {background:#ffdf91;color:#794509;border-color:#d99623}
+.plx-map button.plx-cell[aria-pressed=true] {box-shadow:inset 0 0 0 2px #ab530a;background:#ffcb62;color:#613409}
+.plx-cell>span {font-weight:750;font-size:18px}
+.plx-map :is(.plx-watershed-v,.plx-watershed-h) {position:absolute;pointer-events:none}
+.plx-map .plx-watershed-v {right:0;top:0;bottom:0;border-right:2px dashed #364e75}
+.plx-map .plx-watershed-h {left:0;right:0;bottom:0;border-bottom:2px dashed #364e75}
+.plx-cell .plx-flag {font-size:13px;line-height:1}
+.plx-map .plx-saddle {position:absolute;top:0;right:1px;width:9px;height:9px;background:#a84e1c;clip-path:polygon(0 0,100% 0,100% 100%)}
+.plx-lab .plx-cell:hover:not(:disabled) {border-color:#224f85;box-shadow:inset 0 0 0 1px #224f85}
+.plx-route {text-align:center;font-weight:600;color:#85460b;line-height:1.5;margin-block:7px}
+.plx-lab .plx-legend {display:flex;gap:6px 13px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px}
+.plx-lab .plx-hot {color:#ac4624}
+.plx-lab .plx-cold {color:#214baf}
+.plx-lab .plx-sea {color:#086f63}
+.plx-lab .plx-grid {table-layout:fixed;border-collapse:separate;border-spacing:0;margin:10px 0;
+  width:100%;background:#fff;border:1px solid #d4dfef;border-radius:11px;color:var(--plx-ink);line-height:1.4;font-size:14px}
+.plx-grid th,.plx-grid td {padding:7px 4px;text-align:center;font-weight:500}
+.plx-grid th {font-weight:650}
+.plx-grid thead th {background:#eaf1fb}
+.plx-grid tr:first-child th:first-child {border-top-left-radius:10px}
+.plx-grid thead th:last-child {border-top-right-radius:10px}
+.plx-grid :is(td,th)+:is(td,th) {border-left:1px solid #dee7f5}
+.plx-grid tbody tr>* {border-top:1px solid #dee7f5}
+.plx-grid .plx-kept {background:#e6f6ef;color:#11614c}
+.plx-grid .plx-gone {background:repeating-linear-gradient(135deg,#f8f7f7,#f8f7f7 6px,#eceef2 6px,#eceef2 8px);color:#56667d}
+.plx-grid .plx-dots {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:min(100%,108px);margin:4px auto 0}
+.plx-dots i {aspect-ratio:1;display:block;border-radius:50%;background:#278c76}
+.plx-gone .plx-dots i {background:transparent;border:1px dashed #708096}
+.plx-grid .plx-slot {font-size:13px;padding-inline:1px;width:100%}
+@container (max-width:420px) {
+  .plx-lab .plx-heading {font-size:16px}
+  .plx-lab :is(.plx-intro,.plx-status) {font-size:14px}
+  .plx-lab .plx-pair {grid-template-columns:1fr;gap:0}
+  .plx-stat {padding:7px 8px;font-size:13px}
+  .plx-stat b {font-size:16px}
+  .plx-lab button {padding:6px 8px}
+  .plx-lab .plx-grid {font-size:13px}
+  .plx-lab .plx-map {gap:3px}
+}
+@container (max-width:284px) {
+  .plx-lab .plx-heading {font-size:15px}
+  .plx-lab .plx-stats {gap:4px}
+  .plx-stat {font-size:13px;padding:6px}
+  .plx-stat b {font-size:14px}
+  .plx-lab .plx-route {font-size:14px}
+  .plx-lab .plx-cell {flex-direction:column;line-height:1;gap:1px;font-size:14px}
+  .plx-lab .plx-flag {font-size:12px}
+  .plx-lab .plx-grid {font-size:12.5px}
+  .plx-books thead th:first-child {width:33px}
+  .plx-books tbody tr:last-child td {padding-inline:0}
+  .plx-books button.plx-slot {padding-inline:0;min-width:0;width:100%;border-radius:7px}
+  .plx-grid th,.plx-grid td {padding-inline:2px}
+  .plx-lab button {font-size:13px}
+  .plx-lab :is(.plx-status,.plx-math) {padding:8px 9px}
+  .plx-lab .plx-legend {font-size:12px}
+  .plx-lab .plx-control {gap:0 5px;font-size:13px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .plx-lab * {transition:none!important;animation:none!important}
+}

@@ -25,3 +25,24 @@
 .lab-card:is(:hover,:focus-within) .cover-rays{opacity:1;transition-delay:.27s}
 @media(min-width:641px) and (max-width:1049px){.lab-card:nth-child(3) .lab-cover{display:none}}
 @media(max-width:640px){.lab-cover{height:109px;margin:-16px -17px 0}}
+.directory .filters{flex-wrap:wrap;gap:10px}
+.directory .filters .lab-grade{min-width:165px}
+.directory .count-labs{font-size:14px;white-space:nowrap}
+.directory .filters .plain-link{font-size:14px;min-height:42px}
+@media(max-width:1060px){
+ .directory .filters .mini-search{flex:1;min-width:220px}
+ .directory .filters .mini-search input{width:100%;min-width:0}
+}
+@media(max-width:830px){
+ .directory .filters .mini-search{flex-basis:100%}
+ .directory .filters select{min-width:0;flex:1}
+ .directory .filters .count-labs{margin-left:0}
+ .directory .filters .plain-link{margin-left:auto}
+}
+@media(max-width:580px){
+ .directory .filters{gap:8px}
+ .directory .filters select{min-width:0;flex:1 0 44%;max-width:none;font-size:14px}
+ .directory .filters .lab-grade{flex:1 0 100%;max-width:100%}
+ .directory .filters .count-labs{font-size:13px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){.lab-cover *{transition:none!important}}

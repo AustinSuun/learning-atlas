@@ -15,6 +15,8 @@ let browser
 
 async function auditReader(entries){
   const issues=[]
+  const nextFrame=()=>new Promise(resolve=>setTimeout(resolve,0))
+  const overflow=()=>document.documentElement.scrollWidth-innerWidth
   for(const {page,id,title} of entries){
     location.hash='#/'+page+'/'+id
     const start=performance.now()
@@ -37,10 +39,23 @@ async function auditReader(entries){
       const details=document.querySelector('.lesson .sources')
       if(details)details.open=true
       if(element.querySelectorAll('.choices button').length!==3||document.querySelectorAll('.sources a').length<2)issues.push([id,'自测或引用缺失'])
+      if(element.querySelectorAll('.rounds button').length!==2||!document.querySelector('.family-toggle'))issues.push([id,'练习或陪学入口缺失'])
+      element.querySelector('.thinking button')?.click()
+      await nextFrame()
+      if(!element.querySelector('.cue')?.textContent.trim())issues.push([id,'基础提示缺失'])
+      if(overflow()>1)issues.push([id,'基础自测溢出 '+overflow()+' px'])
+      if(document.querySelector('.katex-error'))issues.push([id,'基础自测公式'])
+      const first=element.querySelector('.question')?.textContent
+      element.querySelector('.rounds button:last-child')?.click()
+      await nextFrame()
+      if(element.dataset.round!=='transfer'||element.querySelector('.question')?.textContent===first||
+        element.querySelectorAll('.choices button').length!==3)issues.push([id,'未能切换练习'])
+      element.querySelector('.thinking button')?.click()
+      await nextFrame()
+      if(!element.querySelector('.cue')?.textContent.trim())issues.push([id,'换题提示缺失'])
     }
     if(document.querySelector('.katex-error'))issues.push([id,'公式'])
-    const overflow=document.documentElement.scrollWidth-innerWidth
-    if(overflow>1)issues.push([id,'页面溢出 '+overflow+' px'])
+    if(overflow()>1)issues.push([id,'页面溢出 '+overflow()+' px'])
   }
   return issues
 }

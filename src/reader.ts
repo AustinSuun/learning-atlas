@@ -6,7 +6,8 @@ export {content}
 const topics=new Map(content.lessons.map(l=>[l.id,l]))
 const sources=Object.fromEntries(content.books.map(b=>[b.id,b]))
 export async function readLesson(point:Point):Promise<Reading>{
-  return {...topics.get(point.id)!,sources}
+  const {guides}=await import('../content/coaching')
+  return {...topics.get(point.id)!,guide:guides[point.id],sources}
 }
 export async function readText():Promise<Record<string,string>>{
   return Object.fromEntries([...content.lessons.map(l=>[l.id,l.body+l.example]),...content.goals.map(g=>[g.id,g.task])])

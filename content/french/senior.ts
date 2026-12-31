@@ -11,7 +11,7 @@ export const senior: Lesson[] = [
     minutes: 3,
     hook: "第一次见老师和同时见两位朋友，为什么都能用 vous？",
     body: "对一个熟悉的同伴常用 tu（你）。对一位初次见面的成年人，礼貌招呼常用 vous（您）。同时对多个人说话也用 vous（你们）。先数人数，再考虑关系。",
-    example: "向第一次见面的老师问好，可以说 Bonjour, Madame. Comment allez-vous ? 跟一位熟悉的同学可以说 Salut ! Ça va ? 同时问两位同学时又能用 vous。",
+    example: "早晨遇见一位刚认识的女老师，说 Bonjour, Madame. Comment allez-vous ? 这里 vous 礼貌地称呼她一个人。午后问一位好朋友，可以说 Comment vas-tu ? 若两位好朋友一起过来，再问 Comment allez-vous ? 这次 vous 包括面前两人。",
     quiz: ["你要同时问两位关系亲近的朋友是不是准备好了。用哪个主语代表两人？", "vous", "tu", "je", "两位听者已经是复数，所以选 vous。tu 即使很亲近也只指一人。je 指说话的“我”。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 姓名、称谓和日常礼仪"],
@@ -30,7 +30,7 @@ export const senior: Lesson[] = [
     needs: ["french-hello"],
     minutes: 3,
     hook: "对方问 Comment vous appelez-vous ? 该报姓名还是说自己很好？",
-    body: "见面时听到 appelez-vous，结合 Comment 判断对方在问怎么称呼。回答时用 Je m’appelle 加名字。把 m’ 和 appelle 连着写，撇号标出前面省去的元音。",
+    body: "Comment vous appelez-vous ? 是礼貌地问“您叫什么名字”。轮到自己回答，先说 Je m’appelle，再接自己的名字。m’ 来自 me，紧挨以元音开头的 appelle，写下撇号后两个部分连写。",
     example: "登记员问 Comment vous appelez-vous ? 你扮演学生 Lin，就答 Je m’appelle Lin. 同龄朋友若问 Comment tu t’appelles ? 你仍然用同一句介绍自己。",
     quiz: ["在会话练习中你叫 Mei，对方叫 Paul。要报自己的名字，哪句最合适？", "Je m’appelle Mei.", "Je m’appelle Paul.", "Ça va bien, merci.", "Je m’appelle 后接说话人的名字 Mei。改成 Paul 就把对方姓名说成自己的，Ça va bien 回答的是近况。"],
     refs: [
@@ -50,7 +50,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "Je suis ici. 换成“我们在这里”，suis 还可以留着吗？",
     body: "être 常用来连接人和身份、状态或位置。先把代词与形式配成小组，je suis、tu es、il 或 elle est、nous sommes、vous êtes、ils 或 elles sont。ici 表示这里。",
-    example: "先指自己说 Je suis ici. 再和身边的人一起说 Nous sommes ici. 若指另一位女生，就换成 Elle est ici. ici 不动，前面两部分一起变化。",
+    example: "先指自己说 Je suis ici. 再和伙伴一起说 Nous sommes ici.（我们在这里。）转身向老师介绍一位女同学，改说 Elle est ici. ici 只交代地点，人数和人称都要看前面的主语和动词。对照 Elle est prête.（她准备好了。）同一个 est 还可以接状态。",
     quiz: ["你要说“两位女同学在这里”，用 Elles 开头。Elles ___ ici.", "sont", "est", "êtes", "Elles 指她们，用 sont。est 配单数 elle，êtes 在这里要配 vous。不能只看 elles 开头也有 elle。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 直陈式现在时"],
@@ -69,7 +69,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "说“我十五岁”，法语会直接用表示“是”的 être 吗？",
     body: "法语用 avoir（有）加数词和 ans（岁）表达年龄。je 加 ai 时省去 e，写成 J’ai。你是 Tu as，他或她是 Il a 或 Elle a，我们是 Nous avons。先配主语再放年龄。",
-    example: "quinze 是十五。J’ai quinze ans. 我十五岁。换成说朋友十六岁，seize 表示十六，写 Elle a seize ans. 年龄旁的动词来自 avoir。",
+    example: "先给“我十五岁”留出“谁、有、多少岁”三个位置。je 遇到 ai 要省去 e，连成 J’ai。加上十五岁 quinze ans，得到 J’ai quinze ans. 若我和双胞胎姐姐一起介绍自己，说 Nous avons quinze ans. 年龄相同，开头随说话的人数变化。",
     quiz: ["dix-huit 表示十八。回答“我十八岁”应该选哪项？", "J’ai dix-huit ans.", "Je suis dix-huit ans.", "J’ai dix-huit heures.", "J’ai 对应年龄需要的 avoir。suis 来自 être，不合这个固定表达。heures 是小时，表示几岁要用 ans。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 直陈式现在时"],
@@ -89,7 +89,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "为什么 je parle 和 tu parles 听起来近，写起来却差一个 s？",
     body: "以 parler（说）为例，先去掉 -er，留下 parl。现在时配 je、tu、il 或 elle 时，词尾依次是 -e、-es、-e。nous、vous、ils 或 elles 依次配 -ons、-ez、-ent。许多词尾不单独出声，写时要先认主语。",
-    example: "Je parle français. 我说法语。换成“我们”，在 parl 后面接 -ons，写 Nous parlons français. 把主语换成 vous，就接 -ez。",
+    example: "把 Je parle français.（我说法语。）改成“我们说法语”，先留下 parl-，再接 nous 对应的 -ons，得到 Nous parlons français. 另写 Tu parles français. 和 Ils parlent français. 这两句中的动词听起来跟 parle 一样，落笔时却要分别写 -es 和 -ent。",
     quiz: ["aimer 是喜欢，按这组规则变位。补全“您喜欢音乐”。Vous ___ la musique.", "aimez", "aimons", "aiment", "去掉 -er 留下 aim，vous 配 -ez。-ons 属于 nous，-ent 配 ils 或 elles。拼写不能只凭耳朵猜。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 直陈式现在时"],
@@ -108,7 +108,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "想确认同学是否学法语，不想把主语和动词来回移动，怎么开口？",
     body: "在陈述句前加 Est-ce que，后面的主语和动词保持原来的顺序。紧跟 il、elle 等元音开头的词时，que 省音写作 qu’。这种问句通常可用 oui 或 non 回答。",
-    example: "Tu parles français. 变成 Est-ce que tu parles français ? 若开头是 Elle parle français. 就写 Est-ce qu’elle parle français ? 两句中的动词都没换人称。",
+    example: "先给 Tu parles français. 加提问的开头，写 Est-ce que tu parles français ? 若原句是 Elle parle français.，que 的 e 会碰到 elle 的开头，省掉后写成 Est-ce qu’elle parle français ? 把提问的部分拿掉，就能还原原来的主语和动词。",
     quiz: ["把 Il aime le sport. 改为带 est-ce que 的问句，哪项拼写正确？", "Est-ce qu’il aime le sport ?", "Est-ce que il aime le sport ?", "Est-ce qu’il aimes le sport ?", "il 以元音开头，que 缩成 qu’。主语仍是 il，所以保留 aime。aimes 是 tu 的写法。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 肯定句、否定句和疑问句"],
@@ -126,7 +126,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "Je parle français. 想说“我不会说法语”，两个否定词各放在哪儿？",
     body: "先练只有一个变位动词的完整书面句。ne 放到动词前，pas 放到动词后。动词以元音或哑音 h 开头时，ne 常省成 n’。口语有时省掉 ne，写作先掌握完整结构。",
-    example: "Je parle français. 圈住 parle，前后加上 ne、pas，得到 Je ne parle pas français. 变成 J’aime lire. 时，否定写 Je n’aime pas lire.",
+    example: "Je parle français. 圈住 parle，前后加 ne 和 pas，写 Je ne parle pas français. 再试 J’aime lire. 第一步找到变位动词 aime。第二步在它前面插入 ne，je 不再直接碰到元音，恢复完整拼法。第三步 ne 紧挨 aime，省成 n’，得到 Je n’aime pas lire.",
     quiz: ["把 Elle aime le café. 改成“她不喜欢咖啡”，哪句符合规范书面语？", "Elle n’aime pas le café.", "Elle ne aime pas le café.", "Elle n’aime le café pas.", "aime 前 ne 需要省音。pas 紧跟变位动词 aime，所以应放在 le café 前面。把 pas 放到最后会把名词也夹进来。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 肯定句、否定句和疑问句"],
@@ -143,7 +143,7 @@ export const senior: Lesson[] = [
     needs: [],
     minutes: 3,
     hook: "一本书和一张桌子都是物品，为什么“一个”会写成两种形式？",
-    body: "法语名词有语法性。初学单数名词时，把表示一个的冠词连着记。阳性用 un，阴性用 une。词尾有时提供提示，不过最可靠的是查词典里的 m 和 f。",
+    body: "法语名词有语法性。词典中 n. 表示名词，m. 表示阳性，f. 表示阴性。给第一次介绍的一件物品配冠词，阳性用 un，阴性用 une。把名词和冠词一起写在卡片上，复习时可以遮住冠词，先试说再核对。",
     example: "un livre 是一本书，livre 在这个义项是阳性。une table 是一张桌子，table 是阴性。两者都以字母 e 结尾，可见只猜末字母不够。",
     quiz: ["词典中表示“地图”的 carte 标为 n. f.。写“一张地图”选哪项？", "une carte", "un carte", "des cartes", "f 表示阴性，单数用 une。un 是阳性单数的形式，des cartes 已经表示复数。"],
     refs: [
@@ -163,8 +163,8 @@ export const senior: Lesson[] = [
     needs: ["french-gender"],
     minutes: 4,
     hook: "une école 里的名词明明是阴性，为什么换定冠词后只能看到 l’？",
-    body: "谈双方都知道的单数事物，阳性通常用 le，阴性通常用 la。名词直接以元音或哑音 h 开头时，两者都会省音成 l’。省音会遮住性别，记单词时仍要保留词典信息。",
-    example: "先说 une école（一所学校）。再次说这所学校，é 开头，写 l’école。un ami（一位男性朋友）换成定冠词也写 l’ami。两词的性别没有变。",
+    body: "双方都知道说的是哪一个时，单数定冠词通常用阳性的 le 或阴性的 la。若后面紧跟的词以元音或哑音 h 开头，两者都省音成 l’。写成 l’ 以后，只看冠词就分不出名词的语法性了。",
+    example: "先介绍 une école（一所学校），再提这所学校，la 碰到 é 要省音，写 l’école。换成 un arbre（一棵树），le 碰到 a 也要省音，写 l’arbre。若要重新配上 un 或 une，仍得回到词典中的语法性。",
     quiz: ["已知 une image 表示一幅图。要说“刚才那幅图”，哪项合适？", "l’image", "la image", "le image", "image 是阴性，通常对应 la，但它以元音 i 开头，所以用 l’image。保留 la 没有省音，le 还选错了性别。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 定冠词、不定冠词和部分冠词"],
@@ -183,7 +183,7 @@ export const senior: Lesson[] = [
     hook: "une carte 改成一些卡片，只在最后加 s 够了吗？",
     body: "先看数量，再看是否特指。un、une 变成泛指复数时，常用 des。已经特指的多件东西用 les。普通名词常添 s，词尾 s 通常不出声，书写时要单独检查。",
     example: "une table 变成 des tables，冠词和名词各改一次。若同伴已知道你说的是哪几张桌子，可以改说 les tables。不要把复数只留在其中一处。",
-    quiz: ["un livre 是一本书。桌上出现了几本还没提过的书，哪组能直接表示“一些书”？", "des livres", "une livres", "des livre", "泛指复数的冠词用 des，名词 livre 加 s。une 仍表示一个阴性名词，des livre 则少写了名词的复数标记。"],
+    quiz: ["un livre 是一本书。桌上出现了几本还没提过的书，哪组能直接表示“一些书”？", "des livres", "les livres", "des livre", "第一次泛泛地说几本书，用 des，livre 也加 s。les livres 通常指双方已经知道的那几本，des livre 则少写了名词的复数标记。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 名词的阴阳性和单复数"],
       ["french-fr-ti", "number", "https://www.laits.utexas.edu/tex/gr/no2.html"],
@@ -201,7 +201,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "vert 表示绿色，写两张绿色卡片时要添几个字母？",
     body: "先选一个按常规变化的颜色词。vert 修饰阴性单数时加 e 成 verte。若名词还是复数，再加 s。颜色词通常放在名词后。orange 等颜色词还有其他规则。",
-    example: "un sac vert，一个绿色的包。换成阴性名词 carte，得到 une carte verte。再改为多张，写 des cartes vertes。先处理性，再处理数。",
+    example: "un carnet vert 是一本绿色的小册子。换成阴性的 feuille（纸张），写 une feuille verte。再把一张改成几张，得到 des feuilles vertes。先比较 vert 和 verte，找出阴性加的 e。再比较 verte 和 vertes，找出复数加的 s。",
     quiz: ["已知 porte（门）是阴性。写“几扇绿色的门”，选哪项？", "des portes vertes", "des portes verts", "des portes verte", "portes 是阴性复数，vert 要兼有 e 和 s。verts 只处理了数，verte 只处理了性。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 形容词的位置和性数配合"],
@@ -219,7 +219,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "说话人一直是同一个人，怎么一下用 mon，一下用 ma？",
     body: "“我的”在阳性单数前用 mon，在普通阴性单数前用 ma，复数前用 mes。直接跟在它后面的阴性单数词以元音或哑音 h 开头时也常用 mon，让发音顺畅。",
-    example: "我的书是 mon livre，我的卡片是 ma carte，我的卡片有几张就说 mes cartes。学校 école 虽是阴性，开头是元音，所以说 mon école。",
+    example: "我的书是 mon livre，我的卡片是 ma carte，几张卡片说 mes cartes。再试 une école（一所学校），école 是阴性，但它以元音开头，说 mon école。若在前面加 nouvelle（新的），紧挨“我的”的音变了，改说 ma nouvelle école。学校这个词仍然是阴性。",
     quiz: ["amie 表示一位女性朋友，开头是元音。哪项表示“我的这位女性朋友”？", "mon amie", "ma amie", "mes amie", "amie 是阴性单数，但直接以元音起头，选 mon。ma amie 让两个元音相撞，mes 则要求复数。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 主有形容词"],
@@ -237,7 +237,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "点一些面包和一些水，为什么不是把“一个”放到每样食物前面？",
     body: "把食物看作没有指定份量的材料，常用部分冠词。阳性单数前用 du，阴性单数前用 de la，元音或哑音 h 开头用 de l’。点一件可数的东西时，仍可用 un 或 une。",
-    example: "le pain 是面包，取一些说 du pain。la soupe 是汤，取一些说 de la soupe。水是 l’eau，开头为元音，取一些说 de l’eau。",
+    example: "早餐时说 Je prends du pain.（我拿些面包。）平时说 le pain，取一些就用 du pain。换成 la soupe，写 de la soupe。换成 l’eau，前面的冠词遇到元音省音，写 de l’eau。若拿的是一个苹果，可以数出完整的一件，就说 une pomme。",
     quiz: ["la confiture 是果酱。想说“我吃一些果酱”，Je mange ___ confiture.", "de la", "du", "de l’", "confiture 是阴性且以辅音开头，所以取 de la。du 是阳性形式，de l’ 需要后面的词能触发省音。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 定冠词、不定冠词和部分冠词"],
@@ -257,7 +257,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "为什么说 de l’eau，换成“一杯水”却写 un verre d’eau？",
     body: "明确说一杯、一瓶、一公斤这类数量，常用“数量短语＋de＋材料名”。在元音或哑音 h 前把 de 省成 d’。这里说的是普通份量，不再把部分冠词整段搬过来。",
-    example: "果汁是 du jus。加上“一杯”un verre，改成 un verre de jus。换成水，eau 开头要省音，写 un verre d’eau。先定份量，再接材料。",
+    example: "果汁按材料说是 du jus。限定一杯后，先写 un verre，再加 de 和饮料名 jus，得到 un verre de jus。换成水，先保留 un verre，发现 eau 以元音开头，就把 de 缩为 d’，写 un verre d’eau。",
     quiz: ["une bouteille 是一瓶，lait 是牛奶。菜单上写“一瓶牛奶”，哪组正确？", "une bouteille de lait", "une bouteille du lait", "une bouteille d’lait", "份量词后用 de 引出普通材料。lait 以辅音 l 开头，无须省音。du lait 本身能表示一些牛奶，在这组数量表达中要换成 de lait。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 定冠词、不定冠词和部分冠词"],
@@ -277,7 +277,7 @@ export const senior: Lesson[] = [
     hook: "菜单选好了，怎么向服务员礼貌说出自己想要的东西？",
     body: "用 Je voudrais（我想要）接餐品或份量，末尾加 s’il vous plaît（劳驾）。voudrais 是 vouloir 的条件式，在这里让请求更委婉。先把想点的内容按数量配好，再把整句说出来。",
     example: "想要一杯水。先拼出 un verre d’eau，再把它放进请求，Je voudrais un verre d’eau, s’il vous plaît. 对方递来水时说 Merci.",
-    quiz: ["你想礼貌点一杯果汁。哪句把饮品和份量都说准？", "Je voudrais un verre de jus, s’il vous plaît.", "Je voudrais de l’eau, s’il vous plaît.", "Je voudrais une bouteille de jus, s’il vous plaît.", "un verre 是一杯，de jus 指果汁。de l’eau 把饮品换成水，une bouteille 又把杯换成瓶。三个请求都礼貌，关键在点单内容。"],
+    quiz: ["你想礼貌点一杯果汁。哪句把饮品和份量都说准？", "Je voudrais un verre de jus, s’il vous plaît.", "Je voudrais un verre d’eau, s’il vous plaît.", "Je voudrais une bouteille de jus, s’il vous plaît.", "un verre 是一杯，de jus 说明果汁。un verre d’eau 把饮品换成了水，une bouteille de jus 把杯换成了瓶。三种请求都礼貌，要分别核对容器和饮料。"],
     refs: [
       ["french-secondary", "法语Ⅲ · 第 21 页 · 条件式现在时"],
       ["french-secondary", "法语Ⅰ · 第 15 页 · 饮食文化和餐桌礼仪"],
@@ -295,8 +295,8 @@ export const senior: Lesson[] = [
     needs: [],
     minutes: 4,
     hook: "海报写 16 h 30，口头约同学去参加，要说上午四点吗？",
-    body: "法语节目单常用二十四小时制。h 前是小时，后面是分钟。介词 à 可以引出约定时刻。读正式时间时按“小时数＋heure 或 heures＋分钟数”读，小时数为一时用单数。",
-    example: "14 h 20 读 quatorze heures vingt。14 减去 12 是 2，所以上午已过，这是下午两点二十。若问 À quelle heure ? 可以回答 À quatorze heures vingt.",
+    body: "法语节目单常用二十四小时制，à 可以引出约定时刻。先看 h 前的小时数，13 到 23 点换到下午或晚上的十二小时制时，小时数减 12。h 后的分钟原样保留。读正式时间，先报几点，再报分钟。",
+    example: "14 h 20 读 quatorze heures vingt。只把 h 前的 14 减去 12，得到下午两点，后面仍是二十分。与 2 h 20（凌晨两点二十分）对照，两次钟面一样，节目单上用来区分时段的正是 h 前的数字。若问 À quelle heure ? 可以答 À quatorze heures vingt.",
     quiz: ["入口写 Ouverture à 18 h 15. 已知 ouverture 指开放。换成十二小时制，什么时候开放？", "下午六点十五分", "上午六点十五分", "下午六点五十分", "18 减去 12 是下午六点。h 后的 15 是十五分，不能把十五分读成五十分。上午六点通常会写作 6 h。"],
     refs: [
       ["french-secondary", "预备级 · 第 11 页 · 常用数词"],
@@ -316,7 +316,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同样表示“在”，为什么写 à la bibliothèque，却写 au musée？",
     body: "先把地点和定冠词配起来。à 遇到 le 要合写成 au，遇到 les 要合写成 aux。à la 和 à l’ 保留两部分。地点是单数还是复数要看法语名称。",
-    example: "图书馆是 la bibliothèque，所以“在图书馆”是 à la bibliothèque。博物馆是 le musée，所以写 au musée。学校是 l’école，写 à l’école。",
+    example: "把“在”写成 à，再接上地点。接 la bibliothèque 时保留 à la bibliothèque（在图书馆）。接 le musée 时，à 和 le 合成 au，得到 au musée（在博物馆）。接 les toilettes 时，à 和 les 合成 aux，写 aux toilettes（在洗手间）。遇 l’école 则写 à l’école（在学校）。",
     quiz: ["les archives 是档案馆。活动地点为“在档案馆”，海报空格应填什么？Rendez-vous ___ archives.", "aux", "au", "à les", "这里的名称带复数定冠词 les，à 与 les 合写 aux。au 合并的是 à 与 le。保留 à les 没有完成缩合。"],
     refs: [
       ["french-secondary", "法语Ⅱ · 第 17 页 · 常用介词"],
@@ -334,7 +334,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "Nous allons visiter le musée. 两个动词里，哪个会跟“我们”一起变？",
     body: "把近期打算做的事保留为动词原形，放在 aller 的现在时后。按主语选 je vais、tu vas、il 或 elle va、nous allons、vous allez、ils 或 elles vont。",
-    example: "visiter 表示参观。我要参观博物馆，写 Je vais visiter le musée. 改成我们要参观，只把 Je vais 换成 Nous allons。visiter 仍是原形。",
+    example: "travailler 表示工作。用两张词卡写出计划，Je vais｜travailler.（我打算工作。）增加一位同伴，改成 Nous allons｜travailler.（我们打算工作。）把这句同 Nous travaillons.（我们工作。）放在一起，找出两句里承担人称变化的动词分别是谁。",
     quiz: ["préparer 表示准备。要说“他们打算准备展览”，补全 Ils ___ l’exposition.", "vont préparer", "va préparer", "vont préparent", "ils 配复数 vont，随后接原形 préparer。va 只配单数第三人称，préparent 又给第二个动词变了位。"],
     refs: [
       ["french-secondary", "预备级 · 第 12 页 · 直陈式现在时"],
@@ -354,7 +354,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "有人问“你在找那张海报吗”，回答时怎样省去第二个“那张海报”？",
     body: "在只有一个变位动词的陈述句里，把直接宾语换成代词，放到动词前。阳性单数用 le，阴性单数用 la，复数用 les。le、la 在元音或哑音 h 前常缩成 l’。",
-    example: "Je cherche la carte. 我在找那张地图。先认出阴性单数 la carte，再把它换成 la，移到 cherche 前，得到 Je la cherche. 我在找它。",
+    example: "Je cherche la carte.（我在找那张地图。）先把整组 la carte 圈起来。它是阴性单数，用代词 la 代替，再把代词放到 cherche 前，得到 Je la cherche. 原来的 la 站在名词前，是冠词。现在的 la 站在动词前，自己代表整张地图。",
     quiz: ["les billets 是这些票。把 Nous gardons les billets. 改成“我们留着它们”，哪句正确？", "Nous les gardons.", "Nous la gardons.", "Nous gardons les.", "多张票要用复数 les。代词放在 gardons 前，不能留在原名词所在的句末位置。la 只能代替阴性单数。"],
     refs: [
       ["french-secondary", "法语Ⅰ · 第 14 页 · 直接与间接宾语人称代词"],
@@ -371,8 +371,8 @@ export const senior: Lesson[] = [
     needs: ["french-age", "french-present"],
     minutes: 4,
     hook: "“我们参观了展览”里的“了”，该直接加在 visiter 后吗？",
-    body: "回顾已经完成的动作时，许多动词用 avoir 的现在时加过去分词。这里练常见的规则 -er 动词，去掉 -er，加带重音的 -é。avoir 随主语变位。",
-    example: "regarder 是观看。把 Je regarde le film. 改成我看了这部电影，先配 J’ai，再把 regarder 换成 regardé，写 J’ai regardé le film.",
+    body: "回顾已经完成的动作时，许多动词用 avoir 的现在时加过去分词。先按主语配好 j’ai、tu as、il a、nous avons、vous avez 或 ils ont。这里练常见的规则 -er 动词，把 -er 换成带重音的 -é 得到过去分词。",
+    example: "Je regarde le film.（我看这部电影。）回顾已经看过的电影，先把 regarder 去掉 -er，留下 regard-，再加 -é 得到 regardé。合成 J’ai regardé le film. 对比 Je vais regarder le film.（我打算看这部电影。）regardé 和 regarder 读音相同，前面的 ai 或 vais 能帮你确定该写哪个词尾。",
     quiz: ["préparer 是准备。要说“我们准备好了大厅”，补出 Nous ___ la salle.", "avons préparé", "avons préparer", "sommes préparé", "préparer 在这里用 avoir，配 nous 得 avons。过去分词以 -é 结尾。préparer 保留了原形，sommes 则来自另一个助动词 être。"],
     refs: [
       ["french-secondary", "法语Ⅰ · 第 14 页 · 复合过去时和过去分词配合"],

@@ -13,7 +13,7 @@ export const web: Lesson[] = [
     hook: "把一段文字存下来，怎样让浏览器把它当作网页打开？",
     body: "在新建的练习文件夹里打开纯文本编辑器，用英文半角符号输入示例。选择 UTF-8 编码，文件名写 `index.html`，若有文件类型选项就选“所有文件”。显示文件扩展名，确认末尾没有多出 `.txt`。用浏览器打开它，以后每次都先保存，再刷新。",
     example: "复制下面三行，打开后页面显示“观察站”。把站名换成“星空站”，保存并刷新。地址以 `file:` 开头时，文件仍在本机。\n`<!doctype html>`\n`<meta charset=\"utf-8\">`\n`<h1>观察站</h1>`",
-    quiz: ["编辑器里改了标题，浏览器刷新后仍显示旧文字。发现编辑器还带有未保存标记，先做什么？", "保存正在浏览的那份文件，再刷新", "改成图片扩展名", "重新申请一个域名", "浏览器重读的是磁盘里的文件。先保存并核对文件路径，才会读到刚才改过的文字。"],
+    quiz: ["本地网页在编辑器里改了标题，浏览器刷新后仍是旧文字。确认两边是同一文件，编辑器仍有未保存标记，先做什么？", "保存正在浏览的那份文件，再刷新", "保持编辑器里的内容不动，反复刷新", "另存一份不同名字的文件，刷新原地址", "浏览器重读的是当前路径下已经保存的文件。尚未保存的改动只在编辑器里，另存为其他名字也不会更新原路径。"],
     refs: [
       ["cs-mdn", "处理文件", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files"],
       ["cs-mdn", "HTML 基础语法", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"],
@@ -71,7 +71,7 @@ export const web: Lesson[] = [
     needs: ["cs-html-document"],
     minutes: 4,
     hook: "把网页文件夹交给同学，怎样让“查看路线”仍然能点开？",
-    body: "把链接写成 `<a href=\"目标\">说明文字</a>`。浏览器从当前文件所在的目录出发解析相对路径。子文件夹写在文件名前，`../` 表示上一级。给本页元素设唯一的 `id` 后，`#` 加这个名字还能跳到它所在的位置。",
+    body: "把链接写成 `<a href=\"目标\">说明文字</a>`。要找目标文件，先看当前网页放在哪个文件夹。去下层就在目标文件名前加子文件夹名和斜线，`../` 表示先退到上一级。同一页内也能设路标，给元素设唯一的 `id`，再用井号加这个名字定位。",
     example: "在首页旁建 `info` 文件夹，里面放一份 `map.html`，正文写“东门集合”。把如下链接放进首页正文。地图页的返回链接则写 `<a href=\"../index.html\">回首页</a>`。\n`<a href=\"info/map.html\">查看路线</a>`\n`<a href=\"#time\">查看时间</a>`\n`<h2 id=\"time\">周六晚七点</h2>`",
     quiz: ["首页和 photos 文件夹在同一层，目标页是 photos 里的 sky.html。从首页出发，href 应填什么？", "`photos/sky.html`", "`../sky.html`", "`#sky.html`", "从首页目录先进入 photos，再找 sky.html。开头的 ../ 会退到上一级，井号则用于标出页面内的位置。"],
     refs: [
@@ -93,7 +93,7 @@ export const web: Lesson[] = [
     hook: "路线图加载不出来，读者还能找到集合点吗？",
     body: "`img` 的 `src` 指向图片，`alt` 提供图像在这里传达的信息。关掉图片想一想，读者少知道了什么，就把必要信息补到文字里。纯装饰图可以用空的 `alt=\"\"`。复杂的路线还应在正文写出关键步骤。",
     example: "在首页同一目录放一张自己的路线图，命名为 `map.png`。临时改错 src，让同伴只靠文字复述路线，测完再恢复。\n`<img src=\"map.png\" alt=\"从东门直走到操场，在看台旁集合\">`",
-    quiz: ["海报照片独自写着演出日期和地点。哪种替代文字能让没看到图片的人也获得通知？", "“周五下午四点在礼堂演出”", "“一张很好看的图”", "“poster.png”", "读者需要的是何时、何地参加活动。评价画面和重复文件名都没有传达海报上的关键信息。"],
+    quiz: ["海报图片是页面中唯一的通知，写着“周五下午四点在礼堂演出”。哪种替代文字能让没看到图片的人也获得时间和地点？", "“周五下午四点在礼堂演出”", "“一张蓝底白字的演出海报”", "“校园演出图片 poster.png”", "邀请读者参加活动，需要让人知道何时、去哪里。画面颜色与文件名都没有传达海报上的这两条信息。"],
     refs: [
       ["cs-mdn", "HTML 中的图片", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_images"],
       ["cs-mdn", "HTML · 无障碍的良好基础", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Accessibility/HTML"],
@@ -112,7 +112,7 @@ export const web: Lesson[] = [
     minutes: 4,
     hook: "点“队名”两个字能把光标移进右边的框吗？",
     body: "在 `input` 上设唯一的 `id`，把同一个值写在 `label` 的 `for` 里。这样读者点标签就能选中相应输入框。按钮写清要执行的动作。只打算在本页操作时，显式用 `type=\"button\"` 避免在表单内意外提交。",
-    example: "把三行放进网页正文。点“队名”后输入“星光”。此时还没给按钮安排操作，按它不会改变文字。\n`<label for=\"team\">队名</label>`\n`<input id=\"team\">`\n`<button type=\"button\">预览队名</button>`",
+    example: "在正文中放下面三行。点“队名”两个字，输入框应出现光标。把 for 临时换成别的名字，再点页面空白处清掉原来的焦点，重新点标签，观察还能否聚焦。最后把 for 改回 team。此时按钮还没有绑定操作，点击它不会改变文字。\n`<label for=\"team\">队名</label>`\n`<input id=\"team\">`\n`<button type=\"button\">预览队名</button>`",
     quiz: ["输入框写成 `<input id=\"club\">`。哪种标签能和它明确配对？", "`<label for=\"club\">社团</label>`", "`<label for=\"team\">社团</label>`", "`<p>社团</p>`", "配对要让 for 的值和输入框 id 相同。名称 team 对不上 club，普通段落也没有建立关联。"],
     refs: [
       ["cs-mdn", "HTML 中的表单和按钮", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/HTML_forms"],
@@ -153,7 +153,7 @@ export const web: Lesson[] = [
     hook: "把蓝色段落规则写在最后，提醒为什么仍然是红色？",
     body: "只比较同一份普通样式表里、同一层中直接作用到同一元素的规则，忽略行内样式和重要声明。类型选择器的优先级低于单个类选择器。两条规则优先级相同、其余条件相同时，后写的同名属性生效。不同属性仍可同时保留。",
     example: "这段提醒最终是深绿色。类选择器优先于 p，两条同为 .note 的规则再比书写顺序。试着交换这两行。\n`<style>`\n`  .note { color: maroon; }`\n`  .note { color: darkgreen; }`\n`  p { color: navy; }`\n`</style>`\n`<p class=\"note\">今晚多云</p>`",
-    quiz: ["普通样式依次是 `.tip { color: green; }` 和 `p { color: blue; }`。`<p class=\"tip\">` 中的文字是什么颜色？", "绿色", "蓝色", "两个颜色自动混合", "两条规则都命中段落，但类选择器 .tip 的优先级更高。比较先后顺序前，先看优先级。"],
+    quiz: ["同一层普通样式依次为 `.tip { color: red; }`、`.tip { color: green; }`、`p { color: blue; }`。`<p class=\"tip\">` 的文字是什么颜色？", "绿色", "蓝色", "红色", "两个 .tip 都比 p 的优先级高。两条类规则条件相同，后写的绿色覆盖先写的红色。"],
     refs: [
       ["cs-mdn", "层叠、优先级与继承", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts"],
       ["cs-hep-sw", "12.2.2 编写用户界面代码"],
@@ -270,7 +270,7 @@ export const web: Lesson[] = [
     hook: "页面一打开计数就加了，按钮再怎么点都没用，可能哪里写早了？",
     body: "`addEventListener` 把指定事件和处理函数联系起来。把 `click` 当作触发信号，传入函数名，浏览器会在激活按钮时调用它。注册时在名字后加括号会立刻执行函数。读取输入框当前文字用 `value`，要放在处理函数里。",
     example: "先输入“云帆”，再按“预览”，会显示“欢迎云帆”。改名后先观察预览文字，等再次按下按钮才更新。\n`<label for=\"team\">队名</label>`\n`<input id=\"team\">`\n`<button id=\"show\" type=\"button\">预览</button>`\n`<p id=\"out\"></p>`\n`<script>`\n`  const team = document.getElementById(\"team\");`\n`  const out = document.getElementById(\"out\");`\n`  const show = document.getElementById(\"show\");`\n`  function preview() {`\n`    out.textContent = \"欢迎\" + team.value;`\n`  }`\n`  show.addEventListener(\"click\", preview);`\n`</script>`",
-    quiz: ["函数 add 已经定义。希望每次激活按钮才调用它，哪句符合要求？", "`btn.addEventListener(\"click\", add);`", "`btn.addEventListener(\"click\", add());`", "`add();`", "监听器需要收到可以稍后调用的函数。写 add() 会当场调用，传入 add 才把这个函数交给浏览器。"],
+    quiz: ["函数 add 已经定义且不返回其他函数。希望每次激活按钮时才调用 add，哪句能正确注册点击处理函数？", "`btn.addEventListener(\"click\", add);`", "`btn.addEventListener(\"click\", add());`", "`btn.addEventListener(\"click\", \"add\");`", "事件名后要传入可稍后调用的函数 add。写 add() 会在注册时执行，写成带引号的 \"add\" 则传入一段文字。"],
     refs: [
       ["cs-mdn", "事件介绍", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/Events"],
       ["cs-mdn", "DOM 脚本简介", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/DOM_scripting"],
@@ -311,7 +311,7 @@ export const web: Lesson[] = [
     hook: "如果暂时不能用鼠标，怎样找到并激活“记一颗流星”？",
     body: "用 Tab 向前移动焦点，用 Shift 加 Tab 回到前一处。观察焦点轮廓，确认读者能辨认当前控件。原生按钮在获得焦点后通常可以用回车或空格激活。操作后检查文字结果，别只靠颜色变化传递信息。",
     example: "在观星页把焦点移到按钮。先按回车，再按一次空格并松开，结果应从 0 到 1 再到 2。另加一个按钮后，用 Tab 和 Shift 加 Tab 测试来回顺序。若浏览器默认跳过按钮，检查系统的键盘导航设置。",
-    quiz: ["某按钮能用鼠标点，按 Tab 时也能聚焦，但读者看不出焦点在何处。应该先改什么？", "给键盘焦点保留清晰可见的轮廓", "让所有按钮文字都改成蓝色", "把按钮换成没有交互行为的图片", "读者得知道当前激活的是哪个控件。清晰的焦点轮廓会跟着键盘移动，统一颜色无法指示当前位置。"],
+    quiz: ["按 Tab 时，两个按钮轮流获得焦点，但外观相同。鼠标停在页面角落，怎样让人判断此刻按空格会触发哪个按钮？", "让获得键盘焦点的按钮出现轮廓", "让刚才被按下的按钮保持轮廓", "让鼠标指向的按钮出现轮廓", "焦点轮廓应跟着 Tab 移动。上次按下的按钮和鼠标指向的按钮都可能与当前焦点不同。"],
     refs: [
       ["cs-mdn", "HTML · 无障碍的良好基础", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Accessibility/HTML"],
       ["cs-mdn", "CSS 和 JavaScript 无障碍最佳实践", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Accessibility/CSS_and_JavaScript"],
@@ -331,7 +331,7 @@ export const web: Lesson[] = [
     hook: "按钮能看到，按下后数字却不动，先检查哪一段？",
     body: "在练习页打开浏览器开发者工具的控制台，先刷新看加载时有无错误。再在处理函数开头加入临时输出，判断点击有没有进入函数。最后打印更新后的数值，和页面对照。每次只改一处，修复后删去临时输出并重测。",
     example: "在观星页把取按钮的 `\"add\"` 临时改成 `\"adds\"`，刷新会在注册监听时看到有关 null 的报错。改回后，在 record 函数开头插入 `console.log(\"收到点击\");`。按两次，检查消息和计数是否都出现两次变化。",
-    quiz: ["点击一次，控制台显示已进入函数，计算出的 total 也是 1，页面仍是 0。下一步最值得检查什么？", "显示元素是否选对，是否给它的 textContent 赋了新值", "按钮有没有收到点击", "电脑有没有连上互联网", "日志已表明事件到达、变量更新。剩下要确认的环节是把新值写到正确的页面元素，本地计数无需联网。"],
+    quiz: ["点击一次，控制台显示已进入函数，计算出的 total 也是 1，页面仍是 0。下一步最值得检查什么？", "检查是否把新值写到了计数元素的 textContent", "检查按钮的点击事件是否进入了处理函数", "检查处理函数中的 total 是否已经增加", "点击日志表明事件已到达，数值为 1 也验证了加法。现在要追踪新值是否写到了对应的显示元素。"],
     refs: [
       ["cs-mdn", "查找并解决 JavaScript 代码的错误", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/What_went_wrong"],
       ["cs-mdn", "DOM 脚本简介", "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Scripting/DOM_scripting"],

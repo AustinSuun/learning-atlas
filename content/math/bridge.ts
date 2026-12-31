@@ -11,7 +11,7 @@ export const bridge: Lesson[] = [
     minutes: 4,
     hook: "302－158 的十位是 0，个位找谁换来 10 个一？",
     body: "仍按个位、十位、百位对齐。十位没有可拆的十，先到百位换出 10 个十，再拿一个十换成 10 个一。做完减法，把差加回去检验。",
-    example: "把 302 换成 2 个百、9 个十、12 个一。依次减 8 个一、5 个十、1 个百，得 144。验算 144＋158＝302。",
+    example: "302 里有 3 个百、0 个十、2 个一。先拆 1 个百，得到 2 个百和 10 个十，散着的 2 个一不动。再拆 1 个十，就有 2 个百、9 个十、12 个一。从右往左减，12－8＝4，9－5＝4，2－1＝1，得 144。验算 144＋158＝302。",
     quiz: ["算 400－176，拆好数还没开始减时，400 可以看成哪三部分？", "3 个百、9 个十、10 个一", "3 个百、10 个十、10 个一", "4 个百、9 个十、10 个一", "一个百换来的十个十里又拆掉了一个十，才能给个位送去十个一。300＋90＋10 才是 400。"],
     refs: [
       ["math-compulsory", "小学部分 · 两位数和三位数的加减法（第 19 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=26"],
@@ -51,8 +51,8 @@ export const bridge: Lesson[] = [
     minutes: 4,
     hook: "把 624 本书平均分给 3 个班，每班在十位上会分到几个十？",
     body: "从最高位开始分。每分完一位，把剩下的换成下一位的单位再分。商已经开始写后，哪一位不够分就写 0 占位，再往下算。",
-    example: "6 个百分成 3 份，每份 2 个百。2 个十不够每份分 1 个十，商的十位写 0。剩下 2 个十和 4 个一合成 24 个一，每份 8 个，结果是 208 本。",
-    quiz: ["816÷4 的商是多少？", "204", "24", "240", "8 个百分得每份 2 个百。1 个十不够分，十位填 0。16 个一再分，每份 4 个一。"],
+    example: "624 本分给 3 个班。6 捆每捆一百本，每班先分到 2 捆。还剩 2 个十和 4 个一。2 个十不够每班分 1 个十，商的十位写 0。把它们拆开，24 本平均分给 3 班，每班再得 8 本，一共 208 本。",
+    quiz: ["816÷4 的商是多少？", "204", "24", "240", "8 个百平均分成 4 份，每份有 2 个百。1 个十不够每份分 1 个十，十位写 0。把它换成 10 个一，连同原来的 6 个一共 16 个一，每份分得 4 个一。验算 204×4＝816。"],
     refs: [
       ["math-compulsory", "小学部分 · 整数除法（第 21 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=28"],
       ["math-ncetm", "Year 5 · Unit 4 Short multiplication and short division", "https://www.ncetm.org.uk/classroom-resources/cp-year-5-unit-4-short-multiplication-and-short-division/"],
@@ -90,9 +90,9 @@ export const bridge: Lesson[] = [
     needs: ["math-multiply", "math-difference"],
     minutes: 3,
     hook: "白棋有 4 颗，黑棋有 12 颗。说黑棋“多 8 颗”和“是 3 倍”能同时成立吗？",
-    body: "问多几，把一样多的扣掉。问几倍，拿被比较的数量当一份，看另一堆能摆成几份。说出谁是一份，再选算式。",
+    body: "问多几，把一样多的扣掉，答几颗。问几倍，就把一排白棋当作一份，看看全部黑棋能摆成这样的几份。第一排和白棋一样多，也要算一份。",
     example: "12－4＝8，所以黑棋多 8 颗。每 4 颗摆成一排，可以摆 3 排，12÷4＝3，所以黑棋是白棋的 3 倍。",
-    quiz: ["小舟有 6 枚邮票，小林有 18 枚。小林的邮票是小舟的几倍？", "3 倍", "12 倍", "24 倍", "一份是小舟的 6 枚。18 枚可以摆成三份，12 是多出的枚数。"],
+    quiz: ["小舟有 6 枚邮票，小林有 18 枚。小林的邮票是小舟的几倍？", "3 倍", "12 倍", "2 倍", "把 6 枚当作一份。18 枚分成 6、6、6 三份，所以是 3 倍。去掉和小舟一样多的一份后才剩两份，12 是多出的枚数。"],
     refs: [
       ["math-compulsory", "小学部分 · 数量关系（第 21 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=28"],
       ["math-ncetm", "Year 4 · Unit 6 Understanding and manipulating multiplicative relationships", "https://www.ncetm.org.uk/classroom-resources/cp-year-4-unit-6-understanding-and-manipulating-multiplicative-relationships/"],
@@ -112,7 +112,7 @@ export const bridge: Lesson[] = [
     hook: "一条彩带先剪去全长的八分之三，再剪去全长的八分之二。每小份的大小变了吗？",
     body: "同一个整体分成的等份一样大时，直接数取了几份。加减的是上面表示份数的分子，下面表示分法的分母保持不变。",
     example: "把整条带子画成 8 格，先涂 3 格再涂 2 格，共涂 5 格。写作 $3/8+2/8=5/8$。剩下 3 格，占全长的 $3/8$。",
-    quiz: ["一张纸有 $6/7$ 空白，又画满整张纸的 $2/7$，空白还占整张纸的多少？", "$4/7$", "$4/14$", "$8/7$", "每份仍是整张纸的七分之一。六份空白用掉两份，还剩四份。"],
+    quiz: ["一张纸有 $6/7$ 的地方空着，接着在空白处画画，又画满整张纸的 $2/7$。还空着整张纸的多少？", "$4/7$", "$4/14$", "$8/7$", "每份仍是整张纸的七分之一。六份空白用掉两份，还剩四份。"],
     refs: [
       ["math-compulsory", "小学部分 · 同分母分数加减（第 21 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=28"],
       ["math-prealgebra-2e", "4.4 Add and Subtract Fractions with Common Denominators", "https://openstax.org/books/prealgebra-2e/pages/4-4-add-and-subtract-fractions-with-common-denominators"],
@@ -252,7 +252,7 @@ export const bridge: Lesson[] = [
     hook: "四条边一样长，能马上判断是正方形吗？",
     body: "先看有没有四条直边，再用纸角检查四个角。四个角都是直角的四边形是长方形，它的对边一样长。如果四条边还一样长，就是正方形。",
     example: "拿四根一样长的小棒围成一个方框，轻轻推歪一个角。边长都没变，角却变了，这时围出的图形已经不再是正方形。",
-    quiz: ["一块四边形地砖的四个角都是直角，相邻两边长 3 厘米和 5 厘米。它是什么？", "长方形，且相邻边不等长", "正方形", "三角形", "四个直角已经确定它是长方形。相邻两边不一样长，不能叫正方形。"],
+    quiz: ["一块四边形地砖有四个直角。沿着边走一圈，前两条边分别长 3 厘米、5 厘米。四条边依次有多长？", "3、5、3、5 厘米", "3、5、5、3 厘米", "3、5、3、3 厘米", "四个角都是直角，地砖是长方形。第一条和第三条相对，都长 3 厘米。第二条和第四条相对，都长 5 厘米。相邻边不等长，所以它不是正方形。"],
     refs: [
       ["math-compulsory", "小学部分 · 长方形和正方形（第 29 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=36"],
       ["math-prealgebra-2e", "9.4 Use Properties of Rectangles, Triangles, and Trapezoids", "https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids"],
@@ -272,7 +272,7 @@ export const bridge: Lesson[] = [
     hook: "同一张卡片用大格量有 6 格，换小格怎么就有 24 格了？",
     body: "用大小相同的正方形铺满一块地方。格子之间不能留空，也不能重叠。数出来有几个单位格，就有几个面积单位。边长 1 厘米的小方格占 1 平方厘米。",
     example: "把每个大格都切成四个小格，卡片没有变大。要比较两张卡片的面积，可以把它们放在同样的方格纸上描边。",
-    quiz: ["一块图案盖住 7 个完整的单位格，还各盖住两个单位格的一半。它的面积是多少个单位格？", "8 个", "9 个", "7 个", "两个半格合成一个整格，和原来的 7 格合起来是 8 格。只碰到一部分的格子要先拼一拼。"],
+    quiz: ["一块图案盖住 7 个完整的单位方格，另外还盖住两个半格，每个半格正好是一个单位方格的一半。图案的面积是多少个单位方格？", "8 个", "9 个", "7 个", "两个半格合成一个整格，和原来的 7 格合起来是 8 格。只碰到一部分的格子要先拼一拼。"],
     refs: [
       ["math-compulsory", "小学部分 · 面积和平方单位（第 29 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=36"],
       ["math-ukmath", "Year 4 · Measurement", "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#measurement-3"],
@@ -331,8 +331,8 @@ export const bridge: Lesson[] = [
     minutes: 4,
     hook: "乘 23 时，第二行明明在乘 2，为什么要从十位写起？",
     body: "把乘数分成几个一和几个十。先算几个一的积，再算几个十的积。第二行的结果数的是十，在个位留空或补 0，最后把两行按相同数位相加。",
-    example: "算 34×23，三份 34 是 102，两份 34 是 68。乘数十位上的 2 表示二十份，所以还要加 680，一共 782。",
-    quiz: ["算 46×12，第一行是 92。第二行表示多少？", "460", "46", "920", "12 里有 2 个一和 1 个十。第二行算十份 46，表示 460。最后相加得到 552。"],
+    example: "算 34×23，把 23 拆成 3 和 20。先算 34×3＝102。再算 34×2＝68，乘 20 就是 68 个十，写 680。最后把两行相加，102＋680＝782。",
+    quiz: ["用竖式算 46×12，先算个位的 2 乘 46，第一行是 92。十位的 1 乘 46，第二行实际表示多少？", "460", "46", "920", "12 里有 2 个一和 1 个十。第二行算十份 46，表示 460。最后相加得到 552。"],
     refs: [
       ["math-compulsory", "小学部分 · 整数乘法（第 21 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=28"],
       ["math-ncetm", "Year 6 · Unit 5 Multiplication and division", "https://www.ncetm.org.uk/classroom-resources/cp-year-6-unit-5-multiplication-and-division/"],
@@ -351,8 +351,8 @@ export const bridge: Lesson[] = [
     minutes: 4,
     hook: "想把 156 根吸管每 26 根装一袋，先把 26 估成 30，试出来的袋数可靠吗？",
     body: "用接近的整十数帮忙猜商，再拿原来的除数乘回去。乘积超过被除数，商要往小调。若余数还能装满一组，商就要增大。",
-    example: "156 里约有五个 30。26×5＝130，还剩 26，正好能再装一袋。改成 6 袋，乘回去是 156。",
-    quiz: ["算 152÷38，先试商 5。下一步怎样做？", "调成 4，因为 38×5 超过 152", "保持 5，允许剩下负数", "调成 6，因为乘积还太大", "38×5＝190，超过总数，少一组就得到 190－38＝152，正好分完。"],
+    example: "要把 156 根吸管每 26 根装一袋。先把 26 看成 30，试装 5 袋。乘回去，26×5＝130，余下 156－130＝26 根，正好还能装一袋。改成 6 袋，26×6＝156。\n如果一开始试 7 袋，就要 182 根，比手里的多 26 根，得少装一袋。两种试法都能调回 6 袋。",
+    quiz: ["算 152÷38，先试商 5，乘回去得到 190。为了找到正确的商，下一步怎么做？", "从 190 减去一组 38", "从 190 减去一组 5", "给 190 再加一组 38", "每组装 38 个，5 组需要 190 个，已经超过 152。少装一组就少用 38 个，190－38＝152，刚好装完，商是 4。"],
     refs: [
       ["math-compulsory", "小学部分 · 整数除法（第 21 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=28"],
       ["math-ncetm", "Year 6 · Unit 5 Multiplication and division", "https://www.ncetm.org.uk/classroom-resources/cp-year-6-unit-5-multiplication-and-division/"],
@@ -372,7 +372,7 @@ export const bridge: Lesson[] = [
     hook: "要算 25×17×4，能先把 25 和 4 放在一起吗？",
     body: "连加或连乘时，可以交换两个数的位置，也可以改变先合并哪两个数。先找能凑整的伙伴。遇到减法或除法，要先检查改变顺序会不会改变原意。",
     example: "25×17×4＝25×4×17＝100×17＝1700。先把 17 和 4 交换，再让 25 和 4 结合，省掉一次难乘的步骤。",
-    quiz: ["下面哪组变换一定保留原来的值？", "38＋17＋62＝38＋62＋17", "38－17＝17－38", "24÷6÷2＝24÷（6÷2）", "连加时可先让 38 和 62 凑成 100。改变除法括号后，左边是 2，右边是 8，结果已经不同。"],
+    quiz: ["下面哪组变换一定保留原来的值？", "38＋17＋62＝38＋62＋17", "50－18－2＝50－（18－2）", "24÷6÷2＝24÷（6÷2）", "交换 17 和 62，三个加数都没变，可以先凑出 100。50－18－2 等于 30，50－（18－2）却等于 34。24÷6÷2 等于 2，24÷（6÷2）却等于 8。连续减或连续除不能随意改变括号。"],
     refs: [
       ["math-compulsory", "小学部分 · 运算律（第 21 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=28"],
       ["math-prealgebra-2e", "7.2 Commutative and Associative Properties", "https://openstax.org/books/prealgebra-2e/pages/7-2-commutative-and-associative-properties"],
@@ -450,9 +450,9 @@ export const bridge: Lesson[] = [
     needs: ["math-corner"],
     minutes: 4,
     hook: "从一个点走到笔直的河岸，斜着走和垂直走，哪条路更短？",
-    body: "线段有两个端点，射线从一个端点向一边延伸，直线向两边无限延伸。同一平面上两条不同直线始终不相交就是平行。相交成直角就是垂直。点到直线的距离是垂线段的长度。",
-    example: "长方形两条对边所在的直线平行，两条相邻边互相垂直。从一边上的点往对边画垂线段，量到的就是两条平行线间的距离。",
-    quiz: ["在同一张纸上，两条不同直线相交成直角，它们有什么关系？", "相互垂直", "相互平行", "相隔一样远且永不相交", "相交成直角就是垂直。平行线延伸后也没有交点。只看纸上短短的一段可能看不出它们是否会相交。"],
+    body: "线段有两个端点，射线从一个端点向一边延伸，直线向两边无限延伸。同一平面上两条不同直线始终不相交就叫平行。相交成直角叫垂直。从直线外一点连到直线上的各条线段中，垂直的那条最短。它的长度叫点到直线的距离。",
+    example: "在纸上画一条直线当河岸，在岸外标一点当小屋。用三角尺让直角的一边贴河岸，沿另一边从小屋画到河岸。再从小屋斜着画一条到河岸的线段。用尺量一量，垂线段更短。",
+    quiz: ["在同一张纸上，两条不同直线相交成直角，它们有什么关系？", "相互垂直", "相互平行", "相交但不垂直", "相交成直角就是垂直。平行线延伸后也没有交点。只看纸上短短的一段可能看不出它们是否会相交。"],
     refs: [
       ["math-compulsory", "小学部分 · 线段、射线、直线与平行垂直（第 29 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=36"],
       ["math-ncetm", "Year 3 · Unit 10 Parallel and perpendicular sides in polygons", "https://www.ncetm.org.uk/classroom-resources/cp-year-3-unit-10-parallel-and-perpendicular-sides-in-polygons/"],
@@ -472,7 +472,7 @@ export const bridge: Lesson[] = [
     hook: "画得像屋顶的四边形，转一个方向后还能认出它吗？",
     body: "看两组对边，把每一组向两头想象着延长。两组都平行的是平行四边形。按这里采用的小学定义，只有一组对边平行的是梯形。旋转纸张不改变平行关系。",
     example: "长方形的两组对边都平行，所以它也是平行四边形。把一组对边改成向上收拢的两条斜边，另一组仍平行，就得到了梯形。",
-    quiz: ["一块四边形招牌的上下两边平行，左右两边延长后会相交。它是哪类图形？", "梯形", "平行四边形", "长方形", "左右两边延长会相交，说明只有上下这一组对边平行，符合梯形的定义。平行四边形和长方形都需要两组对边分别平行。"],
+    quiz: ["按只有一组对边平行的四边形叫梯形的约定，一块四边形招牌的上下两边平行，左右两边延长后会相交。招牌属于哪类图形？", "梯形", "平行四边形", "长方形", "左右两边延长会相交，说明只有上下这一组对边平行，符合梯形的定义。平行四边形和长方形都需要两组对边分别平行。"],
     refs: [
       ["math-compulsory", "小学部分 · 平行四边形和梯形（第 30 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=37"],
       ["math-ukmath", "Year 4 · Geometry - properties of shapes", "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#geometry---properties-of-shapes-3"],
@@ -533,8 +533,8 @@ export const bridge: Lesson[] = [
     minutes: 3,
     hook: "从正面只看见一个小正方形，就能断定桌上只有一块积木吗？",
     body: "先约定哪边是正面。正对着看，同一条视线上的后排积木可能被前排挡住。再换到侧面或上面看，想一想哪块积木刚才被遮住了。",
-    example: "两块立方体紧挨着，沿从前到后的方向排成一行。从正面只看见一个方格，从上面却能看见前后两个方格。",
-    quiz: ["三个同样大的立方体在桌上竖直叠成一列。从正上方能看见几个大小相同的顶面？", "1 个", "2 个", "3 个", "从正上方看，三个顶面完全重合，最高的一块遮住下面两块。换到正面才看出三层。"],
+    example: "把两块同样大的正方体一前一后紧挨着排。从正面看，后面的一块被挡住，只见一个方格。从上面看，前后两个方格都能看见。把后面那块叠到前面那块上，两个视角看到的格数就对调了。",
+    quiz: ["三个同样大的正方体上下对齐，竖直叠成一摞。眼睛从正上方直直往下看，能看见几个正方形顶面？", "1 个", "2 个", "3 个", "从正上方看，三个顶面完全重合，最高的一块遮住下面两块。换到正面才看出三层。"],
     refs: [
       ["math-compulsory", "小学部分 · 从不同方向观察物体（第 30 页）", "https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf#page=37"],
       ["math-ukmath", "Year 5 · Geometry - properties of shapes", "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#geometry---properties-of-shapes-4"],

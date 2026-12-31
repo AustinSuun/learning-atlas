@@ -1,8 +1,9 @@
 import {createHash} from 'node:crypto'
 import type {Catalogue,Pack,ReaderData,Challenge} from '../src/model'
 import type {Plugin} from 'vite'
+import type {Guides} from '../content/coaching/guide'
 
-export function separate(pack:Pack,solutions:Record<string,string>){
+export function separate(pack:Pack,solutions:Record<string,string>,guides:Guides){
   const catalogue:Catalogue={goals:[],timeline:pack.timeline,lessons:[]}
   const books=new Map(pack.books.map(b=>[b.id,b]))
   const files:Record<string,ReaderData>={}
@@ -20,7 +21,9 @@ export function separate(pack:Pack,solutions:Record<string,string>){
     catalogue.lessons.push(point)
     text[point.id]=body+example
     const data=files[point.subject]??={lessons:{},sources:{}}
-    data.lessons[point.id]={body,example,refs,quiz}
+    const guide=guides[point.id]
+    if(!guide)throw Error('短课缺少引导和变式 '+point.id)
+    data.lessons[point.id]={body,example,refs,quiz,guide}
     for(const [id] of refs){
       const source=books.get(id)
       if(!source)throw Error(point.id+' 的引用缺失 '+id)
@@ -30,8 +33,8 @@ export function separate(pack:Pack,solutions:Record<string,string>){
   return {catalogue,text,...files,...challenges}
 }
 
-export function packageSchool(content:Pack,solutions:Record<string,string>):Plugin{
-  const files=Object.entries(separate(content,solutions)).map(([key,value])=>{
+export function packageSchool(content:Pack,solutions:Record<string,string>,guides:Guides):Plugin{
+  const files=Object.entries(separate(content,solutions,guides)).map(([key,value])=>{
     const source=JSON.stringify(value)
     const digest=createHash('sha256').update(source).digest('hex').slice(0,12)
     const fileName='courses/'+key+'-'+digest+'.json'

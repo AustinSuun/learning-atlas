@@ -1,0 +1,77 @@
+.yc-lab{
+  container-type:inline-size;
+  max-width:540px;
+  margin:12px auto 0;
+  font-size:16px;
+  line-height:1.65;
+  color:#2b4364;
+}
+.yc-lab .yc-title{display:block;color:#1f3451;font-size:17px;margin-bottom:10px}
+.yc-lab .yc-stage{display:block;width:100%;height:auto;border-radius:15px}
+.yc-lab .yc-shift{transition:transform .38s ease-in-out}
+.yc-lab p[role=status]{margin:11px 0 0;min-height:3.3em}
+.yc-lab p.yc-done{font-weight:550;color:#106951}
+.yc-lab .yc-actions{display:flex;gap:9px;margin-top:10px}
+.yc-lab button{
+  flex:1 1 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:48px;
+  min-width:44px;
+  padding:6px;
+  background:white;
+  border:1.5px solid #bed1ed;
+  border-radius:12px;
+  color:#244689;
+  font-size:16px;
+  font-weight:600;
+  touch-action:manipulation;
+}
+.yc-lab button svg:not(.yc-card){width:21px;height:21px}
+.yc-lab button:enabled:hover{border-color:#4372d6;box-shadow:0 2px 6px #254fa00f}
+.yc-lab button:focus-visible{outline:3px solid #245bdc;outline-offset:2px}
+.yc-lab button[aria-current=step]{background:#3158cf;border-color:#3158cf;color:white}
+.yc-lab button[aria-pressed=true]{background:#e5efff;border-color:#3766d1;box-shadow:inset 0 0 0 1px #3766d1;color:#133d99}
+.yc-lab .yc-dot,.yc-lab .yc-piece{width:21px;height:21px;box-shadow:inset 0 0 0 1.5px #74452452;border-radius:50%}
+.yc-lab .yc-piece{display:grid;place-items:center;border-radius:4px}
+.yc-lab .yc-piece-0:after{content:"";width:10px;height:10px;background:#fff;border-radius:50%}
+.yc-lab .yc-piece-1:after{content:"";border-inline:6px solid transparent;border-bottom:11px solid white}
+.yc-lab .yc-card{display:block;width:clamp(35px,12cqw,54px);height:auto}
+.yc-lab .yc-listen{background:linear-gradient(#dff2ff,#ecf6ff);padding:11px;border-radius:15px}
+.yc-lab .yc-quote,.yc-lab .yc-reply,.yc-lab .yc-slot{display:flex;align-items:center;justify-content:center;gap:10px}
+.yc-lab .yc-quote svg{width:clamp(48px,18cqw,74px)}
+.yc-lab .yc-quote span{
+  position:relative;
+  background:white;
+  border-radius:15px;
+  padding:9px 15px;
+  font-weight:550;
+  font-size:17px;
+}
+.yc-lab .yc-quote span:before{content:"";position:absolute;right:100%;top:55%;border-block:8px solid transparent;border-right:10px solid white}
+.yc-lab .yc-reply{margin-top:9px;gap:8px;font-weight:550}
+.yc-lab .yc-slot{border:1.5px dashed #7899c4;border-radius:9px;background:#fff;min-width:clamp(43px,15cqw,62px);aspect-ratio:1;color:#4c6995}
+.yc-lab .yc-sentence{border-radius:10px;background:#e7f1fd;text-align:center;font-weight:560;padding:7px;margin-top:10px}
+@container(max-width:360px){
+  .yc-lab .yc-actions{gap:6px;margin-top:8px}
+  .yc-lab button{font-size:15px;gap:5px;padding:5px 3px}
+  .yc-lab button svg:not(.yc-card){width:19px;height:19px}
+  .yc-lab .yc-trio button{flex-direction:column;gap:3px}
+  .yc-lab .yc-listen{padding:8px 5px}
+  .yc-lab .yc-quote span{font-size:15px;padding:6px 9px}
+  .yc-lab .yc-reply{gap:5px;font-size:15px}
+  .yc-lab p[role=status]{font-size:15px}
+}
+@container(max-width:265px){
+  .yc-lab button,.yc-lab .yc-sentence,.yc-lab .yc-quote span,.yc-lab .yc-reply{font-size:14px}
+  .yc-lab button{gap:4px}
+  .yc-lab .yc-title{font-size:16px}
+  .yc-lab .yc-quote span{padding:5px}
+  .yc-lab .yc-sentence{padding:6px 1px}
+  .yc-lab p[role=status]{min-height:4.95em}
+}
+@media(prefers-reduced-motion:reduce){
+  .yc-lab .yc-shift,.yc-lab button{transition:none}
+}

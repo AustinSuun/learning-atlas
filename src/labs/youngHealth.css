@@ -1,0 +1,203 @@
+.yh{
+  container:young-health / inline-size;
+  --yh-ink:#203c5c;--yh-blue:#3159c9;--yh-line:#c1d3eb;--yh-green:#12684f;
+  margin-top:13px;color:var(--yh-ink);font-size:16px;line-height:1.65;
+}
+.yh button,.yh-heading,.yh-controls,.yh-three,.yh-steps,.yh-shift,.yh-shift>div,.yh-puppet,.yh-fetch,.yh-fetch>div,.yh-say,.yh-say span,.yh-sideboard,.yh-hand{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.yh button{
+  min-inline-size:44px;min-block-size:44px;box-sizing:border-box;background:#fff;border:1.5px solid var(--yh-line);
+  color:#26478b;font-size:15px;font-weight:600;border-radius:12px;padding:7px 12px;touch-action:manipulation;
+}
+.yh button:focus-visible{outline:3px solid #275ec4;outline-offset:2px}
+.yh button:enabled:hover{border-color:#7498db;box-shadow:0 3px 9px #243f6714}
+.yh button:enabled:active{box-shadow:inset 0 1px 3px #202e4b30}
+.yh button svg{display:block;pointer-events:none;flex:none}
+.yh button.yh-main{color:#fff;background:var(--yh-blue);border-color:var(--yh-blue)}
+.yh button.yh-main:enabled:hover{background:#234aae}
+.yh button.yh-centered{margin-inline:auto}
+.yh-heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:11px;gap:7px 12px}
+.yh-heading strong{font-size:17px;line-height:1.5;color:#1f3553}
+.yh .yh-change{padding:6px 10px;gap:5px;font-size:14px;flex:none}
+.yh p[role=status]{margin:12px 0 0;min-height:3.2em;line-height:1.6;font-size:15px;color:#314a69;overflow-wrap:anywhere}
+.yh p.yh-done{font-weight:550;color:var(--yh-green)}
+.yh-done>svg{display:inline-block;vertical-align:-.25em;margin-right:4px}
+.yh-board{display:block;width:min(100%,440px);height:auto;margin:8px auto 12px}
+.yh-actor{transition:transform .28s ease}
+.yh-appear,.yh-bowl-foods>svg,.yh-fetch>div>svg,.yh-inside>svg,.yh-linen>svg,.yh-hand>svg+svg{animation:yh-place .28s ease-out both}
+@keyframes yh-place{from{opacity:.4;translate:0 -6px}to{opacity:1;translate:0 0}}
+
+/* A full tray always keeps its original footprint as food moves to baskets. */
+.yh-tray,.yh-bowls,.yh-offers,.yh-boxes,.yh-table,.yh-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.yh-tray{grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid #dae5f6;background:#eaf2ff;padding:10px;border-radius:16px}
+.yh-tray button{padding:5px 0 6px;flex-direction:column;gap:0;font-weight:550;font-size:14px;color:#273e5e}
+.yh-tray button[aria-pressed=true]{border-color:var(--yh-blue);box-shadow:inset 0 0 0 2px var(--yh-blue);background:#f6fbff}
+.yh-tray button>svg{width:min(86%,57px);height:clamp(39px,10cqw,56px)}
+.yh-tray button:disabled{opacity:.72;border-color:#e0eee6;border-style:dashed;background:#f5fbf7;color:#386955}
+.yh-tray button:disabled svg{padding:9px;color:#268262}
+.yh-bowls{margin-top:6px;gap:9px}
+.yh-bowls button{flex-direction:column;background:none;border-color:transparent;gap:0;padding:2px 0 4px}
+.yh-bowls button:disabled,.yh-boxes button:disabled,.yh-reports button:disabled,.yh-cloth button:disabled{opacity:1}
+.yh-basket,.yh-bowl-foods{position:relative;width:min(100%,148px);display:flex;align-items:center;justify-content:center}
+.yh-bowl-foods{height:clamp(35px,11cqw,58px);margin-bottom:-6px}
+.yh-bowl-foods:before{content:"";position:absolute;border:4px solid #bb8347;border-bottom:0;bottom:0;width:67%;height:82%;border-radius:45px 45px 0 0}
+.yh-bowl-foods>svg{position:relative;width:46%;height:100%;max-width:57px}
+.yh-basket{isolation:isolate;min-height:44px;color:#673f1c;font-size:15px;gap:3px}
+.yh-basket:before,.yh-basket:after{content:"";position:absolute;z-index:-1;inset:0 3%;border:1.8px solid #b67a37;border-radius:3px 3px 20px 20px;background:repeating-linear-gradient(#ffdc95,#ffdc95 7px,#f9ca80 8px,#f9ca80 10px)}
+.yh-basket:after{inset:0 0 auto;height:6px;border-radius:5px;background:#ffebbf}
+.yh-basket>svg{background:white;border-radius:50%;width:30px;height:30px;margin-top:4px}
+.yh-basket>svg+span{padding-top:6px}
+
+/* Movement, signal and rhythm boards. */
+.yh-paw{transform-origin:13px 0;transition:transform .3s ease}
+.yh-shift{gap:9px;margin-inline:auto;width:min(100%,440px);justify-content:space-between}
+.yh-shift>div{gap:6px}
+.yh-shift>div:nth-child(2){order:3}
+.yh-shift>div button{color:#884318;background:#fff1d5;border-color:#ecc486;padding:7px}
+.yh-shift>div:nth-child(2) button{color:#5d419b;background:#eee9ff;border-color:#c3b6ed}
+.yh-shift button.yh-main{gap:5px}
+.yh-steps{gap:5px;margin:0 auto 12px}
+.yh-steps span{display:grid;place-items:center;min-width:26px;height:28px;border:1.5px dashed #afc3e1;background:#edf3fb;color:#547091;border-radius:8px;font-size:14px}
+.yh-steps .yh-now{border-style:solid;background:#fdf0c5;border-color:#b67d30;color:#804018;font-weight:700}
+.yh-steps .yh-past{background:#dcf3e9;color:#1e6658;border-style:solid;border-color:#afd9c9}
+.yh-train button{font-size:16px;padding:9px 15px;gap:5px}
+.yh-train button:first-child{color:#12664c;background:#e6fbef;border-color:#93d2b2}
+.yh-train button:last-child{color:#a04323;background:#fff1e6;border-color:#f4bba0}
+.yh-puppet{gap:clamp(8px,5cqw,30px);background:#eef5ff;border-radius:14px;padding:8px 0}
+.yh-puppet>svg{width:min(43%,162px)}
+.yh-beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:min(100%,410px);margin:10px auto 0}
+.yh-beats button{flex-direction:column;gap:3px;padding:5px 0;font-size:14px}
+.yh-beats button[aria-current=step]{background:#fff1ce;border:2px solid #cd893a;padding-block:4px;color:#794122}
+.yh-beats b{display:grid;place-items:center;border-radius:50%;width:20px;height:20px;font-size:13px;background:#e5effe}
+.yh-beats button[aria-current=step] b{color:#fff;background:#975717}
+.yh-clap{display:flex;align-items:center;height:24px}
+.yh-clap svg{width:19px;transform:rotate(24deg)}
+.yh-clap svg+svg{transform:scaleX(-1) rotate(24deg);margin-left:-4px}
+.yh-hop{animation:yh-bounce .37s ease-out}
+.yh-clapping{animation:yh-clap .36s ease-out}
+.yh-tap{animation:yh-bounce .37s ease-out}
+@keyframes yh-clap{0%{translate:12px 3px}60%{translate:0 0}}
+@keyframes yh-bounce{45%{translate:0 -6px}}
+
+/* The labels stay on the boxes after the toys disappear under the lids. */
+.yh-shelf,.yh-help,.yh-dinner{max-width:470px;margin-inline:auto;background:#e6f2fe;border-radius:14px;padding:12px 9px}
+.yh-fetch,.yh-say{min-height:71px;gap:13px}
+.yh-fetch>svg,.yh-say>svg{width:clamp(42px,18cqw,67px);flex:none}
+.yh-fetch>div,.yh-say span{position:relative;background:#fff;min-height:58px;color:#284667;border-radius:16px;max-width:73%;padding:6px 12px;gap:4px}
+.yh-fetch>div:before,.yh-say span:before{content:"";position:absolute;width:10px;height:10px;left:-5px;top:49%;background:white;transform:rotate(45deg)}
+.yh-fetch>div>svg,.yh-say span svg{width:clamp(33px,13cqw,51px)}
+.yh-boxes{padding:0 4px 7px;position:relative;gap:10px;border-bottom:8px solid #c59563;border-radius:4px}
+.yh-boxes button{position:relative;flex-direction:column;gap:0;border-color:transparent;padding:0;background:transparent}
+.yh-inside{width:100%;display:flex;justify-content:center;height:clamp(42px,14cqw,62px);margin-bottom:-13px}
+.yh-inside>svg{width:80%;height:100%}
+.yh-box{position:relative;display:grid;place-items:center;color:#8a5022;width:95%;height:clamp(54px,15cqw,76px);border:1.6px solid #b57635;border-radius:5px 5px 12px 12px;background:#f9ce85}
+.yh-box:before{content:"";position:absolute;top:-5px;width:106%;height:8px;border:1.5px solid #b57635;background:#ffe6ad;border-radius:6px}
+.yh-box.yh-closed:before{background:#d99755;top:-9px;height:12px}
+.yh-box>span{display:grid;place-items:center;width:min(82%,54px);height:77%;margin-top:4px;background:#fffdf3;border:1.6px dashed #c38d55;border-radius:8px;font-size:20px}
+.yh-box svg{width:100%;max-height:100%;height:clamp(28px,11cqw,46px)}
+.yh-boxes button:disabled .yh-box{background:#ccebd9;border-color:#7fb998}
+.yh-boxes button:disabled .yh-box:before{background:#def5e2;border-color:#7fb998}
+
+/* Towel corners use independent 44px hit targets over the fabric. */
+.yh-cloth{position:relative;width:min(100%,364px);margin-inline:auto;background:#e7f1ff;border-radius:15px}
+.yh-cloth>svg{display:block;width:100%;height:auto}
+.yh-cloth button{position:absolute;transform:translate(-50%,-50%)}
+.yh-cloth .yh-near,.yh-cloth .yh-far{background:none;border:0;padding:0}
+.yh-left button{left:14.333%}
+.yh-right button{left:85.667%}
+.yh-far{top:15.625%}
+.yh-near{top:87.05%}
+.yh-cloth button span{display:grid;place-items:center;width:28px;height:28px;background:#fff;border:2px dashed #285ab6;border-radius:50%;color:white}
+.yh-cloth .yh-right button span{border-radius:6px;border-color:#b34d24}
+.yh-cloth button.yh-near span{background:#4269c6;border:2px solid white;box-shadow:0 0 0 1.5px #2454a9}
+.yh-cloth .yh-right .yh-near span{background:#e6723e;box-shadow:0 0 0 1.5px #b34d24}
+.yh-cloth button.yh-near[aria-pressed=true] span{outline:3px solid #173c78;outline-offset:4px}
+.yh-cloth button.yh-far:disabled span{background:#18815d;border:2px solid #fff}
+.yh-cloth button.yh-smooth{top:35%;left:50%;background:#fff9e4;border-color:#dbad58;color:#814d14;padding:4px 10px}
+.yh-cloth button.yh-smooth:disabled{color:var(--yh-green);border-color:#82b9a2}
+
+/* Collaborative play and telling an adult what happened. */
+.yh-help{padding:9px 9px 10px;margin-bottom:10px}
+.yh-help>svg{display:block;width:min(100%,365px);height:auto;margin:3px auto 0}
+.yh-say span{font-size:15px;line-height:1.5;font-weight:550;min-height:70px}
+.yh-say span svg{flex:none}
+.yh-offers{margin-inline:auto;max-width:330px}
+.yh-offers button{padding:3px 8px;min-height:54px}
+.yh-offers button>svg{width:min(100%,53px);height:48px}
+.yh-offers button:disabled{opacity:.78}
+.yh-offers button:disabled svg.lucide-check{color:#18735a;width:30px}
+.yh-three,.yh-reports{max-width:395px;margin-inline:auto}
+.yh-three button{flex-direction:column;gap:3px}
+.yh-three button:first-child{color:#9c4022;border-color:#eab699;background:#fff1df}
+.yh-three button:disabled{background:#e3f9ed;color:#12644c;opacity:1;border-color:#9ad5bb}
+.yh-reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.yh-reports>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.yh-reports button{padding:4px 2px;flex-direction:column;gap:2px;font-size:14px}
+.yh-reports button>svg{width:min(42px,90%);height:38px}
+.yh-reports button[aria-pressed=true]{background:#e5efff;box-shadow:inset 0 0 0 1px #3159c9;border-color:#3159c9}
+.yh-reports button:disabled[aria-pressed=true]{background:#e2f5eb;box-shadow:inset 0 0 0 1px #37805d;border-color:#37805d;color:#12684f}
+
+/* Napkins stay visibly separate even when there are two on a small place setting. */
+.yh-dinner{padding-inline:8px}
+.yh-table{gap:6px;background:linear-gradient(transparent 36%,#c18c57 36%,#f8d598 38%,#f8d598 98%,#b88657 98%);border-radius:15px;padding:0 4px 10px}
+.yh-table button{background:transparent;border-color:transparent;flex-direction:column;padding:0 0 7px;gap:0}
+.yh-guest{display:grid;place-items:end center;width:100%;height:clamp(53px,17cqw,72px)}
+.yh-guest svg{display:block;width:76%;max-width:65px;height:100%}
+.yh-guest>span{display:grid;place-items:center;margin-bottom:3px;background:#f3f7fd;border:1.5px dashed #7793b5;border-radius:14px 14px 6px 6px;font-size:13px;color:#475e7d;width:90%;height:69%}
+.yh-setting{position:relative;width:100%;display:flex;align-items:center;justify-content:center;min-height:clamp(62px,20cqw,90px);background:#ffedc7;border-radius:14px}
+.yh-setting i{width:62%;aspect-ratio:1;border:2px solid #82b9d4;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #cfe1ed;background:#f6faff;border-radius:50%}
+.yh-linen{position:absolute;bottom:0;inset-inline:0;display:flex;justify-content:center;gap:1px}
+.yh-linen svg{width:min(46%,35px)}
+.yh-sideboard{justify-content:space-between;margin:10px 0 0;gap:4px}
+.yh-hand{min-width:68px;gap:3px;font-size:14px;color:#35516f}
+.yh-hand>svg.lucide{width:28px;height:28px}
+.yh-hand svg+svg{width:29px}
+.yh-sideboard button{background:#fff5d9;color:#815129;border-color:#d5a763;flex-direction:column;gap:1px;padding:3px 12px;font-size:14px;min-width:98px}
+.yh-sideboard button>span{height:30px;display:flex;gap:2px}
+.yh-sideboard button svg{width:clamp(18px,8cqw,25px)}
+
+@container young-health (max-width:460px){
+  .yh-heading{gap:4px 8px}
+  .yh-heading strong{font-size:16px}
+  .yh-tray{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px}
+  .yh-tray button{padding:4px 0}
+  .yh-tray button>svg{height:44px}
+  .yh-bowls{gap:5px}
+  .yh-basket{font-size:14px}
+  .yh-basket>svg{width:24px;height:24px}
+  .yh-three button{font-size:14px;padding:5px 0}
+  .yh p[role=status]{font-size:14px}
+  .yh-train button{font-size:15px;padding:7px 10px}
+}
+@container young-health (max-width:342px){
+  .yh-shift{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .yh-shift>div:nth-child(2){order:0}
+  .yh-shift .yh-main{grid-column:1/-1;justify-self:center}
+  .yh-reports>div{grid-template-columns:1fr}
+  .yh-reports button{flex-direction:row;font-size:13px;gap:4px}
+  .yh-reports button>svg{width:28px;height:32px}
+  .yh-say span,.yh-fetch>div{padding:5px 7px;font-size:14px}
+  .yh-beats{gap:5px}
+  .yh-puppet button,.yh .yh-change{padding-inline:8px;gap:4px}
+  .yh-boxes{padding-inline:0;gap:6px}
+  .yh-shelf,.yh-help,.yh-dinner{padding-inline:6px}
+}
+@container young-health (max-width:280px){
+  .yh-train{gap:5px}
+  .yh-train button{padding:6px;gap:3px}
+  .yh-train button svg{width:18px}
+  .yh-train button:last-child,.yh-train button:first-child{min-width:59px}
+  .yh-beats{gap:3px}
+  .yh-beats button{font-size:13px}
+  .yh-bowls{gap:1px}
+  .yh-basket{font-size:13px;gap:1px;padding-top:6px}
+  .yh-basket>svg{margin:0;width:21px;height:21px}
+  .yh-offers{gap:6px}
+  .yh-offers button{padding:3px}
+  .yh-say span{font-size:13px}
+  .yh-sideboard button{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .yh *,.yh *:before,.yh *:after{animation:none!important;transition:none!important}
+}

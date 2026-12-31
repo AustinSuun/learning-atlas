@@ -11,8 +11,8 @@ export const senior: Lesson[] = [
     minutes: 3,
     hook: "Tür 和 Turm 的开头同样是 T，后面的元音该怎样分开读？",
     body: "试读长 ü，先持续发一个清楚的 i 音，舌头保持靠前，再把嘴唇拢圆。普通话里“鱼”的元音可作起点。德语 u 的舌位更靠后，写 ü 时两点要一起保留。",
-    example: "Tür（门）的 ü 接近刚练的长音。Turm（塔）里只有 u，舌头往后收。把两词的元音单独读一遍，别只记住嘴唇都圆。",
-    quiz: ["老师示范了长 ü。下面哪个词中有这个元音？", "grün（绿色的）", "gut（好的）", "gern（乐意）", "grün 中的 ü 有两点，嘴唇圆、舌位靠前。gut 的 u 舌位偏后，gern 写的则是 e。"],
+    example: "先读 Tür（门），把长 ü 单独拖出来，舌头在前、嘴唇拢圆。再读 gut（好），保持圆唇，舌头往后收，发长 u。两音都能拖长，分辨它们靠的是舌位。最后再把两个元音放回词里，检查 Tür 上的两点有没有写全。",
+    quiz: ["先保持舌位靠前，再把嘴唇拢圆，试读长 ü。哪张词卡上的元音适合练这个音？", "grün（绿色的）", "gut（好的）", "gern（乐意）", "grün 中的 ü 有两点，嘴唇圆、舌位靠前。gut 的 u 舌位偏后，gern 写的则是 e。"],
     refs: [
       ["german-de-di", "Kapitel Eins: Das Alphabet", "https://coerll.utexas.edu/dib/pho.php?k=1"],
       ["german-de-di", "Kapitel 2 · Aussprache · Umlaut", "https://coerll.utexas.edu/dib/pho.php?k=2"],
@@ -51,7 +51,7 @@ export const senior: Lesson[] = [
     minutes: 3,
     hook: "新生见到同龄室友和第一次接待自己的老师，问名字的方式一样吗？",
     body: "同伴间约好用非正式称呼时，可以说 Hallo! Wie heißt du? 初次礼貌询问成年人常说 Guten Tag! Wie heißen Sie? 这里 du 是你，敬称 Sie 要大写，动词形式也一起换。",
-    example: "同学主动说 Hallo, ich bin Ben. 你可以接 Hallo! 见到负责登记的老师，先说 Guten Tag! 再用 Wie heißen Sie? 确认姓名。",
+    example: "新同学介绍自己，接着问 Hallo! Wie heißt du? 你可以回答 Ich heiße Lin. 换成接待员礼貌登记一位访客的名字，问 Guten Tag! Wie heißen Sie? 逐词对齐两句，Wie 都没变，称呼和变位动词要成对更换。",
     quiz: ["第一次礼貌询问学校接待员姓名，用哪句最合适？", "Guten Tag! Wie heißen Sie?", "Hallo! Wie heißt du?", "Guten Tag! Wie heißt Sie?", "选敬称 Sie，就要配 heißen。du 的称呼比较熟络，heißt 是跟 du 走的形式。问候说得正式，也不能省略后面的变化。"],
     refs: [
       ["german-secondary", "第 16 页 · 表 4 生活与情感 · 社交和旅行"],
@@ -71,7 +71,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "对方听到了你的名字，接着问 Woher kommst du? 还要再报一次姓名吗？",
     body: "Wie heißt du? 问名字，答 Ich heiße 加姓名。Woher kommst du? 问来自哪里，可以答 Ich komme aus 加城市名。只用熟悉的城市练习，先把两种信息分开。",
-    example: "同学叫 Lin，来自青岛。她先说 Ich heiße Lin. 对方问 Woher kommst du? 她补充 Ich komme aus Qingdao. 两句的动词提示了接下来要说的信息。",
+    example: "新同学问 Wie heißt du? 你看着姓名栏回答 Ich heiße Mei. 接着他问 Woher kommst du? 这回要看城市栏，答 Ich komme aus Hangzhou. 提问时用 du，轮到自己回答就换成 ich，动词也一起换。",
     quiz: ["练习中你叫 Bo，来自成都。对方问 Woher kommst du? 怎样直接回答？", "Ich komme aus Chengdu.", "Ich heiße Bo.", "Ich komme aus Bo.", "Woher 指来源，aus 后要接这次的城市 Chengdu。报名字没有回答来源，把 Bo 放在 aus 后又混淆了姓名和地点。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 个人生活 · 朋友、计划与安排"],
@@ -91,7 +91,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "说“我准备好了”是 Ich bin bereit. 把我换成我们，bin 还留着吗？",
     body: "sein 表示“是”或连接状态。常见搭配有 ich bin、du bist、er 或 sie 单数用 ist、wir sind。先确定主语，再选变化后的动词，最后接状态词。",
-    example: "bereit 是准备好的。我一个人说 Ich bin bereit. 和伙伴站在一起，改成 Wir sind bereit. 单独介绍 Lina 的状态，则是 Lina ist bereit.",
+    example: "bereit 表示准备好的。我独自答 Ich bin bereit. 若要问坐在对面的朋友，先配好 du bist，再把动词调到句首。换成介绍 Lina，就用 Lina ist bereit. 若要说我们都在这儿，改成 Wir sind hier. 注意人数和视角如何影响动词。",
     quiz: ["同桌问你准备好了没，指着你一人用 du。哪句搭配正确？", "Bist du bereit?", "Bin du bereit?", "Sind du bereit?", "du 的固定搭配是 bist，放到句首提问仍保持这个形式。bin 配 ich，sind 可配 wir 或礼貌的 Sie。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 学校生活 · 班级、学科和社团"],
@@ -110,7 +110,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "lernen（学习）里，换掉哪一部分才能说“你学习”？",
     body: "先拿常见的规则动词练习。去掉不定式末尾 -en，给词干加人称词尾。ich 用 -e，du 用 -st，er、sie 单数用 -t，wir 用 -en。另一些词干有特殊拼法，需要再查。",
-    example: "lernen 留下 lern。Ich lerne Deutsch. 我学德语。Du lernst Deutsch. 你学德语。换成我们 Wir lernen Deutsch. 又回到了和原形相同的拼写。",
+    example: "给 lernen 去掉 -en，留下 lern-。Ich lerne Deutsch.（我学德语。）换成 Du lernst Deutsch. 和 Wir lernen Deutsch. 三句的词干相同。再把主语换成 Lina，写 Lina lernt Deutsch. 她的名字也可以用 sie 代替。",
     quiz: ["spielen 是玩。要说“她下棋”，Sie ___ Schach. 这里 Sie 指一名女孩。", "spielt", "spielst", "spielen", "她是第三人称单数，spiel 后接 -t。spielst 配 du。句首的 Sie 也可能是敬称，但题目已经明确只在谈她。"],
     refs: [
       ["german-secondary", "第 16 页 · 表 4 学业与发展 · 学习和未来规划"],
@@ -129,7 +129,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "Am Montag 已经有两个单词，为什么后面还能紧跟动词？",
     body: "德语普通主句陈述语序里，变了人称的动词通常占第二个句子成分。一个时间短语就算一个成分。把时间移到句首，动词紧跟它，若主语还没出现，就放在动词之后。",
-    example: "Wir lernen am Montag Deutsch. 想强调星期一，先把 am Montag 整组搬到句首。保留动词的第二位，变成 Am Montag lernen wir Deutsch.",
+    example: "把 Wir lernen am Montag Deutsch. 放进格子，每格是一组能一起移动的词。\nWir｜lernen｜am Montag｜Deutsch.\nAm Montag｜lernen｜wir｜Deutsch.\n第二行把“星期一”整组移到开头。Am Montag 虽有两个词，却只占一格。变位动词 lernen 仍在第二格，主语 wir 跟在后面。",
     quiz: ["Morgen 表示明天。要用它开头改写 Ich spiele Schach. 哪句合适？", "Morgen spiele ich Schach.", "Morgen ich spiele Schach.", "Morgen spielen ich Schach.", "Morgen 占第一个位置，紧接与 ich 配合的 spiele，再放 ich。先写 ich 会把动词挤到第三个成分，spielen 又没按人称变化。"],
     refs: [
       ["german-secondary", "第 15 页 · 表 3 实用信息类 · 对话与邮件"],
@@ -148,8 +148,8 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同伴说 Wir lernen heute. 你要确认“今天学吗”和追问“什么时候学”，开头分别放什么？",
     body: "只需对方答是或否时，把变位动词放到句首。缺一条信息时，先放问词，再放变位动词。Wann 问时间，Wo 问地点，后面再接主语。",
-    example: "确认是否今天学，问 Lernen wir heute? 已经想确定具体时间，拿 Wann 换掉时间部分，问 Wann lernen wir? 这次需要对方给时间。",
-    quiz: ["你知道同伴们要下棋，只想问在哪儿下。哪句直接询问地点？", "Wo spielen wir Schach?", "Wann spielen wir Schach?", "Spielen wir Schach?", "Wo 对应地点。Wann 只问时间。以 Spielen 开头的问句更像确认是否下棋，不要求回答位置。"],
+    example: "先读 Wir lernen heute in der Schule.（我们今天在学校学习。）要核实这件事，问 Lernen wir heute in der Schule? 已知地点，盖住 heute 问时间，可问 Wann lernen wir in der Schule? 已知时间，盖住 in der Schule 问地点，可问 Wo lernen wir heute?",
+    quiz: ["你和同伴已约好一起下棋，想问“我们在哪儿下棋”。哪句直接询问地点？", "Wo spielen wir Schach?", "Wann spielen wir Schach?", "Spielen wir Schach?", "Wo 对应地点。Wann 只问时间。以 Spielen 开头的问句更像确认是否下棋，不要求回答位置。"],
     refs: [
       ["german-secondary", "第 15 页 · 表 3 实用信息类 · 对话与邮件"],
       ["german-de-gi", "interrogatives • Fragen", "https://coerll.utexas.edu/gg/gr/con_05.html"],
@@ -185,9 +185,9 @@ export const senior: Lesson[] = [
     needs: ["german-noun"],
     minutes: 4,
     hook: "die Tasche 是一个包，die Bücher 为什么是好几本书？",
-    body: "单数第一格的阴性名词和复数第一格名词都能带 die。确认数量要看名词本身的单复数形式。学词时同时记冠词、单数和复数，别给所有词机械添同一个词尾。",
-    example: "das Buch 对应 die Bücher，既添 -er 又把 u 变成 ü。die Tasche 对应 die Taschen，冠词不变，末尾多了 n。两组都从一个变成多个。",
-    quiz: ["已知 der Stift 的复数是 Stifte。哪一组表示几支笔？", "die Stifte", "der Stift", "die Stift", "名词先换成复数 Stifte，再搭配复数第一格定冠词 die。只换冠词没改名词会留下错误的 die Stift，der Stift 仍是单数。"],
+    body: "第一格里，单数阴性名词和复数名词都能带 die。确认数量时，先查这项物品的单数和复数怎么写，再把冠词、名词放在一起核对。德语名词有不同的复数形式，记生词时可以一起记下。",
+    example: "das Buch（这本书）变成 die Bücher（这些书），冠词改变，名词添 -er，u 还变成 ü。对照 die Blume（这朵花）和 die Blumen（这些花），两边冠词相同，提示数量的是名词末尾多出的 n。",
+    quiz: ["词典列 der Stift（笔），复数形式 Stifte。给先前提过的那几支笔写带定冠词的第一格标签，哪组正确？", "die Stifte", "der Stift", "die Stift", "名词先换成复数 Stifte，再搭配复数第一格定冠词 die。只换冠词没改名词会留下错误的 die Stift，der Stift 仍是单数。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 学校生活 · 班级、学科和社团"],
       ["german-de-gi", "nouns plural • Der Plural", "https://coerll.utexas.edu/gg/gr/no_03.html"],
@@ -205,7 +205,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "刚拿出一支笔介绍给朋友，为什么说 Das ist ein Stift?",
     body: "在 Das ist …（这是……）后介绍一个没有特指的可数物品，阳性和中性单数第一格用 ein，阴性用 eine。先查该名词原来的定冠词，再选形式。",
-    example: "die Tasche 是阴性，所以说 Das ist eine Tasche. 换成中性的 das Buch，说 Das ist ein Buch. 句首 Das 指“这”，不替后面的物品决定性别。",
+    example: "从 die Lampe（灯）和 der Stift（笔）开始，分别改说一个未指明的物品。写 Das ist eine Lampe. 和 Das ist ein Stift. 两句开头都有 Das，物品前的冠词却不同。再看 das Fenster（窗户），中性也用 ein，写 Das ist ein Fenster.",
     quiz: ["已知 die Karte 是卡片。第一次给同学看一张卡片，补全 Das ist ___ Karte.", "eine", "ein", "einen", "Karte 是阴性，这里又在作身份判断，用第一格 eine。ein 用于阳性或中性，einen 是阳性第四格形式。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 社会生活 · 旅游、餐饮与购物"],
@@ -223,7 +223,7 @@ export const senior: Lesson[] = [
     needs: ["german-noun", "german-verb"],
     minutes: 5,
     hook: "同一支笔，为什么在 Der Stift ist hier 和 Ich suche den Stift 里冠词不同？",
-    body: "先看这支笔在句中做什么。阳性单数作主语时定冠词是 der。作 suchen（寻找）的直接宾语，换成第四格 den。阴性 die、中性 das 在同样变化中保持原样。",
+    body: "词典里的 der Stift（笔）是阳性单数第一格。让它作主语，写 der。让它作 suchen（寻找）的直接宾语，改用第四格 den。这里改变的是它在句中的角色，名词的语法性没有变化。单数阴性 die 和中性 das 在这两种格里恰好同形。",
     example: "Der Stift ist hier. 笔在这里，笔是主语。Ich suche den Stift. 我在找笔，动作指向笔。若找的是包，则说 Ich suche die Tasche.",
     quiz: ["der Schlüssel 表示钥匙。要说“我们在找那把钥匙”，Wir suchen ___ Schlüssel.", "den", "der", "das", "做寻找动作的是 wir。钥匙是直接宾语，阳性单数 der 改成 den。das 适用于中性名词，不能把钥匙重新分到中性。"],
     refs: [
@@ -243,7 +243,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同伴问你有没有一支笔，为什么说 Ich habe keinen Stift?",
     body: "haben（有）后面用第四格。否定一个没有特指的名词，可以用 kein 这一组形式。阳性单数用 keinen，阴性用 keine，中性用 kein，词尾随性和格一起选。",
-    example: "Ich habe einen Stift. 我有一支笔。把 einen 换成 keinen，就说没有笔。换成 die Tasche，肯定是 eine Tasche，否定用 keine Tasche.",
+    example: "Ich habe einen Stift. 我有一支笔。给 einen 前加 k，得到 Ich habe keinen Stift. 我没有笔。换成 die Tasche，先写 Ich habe eine Tasche. 否定时是 Ich habe keine Tasche. 看第四格里的 einen 和 eine，可以帮你判断否定词的结尾。",
     quiz: ["das Heft 是练习本。你没有练习本，Ich habe ___ Heft. 应填哪项？", "kein", "keinen", "keine", "Heft 是中性，第四格仍选 kein。keinen 用在阳性单数，keine 可用于阴性或复数，这里两者都不合。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 个人生活 · 朋友、计划与安排"],
@@ -262,8 +262,8 @@ export const senior: Lesson[] = [
     needs: ["german-accusative"],
     minutes: 5,
     hook: "Ich gebe dem Lehrer das Buch. 收书的人和送出的书，冠词各管什么？",
-    body: "geben 表示给。先问“给谁”，接受者常用第三格，单数 der 或 das 变 dem，die 变 der。再问“给什么”，交出去的物品用第四格。这里重点看两组名词的角色。",
-    example: "老师 der Lehrer 收书，第三格是 dem Lehrer。书 das Buch 是给出的东西，第四格仍是 das Buch。合成 Ich gebe dem Lehrer das Buch.",
+    body: "给出一件东西，画一支从送东西的人指向收东西的人的箭头。动词 geben 后，收件人回答 Wem?（给谁），用第三格。单数 der 或 das 变成 dem，die 变成 der。传过去的东西回答 Was?（什么），用第四格。",
+    example: "Ich gebe dem Kind den Ball.（我把球给那个孩子。）收球的是 das Kind，换成第三格 dem Kind。交出去的是 der Ball，换成第四格 den Ball。收件人换成 die Lehrerin（女教师），只改收件人一栏，得到 Ich gebe der Lehrerin den Ball.",
     quiz: ["die Frau 指这位女士，der Stift 是笔。补全“我把笔给这位女士”。Ich gebe ___ Frau ___ Stift.", "der / den", "die / der", "den / dem", "收笔人是阴性第三格 der Frau。笔是阳性第四格 den Stift。只看词典里的 die 和 der 会漏掉两种格变化。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 学校生活 · 班级、学科和社团"],
@@ -302,7 +302,7 @@ export const senior: Lesson[] = [
     hook: "星期五和八点前面都要用 am 吗？",
     body: "先拆分日程。单独说明星期几，常在日名前放 am。表示具体几点开始，常在钟点前放 um。说一整项活动时，可以依次说日子、时间，再核对是否需要补上上午或下午。",
     example: "Montag 是星期一。am Montag 是周一，um acht Uhr 是八点。约周一早上八点，可以写 am Montag um 8 Uhr。若改到下午六点，日程里可写 um 18 Uhr。",
-    quiz: ["Freitag 是星期五。想约星期五上午九点半，哪项合适？", "am Freitag um halb zehn", "um Freitag am halb zehn", "am Freitag um halb neun", "星期用 am，时刻用 um。九点半离十点还有半小时，选 halb zehn。halb neun 会让同伴提前一小时到。"],
+    quiz: ["大家已约好星期五上午见。Freitag 是星期五。现在要写清“星期五九点半”，哪项合适？", "am Freitag um halb zehn", "um Freitag am halb zehn", "am Freitag um halb neun", "星期用 am，时刻用 um。九点半离十点还有半小时，选 halb zehn。halb neun 会让同伴提前一小时到。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 个人生活 · 朋友、计划与安排"],
       ["german-de-gi", "telling time • Die Uhrzeiten", "https://coerll.utexas.edu/gg/gr/cas_04.html"],
@@ -320,8 +320,8 @@ export const senior: Lesson[] = [
     needs: ["german-v-two"],
     minutes: 4,
     hook: "Ich kann heute kommen. 里面有两个动词，哪一个随主语变化？",
-    body: "普通陈述句中，情态动词负责变位，通常排第二个成分。表示具体动作的不定式放到句尾。können 表示能或可以，müssen 表示必须。先分清意愿、能力或要求，再排词。",
-    example: "我要学习是 Ich muss lernen. 加上今天，写 Ich muss heute lernen. 如果是我们，换成 Wir müssen heute lernen. 句尾的 lernen 仍保留完整形式。",
+    body: "先把一句话里的两个动作词分工。können 表示能或可以，müssen 表示必须。这样的情态动词随主语变位，普通陈述句中通常占第二个成分的位置。实际要做的动作保留不定式，放在句尾。",
+    example: "我必须学习，用 Ich muss lernen. 加上时间，写 Ich muss heute lernen. 改成“我们必须学习”，再强调今天，得到 Heute müssen wir lernen. 负责变位的 muss 改成 müssen，lernen 一直用原形收尾。",
     quiz: ["已知 wir 配 können。要说“明天我们可以来”，用 Morgen 开头，怎样排？", "Morgen können wir kommen.", "Morgen wir können kommen.", "Morgen kommen wir können.", "Morgen 占首位，第二位留给变位后的 können。主语 wir 随后出现，kommen 表示实际动作，放在句尾。两动词不能互换分工。"],
     refs: [
       ["german-secondary", "第 16 页 · 表 4 学业与发展 · 学习和未来规划"],
@@ -339,9 +339,9 @@ export const senior: Lesson[] = [
     needs: ["german-v-two"],
     minutes: 4,
     hook: "听见 Ich rufe dich an. 去查词典，为什么要把末尾的 an 带上？",
-    body: "anrufen 表示打电话。在普通现在时主句中，动词部分变位，前缀 an 留在句尾。查词时把前缀接回原形前面，就能恢复完整词义。先确认词典标的是可分动词。",
-    example: "Wir rufen Ben an. 中 rufen 和 an 合成 anrufen，整句是“我们给本打电话”。换成我，写 Ich rufe Ben an. 只有动词部分随人称变化。",
-    quiz: ["aufstehen（起床）也是可分动词。说“我七点起床”，哪句合适？", "Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich stehe auf um sieben Uhr auf.", "普通主句先把 stehe 放在第二位，时间放中间，句尾只留一次 auf。不能把前缀粘在变位动词前或重复两次。"],
+    body: "anrufen 表示打电话，是可分动词。在普通现在时主句中用它作变位动词，后半部 rufen 随主语变，前缀 an 留在句尾。若前面已有变位的情态动词，可分动词就作为一个完整的不定式放在句尾。",
+    example: "Ich rufe Ben an.（我给本打电话。）读到句尾，把 an 和 rufe 对回词典里的 anrufen。若想说“我能给本打电话”，让 kann 占第二个位置，写 Ich kann Ben anrufen. 这次不定式留在句尾，an 和 rufen 又合在一起。",
+    quiz: ["aufstehen（起床）也是可分动词。说“我七点起床”，哪句合适？", "Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich stehe um sieben Uhr.", "aufstehen 是起床。ich 配 stehe，时间放在中间，句尾还要接上 auf。若只写 stehe，就只剩下 stehen（站着）这个动词。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 个人生活 · 朋友、计划与安排"],
       ["german-de-gi", "separable prefix verbs • Präsens - Trennbare Verben", "https://coerll.utexas.edu/gg/gr/v_04.html"],
@@ -359,7 +359,7 @@ export const senior: Lesson[] = [
     minutes: 5,
     hook: "同样有“走”，在大厅里走和走进大厅，德语选格有什么差别？",
     body: "in 作双向介词时，问 Wo? 表示活动所在的范围，常用第三格。问 Wohin? 表示进入的目标，常用第四格。关键看位置关系有没有从外到内发生变化。",
-    example: "die Halle 是大厅。Ich gehe in der Halle auf und ab. 我在大厅里来回走，范围没变，用 der Halle。Ich gehe in die Halle. 我走进大厅，目标用 die Halle.",
+    example: "die Schule 是学校。Ich laufe in der Schule. 学校是跑动的范围，人始终在里面，用第三格 der Schule。Ich laufe in die Schule. 把学校当成跑进去的目标，用第四格 die Schule。两句的动词都是 laufe，区别要在图上看路线有没有从外面指向里面。",
     quiz: ["die Bibliothek 是图书馆。你已经坐在馆内，补全 Ich lerne in ___ Bibliothek.", "der", "die", "den", "学习发生在馆里，问的是 Wo。阴性单数第三格用 der。die 会让人按目的地理解，den 也不是这个阴性单数名词所需的形式。"],
     refs: [
       ["german-secondary", "第 14 页 · 表 2 日常生活 · 房屋与交通时刻表"],
@@ -378,7 +378,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "Ich bin müde. 接在 weil 后面当原因，bin 为什么跑到了最后？",
     body: "主句说明决定，逗号后用 weil（因为）引出原因。这个从句里，变位动词通常移到末尾。先把理由写成独立句，再把变位动词圈出来移到从句最后。",
-    example: "Ich bleibe zu Hause. 我留在家。原因是 Ich bin müde. 我累了。把 bin 移到 müde 后，合成 Ich bleibe zu Hause, weil ich müde bin.",
+    example: "主句 Ich bleibe zu Hause.（我待在家。）再写理由 Ich bin müde.（我累了。）把第二句的三个词排成卡片，先取出会随 ich 变化的 bin，留下 ich müde。前面加 weil，末尾放回 bin，合成 Ich bleibe zu Hause, weil ich müde bin. 拆回独立句时，bin 又回到第二个位置。",
     quiz: ["今天不来上课的理由是 Ich bin krank.（我生病了）。接在逗号后该怎么写？", "weil ich krank bin", "weil ich bin krank", "weil bin ich krank", "用 weil 引出原因后，按标准书面从句语序把 bin 放到末尾。保留主句第二位或把它移到主语前，都没有完成调整。"],
     refs: [
       ["german-secondary", "第 15 页 · 表 3 实用信息类 · 对话与邮件"],

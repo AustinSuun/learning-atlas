@@ -1,10 +1,12 @@
 import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
-import {existsSync} from 'node:fs'
+import {existsSync,readdirSync} from 'node:fs'
+import {workshops} from '../src/labs/workshops'
 import {labGroups,labIndex} from '../src/labIndex'
 import {labelGroups,cardTitle} from '../src/labels'
 import {activeSubjects,school,forSubject} from '../src/core'
 import {courseScope,searchIndex} from '../src/search'
+import {grades} from '../src/ages'
 
 test('动手课对应真实知识点，模块和标题齐全，每门学科都能动手',()=>{
   const seen=new Set<string>()
@@ -23,6 +25,23 @@ test('动手课对应真实知识点，模块和标题齐全，每门学科都�
   }
   assert.deepEqual(subjects,new Set(activeSubjects))
   assert.equal(seen.size,labIndex.size)
+})
+
+test('学前与小学一、二年级起步的短课都有配套动手活动',()=>{
+  for(const l of school.points.values()){
+    const start=grades(l)?.[0]
+    if(start!==undefined&&start<=2)assert.ok(labIndex.has(l.id),l.id+' 缺少动手活动')
+  }
+})
+
+test('各动手课目录已经注册，目录条目不会被同名模块覆盖',()=>{
+  const files=readdirSync(new URL('../src/labs/catalogue/',import.meta.url))
+    .filter(n=>n.endsWith('.ts')).map(n=>n.slice(0,-3))
+  assert.deepEqual(new Set(files),new Set(Object.keys(workshops)))
+  for(const [group,labels] of Object.entries(workshops)){
+    assert.ok(Object.keys(labels).length)
+    assert.deepEqual(labGroups[group],labels)
+  }
 })
 
 test('科技树短标题有效、同科无歧义，原课名保持可检索',()=>{

@@ -10,8 +10,8 @@ export const college: Lesson[] = [
     needs: ["french-object"],
     minutes: 5,
     hook: "同一个 cours，为什么能说 le cours qui commence，也能说 le cours que je prépare？",
-    body: "把要修饰的名词放回后面的小句，看看它承担什么工作。它自己做动作，用 qui。已有别的主语做动作，它是直接承受者，用 que。que 遇元音或哑音 h 省音为 qu’。",
-    example: "Le cours commence. 课程开始，cours 是主语，写 le cours qui commence。Je prépare le cours. 我准备这门课，主语是 je，课程是直接宾语，写 le cours que je prépare。",
+    body: "把要说明的名词放回从句，先找主语。若要补的是主语，用 qui。若从句已有主语，要补的是直接宾语，用 que。再检查后面的发音，que 遇元音或哑音 h 会缩成 qu’，qui 仍保留 i。",
+    example: "用同一个名词 le cours（课）试两次。Le cours commence. 课程自己作主语，写 le cours qui commence。Je prépare le cours. 已有主语 je，课程是准备的对象，写 le cours que je prépare。若换成 Elle prépare le cours.，把 que 和 elle 连起来写成 le cours qu’elle prépare。",
     quiz: ["Les étudiants organisent la visite. 学生组织参观。要表达“学生组织的这次参观”，应写 la visite ___ les étudiants organisent。", "que", "qui", "qu’", "les étudiants 已承担 organisent 的主语，visite 补的是直接宾语，选 que。qui 会再提供一个主语。les 以辅音开头，que 不省音。"],
     refs: [
       ["french-secondary", "法语Ⅱ · 第 17 页 · 关系代词"],
@@ -28,8 +28,8 @@ export const college: Lesson[] = [
     needs: ["french-place", "french-plan"],
     minutes: 4,
     hook: "Tu vas au laboratoire ? 回答“是的，我去那里”，怎么省去整个地点？",
-    body: "用 y 接替刚出现的地点短语，例如 au laboratoire、à la bibliothèque 或 dans la salle。只有一个变位动词时，y 放在它前面。je 紧靠 y 时省音写 j’y。",
-    example: "Tu vas à la bibliothèque ? 你去图书馆吗？把 Je vais à la bibliothèque. 中的整段地点换成 y，放到 vais 前，写 Oui, j’y vais.",
+    body: "地点刚说过，想接着说“在那里”或“去那里”，可以把含介词的整个地点短语换成 y。先练只有一个变位动词的肯定陈述句，把 y 放在动词前。若 je 紧接 y，写成 j’y。",
+    example: "比较 Elle visite la bibliothèque. 和 Elle travaille à la bibliothèque. 第一句是她参观图书馆，la bibliothèque 是直接宾语，写 Elle la visite. 第二句是她在图书馆工作，替换的是 à la bibliothèque 整组，写 Elle y travaille. 名词一样，承担的作用不同。",
     quiz: ["Nous travaillons dans cette salle. 我们在这间教室工作。把地点换成“在那里”，哪句合适？", "Nous y travaillons.", "Nous travaillons y.", "Nous la travaillons.", "dans cette salle 是地点，整段换成 y 并放到 travaillons 前。la 会把教室当成动词直接作用的对象，句末也不是 y 在本句的位置。"],
     refs: [
       ["french-secondary", "法语Ⅰ · 第 14 页 · 副代词"],
@@ -47,7 +47,7 @@ export const college: Lesson[] = [
     minutes: 4,
     hook: "书摊上有人问“你拿几本手册”，为什么只说数字还不够组成完整答句？",
     body: "接着谈前面提过的同类物品时，可以用 en 代替数量所指的名词，明确的数词要留下。只有一个变位动词时 en 放在它前面，je 紧接 en 写成 j’en。",
-    example: "Je prends deux brochures. 我拿两本手册。保留 deux，把 brochures 的信息交给 en，移到 prends 前，得到 J’en prends deux. 我拿两本。",
+    example: "你有四本小册子，先说 J’ai quatre brochures. 盖住 brochures，只留下表示数量的 quatre。在 ai 前补上 en，主语 je 紧靠 en 时省音，得到 J’en ai quatre. 若只说 J’en ai.，听者知道你有小册子，却还不知道有几本。",
     quiz: ["Vous avez des billets ? 你们有票吗？要用 en 回答“我们有三张”，哪句合适？", "Nous en avons trois.", "Nous en avons.", "Nous y avons trois.", "en 指回票，trois 报出数量。删掉 trois 就只表示有一些。y 常指回地点，不能在这里替代几张票。"],
     refs: [
       ["french-secondary", "法语Ⅰ · 第 14 页 · 副代词"],
@@ -64,8 +64,8 @@ export const college: Lesson[] = [
     needs: ["french-past", "french-arrive"],
     minutes: 5,
     hook: "“大家正说着话，主任到了。”两个动作都在过去，时态要一样吗？",
-    body: "先看叙述视角。正在持续的背景常用未完成过去时，推进故事的完整事件常用复合过去时。规则动词的未完成过去时可从现在时 nous 形式去掉 -ons，配 ils 或 elles 加 -aient。",
-    example: "nous parlons 去尾得 parl，换成 ils 加 -aient。写 Ils parlaient quand la directrice est arrivée. 当时他们正在交谈，女主任到了。到达是打破背景的事件。",
+    body: "同一件过去的事，可以当作正在展开的背景来讲，也可以当作一个完整事件回顾。前者常用未完成过去时，后者常用复合过去时。练习这里的规则动词，把现在时 nous 形式去掉 -ons，配 ils 或 elles 加 -aient。",
+    example: "Ils ont parlé pendant une heure. 他们交谈了一小时，把整段交谈作为一次事件来讲。换成 Ils parlaient quand la directrice est arrivée. 女主任到达时他们正在交谈。取 nous parlons 中的 parl-，加 -aient，写 parlaient。主任到达是其中一个时点，句子没有说他们随后停没停。",
     quiz: ["nous travaillons 是我们工作。要表达“他们当时正在工作，电话突然响了”，补出 Ils ___ quand le téléphone a sonné.", "travaillaient", "ont travaillé", "travaillent", "句意要求把工作放在进行中的背景里，选 travaillaient。ont travaillé 会把工作整体作为已完成事件陈述，travaillent 又回到了现在。"],
     refs: [
       ["french-secondary", "法语Ⅰ · 第 14 页 · 复合过去时和过去分词配合"],
@@ -84,8 +84,8 @@ export const college: Lesson[] = [
     needs: ["french-order", "french-present"],
     minutes: 4,
     hook: "给教务处写信请求确认时间，怎样把“您能”换成更委婉的“能否请您”？",
-    body: "pouvoir 表示能、可以。礼貌询问时可以用条件式现在时。第一人称单数为 je pourrais，第二人称复数或礼貌称呼为 vous pourriez。疑问倒装要在动词与代词间加连字符。",
-    example: "confirmer l’heure 是确认时间。先写 Vous pourriez confirmer l’heure. 改为倒装问句 Pourriez-vous confirmer l’heure ? 收件人是被请求采取行动的人。",
+    body: "礼貌请求常用 pouvoir（能、可以）的条件式。先确定谁做后面的动作，自己做用 je pourrais，请对方做用 vous pourriez。问句中把变位动词与主语代词倒装，在两者间加连字符。表示接收者的代词仍留在后一个动词前。",
+    example: "想请对方确认时间，先排 Vous pourriez me confirmer l’heure. 对方是主语，me 表示告诉我。交换开头的主语和动词，写 Pourriez-vous me confirmer l’heure ? 若改成“我可以向您确认时间吗”，开头换成 Pourrais-je，接收者也换成 vous。遇到 envoyer 这样的元音开头动词，me 要缩成 m’。",
     quiz: ["envoyer le plan 是发送地图。你想客气地请收件人把地图发给你，选哪句？", "Pourriez-vous m’envoyer le plan ?", "Pourrais-je vous envoyer le plan ?", "Pourriez-je m’envoyer le plan ?", "Pourriez-vous 请对方行动，m’ 表示发给我。Pourrais-je 改成询问自己能否行动，pourriez 又不能与主语 je 搭配。"],
     refs: [
       ["french-secondary", "法语Ⅲ · 第 21 页 · 条件式现在时"],
@@ -104,7 +104,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "通知写 Il faut que vous soyez ici à neuf heures. 这是在确认你已经在场吗？",
     body: "Il faut que 表示必须满足的要求，后面的小句用虚拟式。以 vous 为主语，être 用 soyez，avoir 用 ayez。读通知时先找义务，再找对象和截止时间。",
-    example: "vous êtes ici 是“您在这里”。放入 Il faut que vous soyez ici à neuf heures. 后，意思是“您必须九点在这里”。原句没有保证对方会按时到场。",
+    example: "Vous êtes ici. 陈述“您在这里”。通知改成要求时，先写 Il faut que vous，接着把 être 的形式从 êtes 改为 soyez，最后补上时间，得到 Il faut que vous soyez ici à neuf heures. 这表示您必须九点在这里，不能由此推断您已经到场。",
     quiz: ["通知要求参与者必须持有入场票。补全 Il faut que vous ___ un billet.", "ayez", "avez", "soyez", "持有票要用 avoir，il faut que 后配 vous 写 ayez。avez 是直陈式。soyez 虽为虚拟式，却来自表示“是”的 être。"],
     refs: [
       ["french-secondary", "法语Ⅳ · 语言知识 · 语法 5 虚拟式现在时"],
@@ -124,7 +124,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "Les demandes sont examinées par le jury. 是评审团递交申请，还是评审团审核申请？",
     body: "先找 être 加过去分词，再找 par 引出的执行者。被动句的主语承受动作，分词与它配合。改写为主动句时把执行者移到主语位置，时态保持不变。",
-    example: "demandes 指申请，jury 指评审团。Les demandes sont examinées par le jury. 主语为阴性复数，故用 examinées。改为 Le jury examine les demandes. 可见评审团负责审核。",
+    example: "Les demandes sont examinées par le jury.（申请由评审团审核。）先找 par 后的 le jury，这是做审核的人。在被动句中，les demandes 是阴性复数，分词 examinées 也带 -es。改成主动句，写 Le jury examine les demandes. 现在主语变成单数的评审团，examine 也跟着换成单数，时间没变。",
     quiz: ["Les invitations sont envoyées par le secrétariat. 已知 invitations 是邀请函，secrétariat 是秘书处。谁做了什么？", "秘书处负责寄出邀请函", "秘书处是邀请函的收件方", "邀请函由学生寄给秘书处", "par le secrétariat 标记执行者，envoyées 表示寄出的动作。收件人没有在句中出现，也没有任何词把学生列为寄件人。"],
     refs: [
       ["french-secondary", "法语Ⅲ · 第 21 页 · 被动态"],
@@ -142,7 +142,7 @@ export const college: Lesson[] = [
     minutes: 5,
     hook: "受访者说 Je travaille ici. 你写报道时还能把 je 原样留在转述里吗？",
     body: "这里用现在时引出陈述，先写受访者加 dit que，再把原话中的人称改到报道者的视角。若对方说“我”，转述往往换成对应的 il 或 elle，动词随新主语配合。",
-    example: "Léa 说 « Je travaille ici. » 在同一地点转述，写 Léa dit qu’elle travaille ici. 说话人 Léa 变成从句里的 elle，que 遇元音开头的 elle 写成 qu’elle。",
+    example: "Léa 指着展厅说 « Je suis ici. »（我在这里。）在同一地点向同伴转述，先把 je 指回 Léa，换成 elle，再把 suis 改为 est。que 遇到 elle 省音，合成 Léa dit qu’elle est ici. 若转述时已经走远，ici 可能让听者误认地点，可以改成明确的展厅名称。",
     quiz: ["Paul 说 « Je suis étudiant. » 保留现在时转述，哪句把学生身份准确归给保罗？", "Paul dit qu’il est étudiant.", "Paul dit que je suis étudiant.", "Paul dit qu’il suis étudiant.", "转述中 il 指 Paul，配 est。保留 je 就成了保罗说报道者是学生，suis 又只能与 je 搭配。"],
     refs: [
       ["french-secondary", "法语Ⅲ · 第 21 页 · 直接引语与间接引语"],

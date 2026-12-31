@@ -1,0 +1,46 @@
+.quick-start,.quick-head,.quick-filter,.quick-filter label,.quick-info,.quick-row,.quick-list a{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.quick-start{background:#f3f8ff;border-radius:12px;margin:14px 0 8px;padding:15px 17px;color:#24489f}
+.quick-start b{font-size:16px}
+.quick-start p,.quick-privacy,.quick-finish p{font-size:14px;line-height:1.75;margin:4px 0 0;color:#546787}
+.quick-start a{flex:none;color:#2c51c1;background:#fff}
+.quick-page.wrap{max-width:820px}
+.quick-head{margin:21px 0 18px;flex-wrap:wrap}
+.quick-head h1{font-size:28px;outline:none}
+.quick-head span,.quick-info,.quick-filter{font-size:14px;color:#516487}
+.quick-filter{margin-bottom:16px}
+.quick-filter select{padding:9px;border:1px solid #d4e0f4;border-radius:9px;background:white;max-width:170px;min-height:44px}
+.quick-sheet{padding:28px 34px;line-height:1.75;overflow-wrap:anywhere}
+.quick-sheet h2{font-size:23px;margin-top:9px}
+.quick-info{gap:6px;justify-content:flex-start;flex-wrap:wrap}
+.quick-info span:last-child{font-size:13px;color:#355ac7;background:#eef3ff;border-radius:7px;padding:4px 10px;margin-left:auto}
+.quick-sheet .quiz{padding-top:16px;margin-top:15px}
+.quick-sheet .quiz .question{margin-top:0;font-size:18px}
+.quick-steps{display:flex;gap:6px;margin-bottom:22px}
+.quick-steps span{height:5px;background:#e8edf6;flex:1;border-radius:4px}
+.quick-steps .here{background:#5277eb}
+.quick-steps .ok{background:#36a38c}
+.quick-steps .later{background:#efbe74}
+.quick-row{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.quick-privacy{margin:14px auto;text-align:center}
+.quick-finish>svg{color:#1b8e77}
+.quick-finish p{font-size:16px}
+.quick-list a{padding:12px 0;border-bottom:1px solid var(--line);color:#305892;font-weight:550}
+.quick-list a:last-child{border:none}
+.quick-list a:hover{color:#2251cb}
+.quick-list span{flex:1;min-width:0}
+.quick-list small{display:block;color:var(--muted);font-weight:400}
+@media(max-width:640px){
+ .quick-sheet{padding:17px 15px}
+ .quick-head h1{font-size:24px}
+ .quick-sheet h2{font-size:20px}
+ .quick-start{flex-wrap:wrap;padding:13px}
+ .quick-start .btn{width:100%}
+ .quick-info{font-size:13px}
+ .quick-info span:last-child{margin-left:0}
+ .quick-row{gap:8px}
+ .quick-row .btn{padding:10px 13px;font-size:14px}
+ .quick-row .plain-link{font-size:14px}
+ .quick-privacy{text-align:left}
+ .quick-filter select{max-width:138px}
+ .quick-filter,.quick-filter label{gap:6px}
+}

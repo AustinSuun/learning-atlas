@@ -1,0 +1,162 @@
+import {useState} from 'react'
+import {ArrowLeft,ArrowRight,BookOpenCheck,ChevronDown,ChevronRight,HeartHandshake,LockKeyhole,MessagesSquare,MessageCircleHeart,History,NotebookPen,Trash2} from 'lucide-react'
+import {school} from './core'
+import {gradeLabel} from './ages'
+import {areas} from './subjects'
+import {type Reading} from './model'
+import {memoryLength,reviewQueue,useStudy} from './progress'
+import {lessonLink,link} from './route'
+import {WithLesson} from './WithLesson'
+import {Text} from './Practice'
+import {ReadingTogether} from './ReadingTogether'
+import {Mark,Popup} from './ui'
+import {familyRows,parentMessage} from './companionship'
+import './family.css'
+
+export const familyLink=link('me','family')
+
+function Memory({id}:{id:string}){
+  const {data,keepMemory,failed}=useStudy()
+  const saved=data.memories[id]
+  const [editor,open]=useState<'write'|'remove'>()
+  const [text,input]=useState('')
+  const [notice,notify]=useState('')
+  function save(value:string){
+    keepMemory(id,value)
+    open(undefined)
+    notify(value?'这句话已记下。':'已删除这条小记。')
+  }
+  return <div className="family-memory">
+    {saved&&<div className="my-note"><h3><NotebookPen size={17}/>我们的陪学小记</h3><p>{saved.text}</p></div>}
+    <button type="button" className="plain-link" onClick={()=>{input(saved?.text??'');open('write')}}>
+      {!saved&&<NotebookPen size={16}/>}{saved?'修改小记':'记下一句话'}</button>
+    {saved&&<button type="button" className="plain-link remove-note" onClick={()=>open('remove')}><Trash2 size={14}/>删除小记</button>}
+    {!!notice&&<p className="tiny" role="status">{failed?'本次更改仅在当前页面有效，请导出备份。':notice}</p>}
+    {editor==='write'&&<Popup title="记下一句话" onClose={()=>open(undefined)}>
+      <form className="write-memory" onSubmit={e=>{e.preventDefault();if(text.trim())save(text)}}>
+        <label>「{school.points.get(id)!.title}」有什么值得留住的小瞬间？
+          <textarea rows={4} value={text} maxLength={memoryLength} onChange={e=>input(e.target.value)}
+            aria-label="陪学小记" placeholder="写下孩子的原话，或是你今天做得好的一件小事。" autoFocus/>
+        </label>
+        <p>手动保存后会留在这个浏览器里，导出备份时也会带上。共用设备的人可以看到，请别写真实姓名等隐私信息。</p>
+        <div className="flex"><span className="tiny">{text.length} / {memoryLength}</span>
+          <button className="btn primary" disabled={!text.trim()}>保存小记</button></div>
+      </form>
+    </Popup>}
+    {editor==='remove'&&<Popup title="删除这条陪学小记？" onClose={()=>open(undefined)}>
+      <p className="muted">只删除这一课的小记，做题和学习记录会保留。</p>
+      <div className="buttons"><button type="button" className="btn outline" onClick={()=>open(undefined)}>保留小记</button>
+        <button type="button" className="btn primary" onClick={()=>save('')}>确认删除</button></div>
+    </Popup>}
+  </div>
+}
+
+export function Conversation({lesson,compact=false}:{lesson:Reading,compact?:boolean}){
+  const senior=lesson.stage==='大学'
+  const [, , , ,ask,listen]=lesson.guide
+  return <div className={'conversation'+(compact?' small-talk':'')}>
+    <div className="talk-intro">
+      <h3><MessageCircleHeart size={19}/>{senior?'讲给同伴听':compact?'家长陪学':'可以这样问'}</h3>
+      {compact&&<ReadingTogether/>}
+    </div>
+    <p className="talk-line">“<Text value={ask}/>”</p>
+    <details>
+      <summary>{senior?'核对讲解要点':'听听孩子怎么说'}<ChevronDown size={15}/></summary>
+      <p><Text value={listen}/></p>
+    </details>
+    {compact&&!senior&&<a href={familyLink} className="talk-more">查看陪学记录<ChevronRight size={14}/></a>}
+  </div>
+}
+
+const situations=[
+  ['怕答错','“咱们先猜一猜吧。你选一个，把拿不准的地方指给我看，我先不说答案。”','把选择权交给孩子。愿意指出一个疑问，今天就有了可以一起想的地方。'],
+  ['不想继续','“我们先停在这里。你想让我记住哪一处，下次从这里接着来？”','让孩子自己挑个停下来的位置。今天能好好收尾，明天就少一点重新开始的压力。'],
+  ['我也不会','“这一步我也拿不准。咱俩一人找一条线索，再拼起来看看？”','可以一起读一遍例子，或点「补一补前置知识」。不必当场把所有问题讲清楚。'],
+  ['我有点急','“我刚才说得有点快。让我缓一缓，我想听你把刚才那句说完。”','给彼此一点时间，听完再问一个小问题。有时放下这道题，陪孩子散个步也很好。'],
+  ['很快就答对','“要是你来当小老师，想给我出一道什么题？我来试试看。”','孩子改一个条件，你把自己的思路说出来。一起想清楚哪里变了，就可以收工了。'],
+]
+function ParentHelp(){
+  const [chosen,choose]=useState(0)
+  return <section className="surface parent-help">
+    <h2><MessagesSquare size={19}/>有时，不知道怎么接话</h2>
+    <div className="situations" role="group" aria-label="陪学时遇到的事">{situations.map(([name],i)=>
+      <button type="button" key={name} aria-pressed={chosen===i} onClick={()=>choose(i)}>{name}</button>)}</div>
+    <div aria-live="polite"><p>{situations[chosen][1]}</p><p className="muted">{situations[chosen][2]}</p></div>
+  </section>
+}
+export function Family(){
+  const {data}=useStudy()
+  const rows=familyRows(data)
+  const [selected,choose]=useState('')
+  const [view,filter]=useState<'all'|'notes'|'review'>('all')
+  const [limit,more]=useState(6)
+  const [sample,pick]=useState('math-classify')
+  const chosen=rows.find(r=>r.id===selected)??rows[0]
+  const point=school.points.get(chosen?.id??sample)!
+  const review=new Set(reviewQueue(data))
+  const filtered=rows.filter(r=>view==='notes'?!!data.memories[r.id]:view==='review'?review.has(r.id):true)
+  const shortDate=new Intl.DateTimeFormat('zh-CN',{month:'short',day:'numeric'})
+  return <main className="wrap page family">
+    <a className="plain-link" href={link('me')}><ArrowLeft size={15}/>我的学习</a>
+    <div className="family-banner">
+      <div><h1>家长陪学</h1><p>{!chosen?'第一次陪学，选一件孩子愿意聊的事。':point.stage==='大学'?'一起聊聊今天的新发现。':parentMessage(data.practice[point.id],!!data.memories[point.id])}</p></div>
+      <ReadingTogether/>
+    </div>
+    <div className="columns">
+      <div className="content-col">
+        <section className="surface family-focus" tabIndex={-1} aria-label={chosen?'一起回看':'选一节短课'}>
+          {!chosen&&<>
+            <h2>先一起试一节</h2>
+            <div className="situations" role="group" aria-label="选择陪学阶段">
+              {['math-classify','math-add','history-century','math-derivative'].map(id=>
+                <button type="button" key={id} onClick={()=>pick(id)} aria-pressed={sample===id}>{school.points.get(id)!.stage}</button>)}
+            </div>
+          </>}
+          <div className="family-topic"><Mark id={point.subject}/><span>{areas[point.subject].name} · {gradeLabel(point,true)}</span>
+            {chosen?.at>0&&<time>{shortDate.format(chosen.at)}</time>}</div>
+          <h2>{point.title}</h2>
+          {chosen&&<div className="observed">
+            <h3><BookOpenCheck size={18}/>{chosen.fact}</h3>
+            {chosen.notes.length>0&&<div className="evidence">{chosen.notes.map(n=><span key={n}>{n}</span>)}</div>}
+            <p>{chosen.words}</p>
+          </div>}
+          <WithLesson key={point.id} point={point}>{lesson=><Conversation lesson={lesson}/>}</WithLesson>
+          {chosen&&<Memory key={point.id} id={point.id}/>}
+          <a href={chosen?.href??lessonLink(point.id)} className="btn primary">{chosen?'一起回到这节课':'打开这节课'}<ArrowRight size={16}/></a>
+        </section>
+        {rows.length>0&&<section className="surface family-history" aria-label="最近的课">
+          <h2><History size={19}/>最近的课</h2>
+          <div className="situations" role="group" aria-label="筛选陪学记录">
+            {([['all','全部'],['notes','有小记'],['review','待复习']] as const).map(([key,name])=>
+              <button type="button" key={key} aria-pressed={view===key} onClick={()=>{filter(key);more(6)}}>{name}</button>)}
+          </div>
+          {!filtered.length&&<p className="muted" role="status">{view==='notes'?'在上方点「记下一句话」，就能在这里找到你们的小记。':'没有待复习的题。想歇一会儿的话，今天就到这儿吧。'}</p>}
+          {filtered.slice(0,limit).map(row=>{
+            const p=school.points.get(row.id)!
+            return <button className="family-row" key={row.id} type="button" aria-pressed={row.id===point.id} onClick={()=>{
+              choose(row.id)
+              const focus=document.querySelector<HTMLElement>('.family-focus')
+              focus?.focus({preventScroll:true})
+              focus?.scrollIntoView({block:'start'})
+            }}>
+              <Mark id={p.subject}/><span><b>{p.title}</b><small>{view==='notes'?data.memories[row.id].text:row.fact+(data.memories[row.id]?' · 有小记':'')}</small></span>
+              {row.at>0&&<time>{shortDate.format(row.at)}</time>}<ChevronRight size={16}/>
+            </button>
+          })}
+          {limit<filtered.length&&<button type="button" className="plain-link" onClick={()=>more(limit+10)}>再看一些<ChevronDown size={15}/></button>}
+        </section>}
+      </div>
+      <aside className="side-col">
+        <ParentHelp/>
+        <div className="privacy"><h3><LockKeyhole size={15}/>这台设备上的记录</h3>
+          <p>每道练习只显示最近一次结果。标记已会、做对题和打开课程会分别说明。多人共用浏览器时，记录会放在一起。</p>
+          <p>陪学页不会发给别人。今天没做完，留到下次也可以。</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+}
+
+export function FamilyButton(){
+  return <a className="btn family-link" href={familyLink}><HeartHandshake size={18}/>家长陪学<ChevronRight size={15}/></a>
+}

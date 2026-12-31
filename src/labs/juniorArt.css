@@ -1,0 +1,171 @@
+.jart{
+  --ja-ink:#27415a;
+  --ja-blue:#2056b8;
+  --ja-edge:#b6cce6;
+  --ja-mint:#0d735e;
+  container-type:inline-size;
+  margin:12px auto 0;
+  font-size:16px;
+  color:var(--ja-ink);
+  line-height:1.56;
+}
+.jart *{box-sizing:border-box}
+.jart button{
+  position:relative;
+  min-width:44px;
+  min-height:44px;
+  padding:7px 11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid var(--ja-edge);
+  background:#fff;
+  color:#204b84;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:620;
+  touch-action:manipulation;
+  line-height:1.4;
+}
+.jart button:disabled{opacity:.5}
+.jart button svg{display:block;flex:none}
+.jart button:focus-visible{outline:3px solid #154eaf;outline-offset:2px;z-index:4}
+.jart button:enabled:hover{border-color:#4477cd;box-shadow:0 2px 7px #254a7f1e}
+.jart button[aria-pressed=true]{color:#1546a7;border-color:var(--ja-blue);background:#ebf3ff;box-shadow:inset 0 0 0 1px var(--ja-blue)}
+.jart .ja-primary{background:var(--ja-blue);color:#fff;border-color:transparent}
+.jart .ja-title,.jart .ja-bar,.jart .ja-duo,.jart .ja-check{display:flex;align-items:center;justify-content:center;gap:8px}
+.jart .ja-title{justify-content:space-between;margin-bottom:10px}
+.jart .ja-title strong{font-size:17px;line-height:1.42}
+.jart .ja-title button{padding:6px 10px;white-space:nowrap;flex:none;font-size:14px}
+.jart .ja-board{margin:0 auto;max-width:412px;position:relative;border-radius:18px;background:#fdf6e4;isolation:isolate}
+.jart .ja-board>svg,.jart .ja-sheet svg,.jart .ja-rain svg{display:block;width:100%;height:auto}
+.jart .ja-bar{flex-wrap:wrap;margin:10px auto 0}
+.jart .ja-check{font-size:15px;line-height:1.65;align-items:flex-start;justify-content:flex-start;gap:5px;margin:10px auto 0;min-height:3.3em;text-align:left;color:#365168}
+.jart .ja-check[data-done=true]{color:#126853;font-weight:600}
+.jart .ja-check svg{flex:none;margin-top:2px}
+.jart .ja-corner{position:absolute;left:12px;top:10px;font-size:14px;color:#405b71;font-weight:650}
+.jart .ja-hit{
+  position:absolute;
+  width:44px;height:44px;padding:0;
+  margin:-22px 0 0 -22px;
+  border:none;border-radius:50%;
+  background:transparent;box-shadow:none;
+}
+.jart .ja-hit:enabled:hover{box-shadow:none;background:#fff8}
+.jart .ja-hit:disabled{opacity:1}
+.jart .ja-pin>span{
+  display:grid;place-items:center;
+  border-radius:50%;
+  width:23px;height:23px;
+  background:#fff;
+  color:#2154ad;
+  border:2px solid #2761bc;
+  box-shadow:0 1px 3px #20385c38;
+  font-size:14px;line-height:1;
+}
+.jart .ja-pin.ja-start>span{background:#2249a7;color:#fff}
+.jart .ja-pin.ja-last>span{background:#ffbe4c;border-color:#945113;color:#773609;width:28px;height:28px}
+.jart .ja-pin.ja-inside>span{border-style:dashed}
+.jart .ja-outline{background:radial-gradient(#c2dcea 1px, transparent 1.25px) 0 0/17px 17px,#eff8ff}
+.jart .ja-ink{animation:ja-draw .42s ease-out both}
+@keyframes ja-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.jart .ja-ribbon{display:flex;flex-direction:column;align-items:center;gap:13px;background:linear-gradient(#fff7e7,#f7e6c9);padding:13px 10px 18px}
+.jart .ja-row,.jart .ja-toolset,.jart .ja-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;max-width:216px}
+.jart .ja-template{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;font-size:14px;font-weight:650;white-space:nowrap}
+.jart .ja-template .ja-row{border:2px solid #bd8034;border-radius:10px;background:#fffdf4;padding:3px 4px;gap:2px;max-width:162px}
+.jart .ja-ribbon svg:not(.lucide){width:100%;max-height:62px;display:block}
+.jart .ja-strip{position:relative;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.jart .ja-strip .ja-row{background:#fff3c1;border-block:3px dashed #b87738;padding:5px 2px;gap:2px}
+.jart .ja-row .ja-cell{padding:2px;border-radius:8px;background:#fffdf2;border:1px dashed #ad8747;line-height:1;min-height:50px;aspect-ratio:1}
+.jart .ja-cell[data-correct=true]{border:1px solid #6b977c;background:#f2fff2}
+.jart .ja-cell[data-correct=false]{border:2px solid #b04d2c;background:#ffead4}
+.jart .ja-cell>span{color:#855f2b;font-size:18px}
+.jart .ja-cell .ja-tick{position:absolute;right:0;top:0;width:16px;height:16px;color:white;border-radius:50%;background:var(--ja-mint);padding:1px}
+.jart .ja-cell[data-correct=false] .ja-tick{background:#a54328}
+.jart .ja-toolset{max-width:344px;margin:10px auto 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.jart .ja-toolset button{padding:4px 1px;flex-direction:column;gap:0;font-size:14px}
+.jart .ja-toolset button svg{width:90%;max-width:56px}
+.jart .ja-ink.ja-reverse{animation-name:ja-return}
+@keyframes ja-return{from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
+.jart .ja-clay{background:linear-gradient(155deg,#ebf5ee 20%,#fff4d9)}
+.jart .ja-goal{display:block;font-size:14px;color:#33506c;margin:0 auto 8px;text-align:center;line-height:1.5}
+.jart .ja-clay-controls{max-width:412px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px auto 0}
+.jart .ja-clay-controls button{padding:6px 1px;gap:4px}
+.jart .ja-rain{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:10px;max-width:446px;margin:auto}
+.jart .ja-rain section{min-width:0}
+.jart .ja-sky{border-radius:15px;background:linear-gradient(#d6ecfc,#eff9fe 60%,#fffdf3)}
+.jart .ja-sky.ja-night{background:linear-gradient(#253559,#414f87)}
+.jart .ja-rain .ja-duo{gap:6px;margin-top:7px}
+.jart .ja-rain button{min-width:44px;padding:5px 4px;flex:1 1 0}
+.jart .ja-rain h4{font-size:15px;text-align:center;margin:0 auto 6px}
+.jart .ja-rain circle{transition:cx .24s,cy .24s}
+.jart .ja-butterfly{background:linear-gradient(115deg,#f4f9f3,#fff4e5);border:1px solid #d3dfd8;perspective:650px}
+.jart .ja-sheet{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(90deg,transparent 50%,#baac8b 50%,#e7d6b5 53%,#f2e5cc 90%);perspective:680px}
+.jart .ja-sheet svg{position:absolute;inset:0 auto 0 0;width:50%;height:100%;transform-origin:right center;animation:ja-fold .52s ease-out}
+.jart .ja-sheet svg svg{position:static;width:32px;height:32px;animation:none}
+@keyframes ja-fold{from{transform:rotateY(180deg)}to{transform:rotateY(0)}}
+.jart .ja-folding-actions{max-width:412px}
+.jart .ja-fold-dot{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px dashed #3b669c;background:#fffc;color:#255993}
+.jart .ja-fold-dot.ja-selected{border-style:solid;border-color:#9b3822;background:#ff8457;color:#732918}
+.jart .ja-fold-dot.ja-guess{border:3px dashed #225fc2;color:#184887;background:#ffffff63}
+.jart .ja-fold-dot.ja-right{border:3px solid #126249;background:#fff;color:#127455}
+.jart .ja-fold-dot.ja-wrong{border:3px solid #ae3c20;color:#ae3c20;background:#fff3e3}
+.jart .ja-butterfly .ja-fold-dot.ja-silent{opacity:0}
+.jart .ja-tear{background:#e6f2fa}
+.jart .ja-tear .ja-move{animation:ja-arrive .34s ease-out both;transform-origin:center}
+@keyframes ja-arrive{from{opacity:.55;translate:6px -12px}to{opacity:1;translate:0 0}}
+.jart .ja-crafted{background:#fff9e5}
+.jart .ja-worktop{background:linear-gradient(153deg,#fff1d6,#edd2ae)}
+.jart .ja-worktop .ja-stroke{animation:ja-press .45s ease-out both}
+@keyframes ja-press{from{opacity:.18}to{opacity:1}}
+.jart .ja-theater{background:linear-gradient(#ffedc9,#fff5dd)}
+.jart .ja-story{background:linear-gradient(#c9eafa,#fff1c6 72%)}
+.jart .ja-actions{display:grid;gap:7px;max-width:410px;margin:10px auto 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.jart .ja-stories{max-width:412px;margin:10px auto 0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.jart .ja-stories>div{display:flex;align-items:center;justify-content:center;gap:7px}
+.jart .ja-stories b{font-size:15px}
+.jart .ja-stories button{padding:5px}
+.jart .ja-stories .ja-arrow{gap:7px;display:flex}
+.jart .ja-gesture{animation:ja-gesture .3s ease-out}
+@keyframes ja-gesture{from{opacity:.5}to{opacity:1}}
+.jart .ja-prints{position:absolute;inset:auto 0 1.5%;display:flex;justify-content:center;align-items:center;gap:11px}
+.jart .ja-prints span{display:flex;align-items:center;gap:4px;font-size:14px;color:#785638;font-weight:600}
+.jart .ja-prints [data-have=true]{color:#105d4e}
+.jart .ja-prints svg{flex:none}
+.jart .ja-playbill{display:flex;justify-content:center;align-items:center;gap:12px;color:#48576b;font-size:14px;font-weight:620;margin:6px 0}
+.jart .ja-playbill span{display:flex;gap:6px;align-items:center}
+.jart .ja-playbill span:before{content:"";width:12px;height:12px;border-radius:50%;background:#f8a03f;border:1px solid #a95628}
+.jart .ja-playbill span+span:before{background:#30394c;border-color:#30394c}
+.jart .ja-theater .ja-pose{animation:ja-gesture .25s ease-out}
+@container(max-width:390px){
+  .jart .ja-title{gap:5px}
+  .jart .ja-title strong{font-size:16px}
+  .jart .ja-title button{font-size:14px;padding-inline:7px;gap:4px}
+  .jart .ja-clay-controls button{flex-direction:column;font-size:14px;gap:3px}
+  .jart .ja-bar{gap:6px}
+  .jart .ja-bar button,.jart .ja-actions button{font-size:14px;padding-inline:6px;gap:4px}
+  .jart .ja-stories>div{flex-direction:column;gap:3px}
+  .jart .ja-prints span{font-size:13px}
+}
+@container(max-width:335px){
+  .jart .ja-ribbon{padding:10px 6px;gap:8px}
+  .jart .ja-strip{grid-template-columns:1fr;gap:5px;justify-items:center}
+  .jart .ja-strip .ja-row{max-width:182px}
+  .jart .ja-toolset{max-width:258px;gap:5px}
+  .jart .ja-actions button{padding:6px 2px}
+  .jart .ja-actions svg{max-width:21px}
+  .jart .ja-corner{left:6px;top:4px;font-size:13px}
+  .jart .ja-rain{gap:6px}
+  .jart .ja-rain .ja-duo{gap:3px}
+  .jart .ja-rain button{font-size:14px;padding:5px 1px}
+  .jart .ja-clay-controls{gap:4px}
+  .jart .ja-clay-controls button{font-size:13px}
+  .jart .ja-title button{font-size:13px}
+  .jart .ja-rain h4{font-size:14px}
+  .jart .ja-check{font-size:14px}
+  .jart .ja-bar button{padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .jart *, .jart *:before,.jart *:after{animation:none!important;transition:none!important}
+}

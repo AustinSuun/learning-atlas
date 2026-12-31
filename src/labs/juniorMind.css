@@ -1,0 +1,228 @@
+.jm-root{
+  --jm-ink:#203956;
+  --jm-blue:#2c55cc;
+  --jm-light:#e9f1ff;
+  --jm-teal:#126953;
+  --jm-rule:#c9d8ee;
+  container-type:inline-size;
+  margin-top:12px;
+  color:var(--jm-ink);
+  font-size:16px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.jm-root button{
+  position:relative;
+  min-width:44px;
+  min-height:44px;
+  border:1.5px solid var(--jm-rule);
+  border-radius:11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:white;
+  padding:7px 12px;
+  color:#264885;
+  font-size:15px;
+  font-weight:580;
+  touch-action:manipulation;
+  line-height:1.45;
+}
+.jm-root button.jm-action{background:var(--jm-blue);color:white;border-color:var(--jm-blue)}
+.jm-root button[aria-pressed=true]{background:var(--jm-light);color:#1646ae;box-shadow:inset 0 0 0 1px var(--jm-blue);border-color:var(--jm-blue)}
+.jm-root button:enabled:hover{box-shadow:0 2px 6px #143f7115;border-color:var(--jm-blue);transform:translateY(-1px)}
+.jm-root button:enabled:active{transform:translateY(1px)}
+.jm-root button:focus-visible{outline:3px solid #1747bd;outline-offset:2px;z-index:4}
+.jm-root button:disabled{opacity:.54}
+.jm-root svg{display:block;flex:none;pointer-events:none}
+.jm-root .jm-figure{width:100%;height:auto;max-width:100%}
+.jm-root .jm-head,.jm-root .jm-actions,.jm-root .jm-stepper,.jm-root .jm-chip{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.jm-root .jm-head{justify-content:space-between;margin-bottom:10px;gap:8px 10px}
+.jm-root .jm-head strong{font-size:17px;line-height:1.4;flex:1 1 100px;text-wrap:pretty}
+.jm-root .jm-head button{padding:6px 11px;font-size:14px}
+.jm-root .jm-info{margin:0 0 10px;font-size:15px;line-height:1.6}
+.jm-root .jm-actions{margin-top:11px}
+.jm-root .jm-actions button{flex:1 1 100px;max-width:212px}
+.jm-root .jm-status{
+  display:flex;align-items:flex-start;gap:7px;
+  background:#eaf1ff;
+  margin:12px 0 0;
+  border-radius:12px;
+  padding:10px 13px;
+  min-height:calc(3.2em + 20px);
+  font-size:15px;color:#254a8b;
+}
+.jm-root .jm-status>svg{margin-top:3px}
+.jm-root .jm-status span{flex:1;min-width:0}
+.jm-root .jm-good{color:var(--jm-teal);background:#e2f5ed}
+.jm-root .jm-stepper{gap:7px;flex-wrap:nowrap}
+.jm-root .jm-stepper button{padding:0;width:44px;height:44px}
+.jm-root .jm-stepper b{min-width:3.25em;text-align:center;font-variant-numeric:tabular-nums}
+.jm-root .jm-chip{background:#fff;border:1px solid #d9e4f4;border-radius:9px;padding:5px 10px;gap:4px;font-size:14px}
+.jm-root .jm-scene{background:linear-gradient(#deefff,#f2faff 76%,#d3ecdf 76%);border-radius:16px;position:relative;isolation:isolate}
+.jm-root .jm-mark{display:grid;place-items:center;position:absolute;right:1px;top:1px;border:2px solid white;border-radius:50%;width:22px;height:22px;background:#167358;color:white}
+.jm-root .jm-mark svg{stroke-width:3}
+.jm-root .jm-observe,.jm-root .jm-belief{
+  display:flex;align-items:center;justify-content:space-evenly;gap:3%;
+  min-height:125px;padding:14px 4%;overflow:visible;
+}
+.jm-root .jm-observe button{
+  flex-direction:column;background:#ffffff82;width:min(32%,146px);
+  padding:1px 2px 4px;gap:0;border:1.5px dashed #5a82b9;
+}
+.jm-root .jm-observe button:disabled,.jm-root .jm-belief button:disabled{opacity:1;background:none;border-color:transparent}
+.jm-root .jm-observe button b,.jm-root .jm-witness b,.jm-root .jm-belief button b{
+  font-size:14px;white-space:nowrap;line-height:1.5;text-align:center;
+}
+.jm-root .jm-fox .jm-glance{animation:jm-looking .8s ease;transform-origin:60px 50px}
+@keyframes jm-looking{0%,12%{transform:translate(-7px,2px) rotate(-7deg)}49%,76%{transform:translate(8px,-4px) rotate(9deg)}}
+.jm-root .jm-trace{
+  display:flex;position:relative;align-items:center;justify-content:center;flex-wrap:wrap;
+  width:34%;gap:4px;padding-top:25px;
+}
+.jm-root .jm-trace span:not(.jm-sight){
+  background:#ffffffba;border-radius:50%;width:clamp(16px,4cqw,28px);
+  aspect-ratio:1;display:grid;place-items:center;
+  border:1px solid #aec7e5;color:#2659c2;font-size:14px;font-weight:bold;line-height:1;
+}
+.jm-root .jm-trace span.jm-seen{background:#315bcd;color:white;border-color:#315bcd}
+.jm-root .jm-sight{position:absolute;top:10px;left:0;right:0;height:0;border-top:3px dashed #537aca}
+.jm-root .jm-sight::after{
+  content:'';position:absolute;right:0;top:-6px;
+  width:7px;height:7px;transform:rotate(45deg);border-top:3px solid #537aca;border-right:3px solid #537aca;
+}
+.jm-root .jm-observed{width:min(27%,118px)}
+.jm-root .jm-record{margin-top:10px;background:white;border:1px solid #d5e1ef;border-radius:12px;padding:0 11px}
+.jm-root .jm-record>div{display:flex;align-items:baseline;gap:12px;padding:7px 0;font-size:15px}
+.jm-root .jm-record>div+div{border-top:1px dashed #d1dfef}
+.jm-root .jm-record b{display:inline-flex;align-items:center;gap:4px;flex:none;color:#3158b1}
+.jm-root .jm-record>div:nth-child(2) b{color:#975615}
+.jm-root .jm-record>div:last-child b{color:var(--jm-teal)}
+.jm-root .jm-witness,.jm-root .jm-belief button{width:min(31%,145px);text-align:center}
+.jm-root .jm-belief button{padding:4px 3px 5px;flex-direction:column;gap:1px;background:#ffffffb5}
+.jm-root .jm-witness .jm-figure{width:90%;margin:auto}
+.jm-root .jm-witness b{display:block}
+.jm-root .jm-belief-strip{display:flex;justify-content:space-between;align-items:center;gap:2px 12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.jm-root .jm-belief-strip span:last-child{color:#26539f;font-weight:600}
+.jm-root .jm-grid,.jm-root .jm-tickets,.jm-root .jm-sketch,.jm-root .jm-album,.jm-root .jm-hours,.jm-root .jm-table{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  max-width:460px;margin-inline:auto;
+}
+.jm-root .jm-grid button,.jm-root .jm-album button,.jm-root .jm-sketch button{
+  width:100%;aspect-ratio:1;padding:6%;min-height:44px;
+}
+.jm-root .jm-grid button:disabled,.jm-root .jm-sketch button:disabled{opacity:1}
+.jm-root .jm-grid button.jm-ring::after{
+  content:'';position:absolute;inset:0;border-radius:50%;border:3px solid #12765f;
+}
+.jm-root .jm-hidden button{
+  background:repeating-linear-gradient(135deg,#c8dcfb,#c8dcfb 6px,#d4e4fd 6px,#d4e4fd 12px);
+  color:#375d96;font-size:24px;
+}
+.jm-root .jm-sketch{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,208px);gap:6px}
+.jm-root .jm-sketch button{border:1px solid #d0dff1;background:#e1eaf6;border-radius:9px}
+.jm-root .jm-sketch button[aria-pressed=true]{background:#3160ce}
+.jm-root .jm-sketch button[aria-pressed=true]::after{
+  content:'';position:absolute;top:12%;left:12%;height:9%;background:#a6c7ff;right:12%;border-radius:6px;
+}
+.jm-root .jm-album{max-width:478px}
+.jm-root .jm-compare{display:flex;justify-content:center;gap:16px;margin-top:10px;text-align:center}
+.jm-root .jm-compare>div{width:min(44%,104px);font-size:14px}
+.jm-root .jm-compare b{display:block;margin-bottom:4px}
+.jm-root .jm-compare>div>span{display:grid;place-items:center;background:#dfebfc;aspect-ratio:1;font-size:26px;color:#486999;border-radius:10px}
+.jm-root .jm-goal,.jm-root .jm-note,.jm-root .jm-quantity{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px 16px;
+  border:1px solid #f2d69b;background:#fff7e0;border-radius:13px;
+  padding:9px 12px;color:#734615;font-size:15px;
+}
+.jm-root .jm-goal>span,.jm-root .jm-note>span{flex:1 1 170px}
+.jm-root .jm-table{margin-top:12px;max-width:610px;gap:7px}
+.jm-root .jm-seats-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:344px}
+.jm-root .jm-seats-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:490px}
+.jm-root .jm-place{
+  display:flex;flex-direction:column;gap:6px;align-items:stretch;font-size:14px;
+  text-align:center;background:#f6e1bd;padding:8px;border-radius:14px;border:2px solid #e6c492;
+  box-shadow:0 3px 0 #ecd3a7;color:#71471e;
+}
+.jm-root .jm-place>div{display:flex;gap:5px;width:100%;justify-content:center}
+.jm-root .jm-place button{
+  flex:1 1 0;max-width:71px;aspect-ratio:1;min-height:44px;min-width:44px;
+  background:#fffef5;border:1.5px dashed #b89b6b;padding:3px;
+}
+.jm-root .jm-place button[aria-pressed=false] svg{opacity:.44}
+.jm-root .jm-place button[aria-pressed=false]>span{
+  display:grid;place-items:center;width:20px;height:20px;
+  position:absolute;top:0;right:0;background:#fff;color:#335bab;font-size:16px;
+  border-radius:50%;line-height:1;border:1px solid #bfd3f4;
+}
+.jm-root .jm-place button[aria-pressed=true]{box-shadow:none;background:#fff;border-color:#6799de;border-style:solid}
+.jm-root .jm-place.jm-ready,.jm-root .jm-match{background:#e5f7ed;color:#12654d;border-color:#55a98a}
+.jm-root .jm-place.jm-missing,.jm-root .jm-revise{background:#ffefe0;color:#975013;border-color:#df9350}
+.jm-root .jm-tickets,.jm-root .jm-hours{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:11px}
+.jm-root .jm-tickets button,.jm-root .jm-hours button{flex-direction:column;gap:2px;font-size:14px;padding:6px 4px}
+.jm-root .jm-tickets button>span:not(.jm-mark){display:flex;align-items:center;justify-content:center;gap:4px;color:#435e86}
+.jm-root .jm-tickets .jm-figure,.jm-root .jm-tickets .jm-q{width:min(100%,67px);aspect-ratio:1}
+.jm-root .jm-tickets .jm-q{background:#e6effe;border-radius:50%;font-size:26px}
+.jm-root .jm-tickets button>b{min-height:1.45em}
+.jm-root .jm-quantity{justify-content:center;gap:6px 12px;padding:6px 8px;margin:10px auto 0;max-width:460px}
+.jm-root .jm-quantity:not(.jm-match,.jm-revise){background:white;border-color:#d8e4f6;color:#2a4873}
+.jm-root .jm-quantity>div:last-child:not(.jm-stepper){width:105px;min-height:35px;display:flex}
+.jm-root .jm-quantity .jm-figure{width:35px}
+.jm-root .jm-answer{margin-top:9px;font-weight:560;text-align:center;font-size:15px}
+.jm-root .jm-hours button{font-size:15px;padding:6px 1px}
+.jm-root .jm-hours small{font-size:13px;color:#3b5574;font-weight:500}
+.jm-root .jm-garden{display:block;margin:auto;width:min(100%,470px);height:auto;overflow:hidden;border-radius:14px}
+.jm-root .jm-sun{transition:transform .35s ease-in-out}
+@container(max-width:550px){
+  .jm-root .jm-table.jm-seats-4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px;gap:9px}
+}
+@container(max-width:410px){
+  .jm-root .jm-actions{gap:6px}
+  .jm-root .jm-actions button{padding:6px 8px;font-size:14px}
+  .jm-root .jm-head strong{font-size:16px}
+  .jm-root .jm-grid,.jm-root .jm-album{gap:6px}
+  .jm-root .jm-mark{right:-2px;top:-2px;width:19px;height:19px}
+  .jm-root .jm-table.jm-seats-3 .jm-place>div{flex-direction:column;align-items:center}
+  .jm-root .jm-table.jm-seats-3 button{flex:none;width:100%}
+  .jm-root .jm-place{font-size:13px;padding:5px}
+  .jm-root .jm-goal{flex-direction:column;justify-content:center;gap:5px}
+  .jm-root .jm-goal>span{flex-basis:auto}
+  .jm-root .jm-tickets,.jm-root .jm-hours{gap:6px}
+  .jm-root .jm-tickets button{font-size:13px}
+  .jm-root .jm-note{gap:8px;padding:8px}
+  .jm-root .jm-note>span{flex-basis:108px}
+  .jm-root .jm-note button{padding:6px}
+  .jm-root .jm-status{font-size:14px;padding:9px 10px}
+  .jm-root .jm-quantity>div:last-child:not(.jm-stepper){width:77px;min-height:25px}
+  .jm-root .jm-quantity .jm-figure{width:25px}
+  .jm-root .jm-record>div{font-size:14px;gap:8px}
+  .jm-root .jm-observe,.jm-root .jm-belief{padding-inline:3%;gap:2%}
+}
+@container(max-width:300px){
+  .jm-root .jm-head{gap:7px}
+  .jm-root .jm-head button{padding:5px;font-size:13px}
+  .jm-root .jm-head strong{min-width:0}
+  .jm-root .jm-grid,.jm-root .jm-album{gap:4px}
+  .jm-root .jm-grid button,.jm-root .jm-album button{border-radius:8px;padding:2px}
+  .jm-root .jm-album{grid-template-columns:repeat(2,minmax(0,1fr));max-width:200px;gap:6px}
+  .jm-root .jm-mark{width:17px;height:17px}
+  .jm-root .jm-status{min-height:calc(4.8em + 18px)}
+  .jm-root .jm-actions button{font-size:13px;gap:3px;padding-inline:3px}
+  .jm-root .jm-table,.jm-root .jm-table.jm-seats-4{gap:8px 4px}
+  .jm-root .jm-place{padding:5px 3px;gap:4px}
+  .jm-root .jm-place>div{gap:3px}
+  .jm-root .jm-tickets button>b{min-height:2.9em;display:grid;align-items:center}
+  .jm-root .jm-note,.jm-root .jm-observe button b,.jm-root .jm-belief button b,.jm-root .jm-witness b{font-size:13px}
+  .jm-root .jm-stepper{gap:4px}
+  .jm-root .jm-stepper b{min-width:2.8em}
+  .jm-root .jm-quantity{gap:4px 6px}
+  .jm-root .jm-quantity>div:last-child:not(.jm-stepper){width:100%;justify-content:center}
+  .jm-root .jm-info,.jm-root .jm-goal,.jm-root .jm-quantity,.jm-root .jm-answer{font-size:14px}
+  .jm-root .jm-belief-strip{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .jm-root *,.jm-root *::before,.jm-root *::after{transition:none!important;animation:none!important}
+}

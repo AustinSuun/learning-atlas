@@ -1,0 +1,151 @@
+.rul-desk {
+  --rul-ink:#203957;
+  --rul-sub:#495f79;
+  --rul-line:#c4d4e7;
+  --rul-blue:#224fb9;
+  container:rules-desk / inline-size;
+  margin:12px auto 0;
+  font-variant-numeric:tabular-nums;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--rul-ink);
+  overflow-wrap:anywhere;
+}
+.rul-desk .rul-shell,.rul-desk .rul-stack,.rul-desk .rul-mat,.rul-desk .rul-dials {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px
+}
+.rul-desk .rul-row,.rul-desk .rul-intro,.rul-desk .rul-tag,.rul-desk button {
+  display:flex;align-items:center;gap:6px
+}
+.rul-desk .rul-intro {justify-content:space-between;gap:10px}
+.rul-desk .rul-intro strong {line-height:1.5}
+.rul-desk button {
+  min-width:44px;min-height:44px;justify-content:center;
+  border:1px solid var(--rul-line);padding:6px 9px;
+  border-radius:10px;background:white;color:var(--rul-ink);
+  line-height:1.32;font-size:14px;font-weight:600;touch-action:manipulation
+}
+.rul-desk .rul-intro button {flex:none;color:var(--rul-blue);padding-inline:7px}
+.rul-desk button:enabled:hover {border-color:#7697c7;background:#f4f8ff}
+.rul-desk button[aria-pressed=true],.rul-desk button[aria-current=true] {
+  background:#e9efff;color:#143d9a;border-color:#3b63b3;box-shadow:inset 0 0 0 1px #3b63b3
+}
+.rul-desk button:focus-visible,.rul-desk input:focus-visible {
+  outline:3px solid #245cc8;outline-offset:2px;z-index:2
+}
+.rul-desk input:focus-visible {outline-offset:-2px}
+.rul-desk button:active:enabled {box-shadow:inset 0 2px 4px #17376c30}
+.rul-desk button:disabled {opacity:.55}
+.rul-desk button svg {flex:none}
+.rul-desk .rul-row {flex-wrap:wrap;justify-content:space-between}
+.rul-desk .rul-tag {flex-wrap:wrap;font-weight:600;font-size:14px}
+.rul-desk .rul-mat {
+  background:#fff;border:1px solid #d4e1f1;padding:clamp(7px,2.4cqw,15px);
+  border-radius:14px;gap:8px
+}
+.rul-desk .rul-dials {gap:1px 18px}
+.rul-desk .rul-dial {display:grid;grid-template-columns:minmax(0,1fr);font-size:14px;font-weight:600}
+.rul-desk .rul-dial b {color:var(--rul-blue)}
+.rul-desk .rul-dial input {
+  display:block;accent-color:var(--rul-blue);width:100%;height:44px;
+  border-radius:6px;cursor:pointer;margin:0;padding:0;touch-action:pan-y
+}
+.rul-desk .rul-dial input:disabled {cursor:default;opacity:.58}
+.rul-desk .rul-record {font-size:14px;color:var(--rul-sub)}
+.rul-desk .rul-result {border-radius:11px;padding:10px 12px;background:#e1f4ef;color:#075e53}
+.rul-desk .rul-result[data-warn=true] {background:#fff0dd;color:#83400c}
+.rul-desk .rul-result strong {display:block;font-size:16px;margin-bottom:3px}
+.rul-desk .rul-bound {font-size:13px;line-height:1.6;color:var(--rul-sub)}
+.rul-desk .rul-note {font-size:14px;line-height:1.55;background:#eef4ff;color:#284c89;border-radius:8px;padding:7px 9px}
+.rul-desk .rul-table {width:100%;border-collapse:collapse;font-size:14px;text-align:center;line-height:1.36}
+.rul-desk .rul-table caption {text-align:left;color:var(--rul-sub);padding-bottom:5px;font-size:13px}
+.rul-desk .rul-table th,.rul-desk .rul-table td {padding:6px 2px;border-bottom:1px solid #e1e9f3}
+.rul-desk .rul-table thead th {background:#eff4fd;color:#344e78}
+.rul-desk .rul-table tr[data-match=true] {background:#dcf5eb;color:#075d4d;font-weight:600}
+.rul-desk .rul-table tr[data-match=false] {color:#5a6a82}
+.rul-desk .rul-table tr[data-omit=true] {background:#fff4e4;color:#894411}
+.rul-desk .rul-table td[data-used=true] {box-shadow:inset 0 -2px #67a6d2}
+.rul-desk .rul-key {display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.rul-desk .rul-key span {display:inline-flex;align-items:center;gap:5px}
+.rul-desk .rul-key i {display:inline-block;width:13px;height:10px;border-radius:3px;flex:none}
+.rul-desk .rul-key i[data-dash=true] {border-radius:0;border-top:3px dashed;height:2px;width:16px}
+.rul-desk .rul-plot {display:block;margin-inline:auto;width:100%;max-width:398px;height:auto;overflow:visible}
+.rul-desk .rul-plot text {font-weight:600}
+.rul-desk .rul-track {display:grid;gap:6px}
+.rul-desk .rul-trackrow {display:grid;gap:3px;grid-template-columns:48px repeat(5,minmax(0,1fr));align-items:center;font-size:13px}
+.rul-desk .rul-trackrow b {font-weight:600}
+.rul-desk .rul-trackrow span {display:grid;place-items:center;min-height:30px;border-radius:5px;color:#4b607c;background:#edf2f9}
+.rul-desk .rul-trackrow span[data-active=true] {color:#075e50;background:#d6f3e8}
+.rul-desk .rul-trackrow span[data-today=true] {box-shadow:inset 0 0 0 2px var(--rul-blue);font-weight:700}
+.rul-desk .rul-trackrow[data-date=true] span {font-weight:600;background:#fff;color:#2b4880}
+.rul-desk .rul-split,.rul-desk .rul-choices,.rul-desk .rul-logic,.rul-desk .rul-columns {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px
+}
+.rul-desk .rul-choices {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rul-desk .rul-split button,.rul-desk .rul-choices button {padding-inline:3px}
+.rul-desk .rul-columns {grid-template-columns:minmax(0,1fr);gap:10px}
+.rul-desk .rul-stamp {display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;color:#1f4ba3;font-weight:650}
+.rul-desk .rul-logic {align-items:center;gap:7px 10px}
+.rul-desk .rul-logic .rul-choices {grid-template-columns:1fr}
+.rul-desk .rul-logic .rul-tag {justify-content:center}
+.rul-desk .rul-node {text-align:center;padding:8px 4px;border-radius:10px;background:#eff4fb}
+.rul-desk .rul-node b {font-size:18px;display:block;line-height:1.45}
+.rul-desk .rul-flow {position:relative;display:flex;height:28px;border-radius:6px;overflow:hidden;background:#ebf0f7}
+.rul-desk .rul-flow span {min-width:0;position:relative;transition:width .25s ease}
+.rul-desk .rul-flow span+span:not([data-empty=true]) {box-shadow:inset 1px 0 0 white}
+.rul-desk .rul-flow>i {position:absolute;left:0;top:0;bottom:0;border-left:2px dashed #162c46;transition:left .25s ease}
+.rul-desk .rul-slip {display:flex;flex-direction:column;gap:1px}
+.rul-desk .rul-slip span {font-size:13px;font-weight:500}
+@container rules-desk (min-width:370px) {
+  .rul-desk .rul-logic {grid-template-columns:1fr}
+  .rul-desk .rul-logic .rul-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rul-desk .rul-trackrow {grid-template-columns:62px repeat(5,minmax(0,1fr));font-size:14px}
+  .rul-desk .rul-trackrow span {min-height:34px}
+  .rul-desk .rul-table th,.rul-desk .rul-table td {padding:7px 4px}
+}
+@container rules-desk (min-width:510px) {
+  .rul-desk .rul-columns {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:14px}
+  .rul-desk .rul-dials {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rul-desk .rul-dials label:only-child {grid-column:1/-1}
+  .rul-desk .rul-logic {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rul-desk .rul-logic .rul-choices button {padding-inline:2px}
+  .rul-desk .rul-table {font-size:15px}
+}
+@container rules-desk (max-width:310px) {
+  .rul-desk .rul-intro {gap:6px;font-size:14px}
+  .rul-desk .rul-intro button {padding-inline:5px;gap:4px}
+  .rul-desk .rul-choices button,.rul-desk .rul-split button {font-size:13px}
+  .rul-desk .rul-table {font-size:13px}
+  .rul-desk .rul-table th,.rul-desk .rul-table td {padding-inline:1px}
+  .rul-desk .rul-result {padding:9px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .rul-desk * {transition:none!important}
+}
+
+.rul-desk .rul-analysis {
+  background:white;border:1px solid #d4e1f1;
+  padding:clamp(7px,2.4cqw,15px);border-radius:14px;
+  display:grid;grid-template-areas:"chart" "controls" "data" "note";
+  grid-template-columns:minmax(0,1fr);gap:8px 15px;align-items:center
+}
+.rul-desk .rul-analysis .rul-chart {grid-area:chart;display:grid;gap:5px;min-width:0}
+.rul-desk .rul-analysis .rul-dials {grid-area:controls}
+.rul-desk .rul-analysis .rul-table {grid-area:data}
+.rul-desk .rul-analysis .rul-note {grid-area:note}
+.rul-desk .rul-analysis .rul-key {gap:2px 9px}
+.rul-desk .rul-analysis .rul-bound {text-align:center}
+.rul-desk .rul-analysis .rul-dial .rul-row {gap:3px}
+@container rules-desk (min-width:390px) and (max-width:509px) {
+  .rul-desk .rul-analysis .rul-dials {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container rules-desk (min-width:510px) {
+  .rul-desk .rul-analysis {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"chart controls" "data note"}
+  .rul-desk .rul-analysis .rul-dials {grid-template-columns:minmax(0,1fr)}
+}
+@container rules-desk (max-width:369px) {
+  .rul-desk .rul-analysis .rul-dial {display:flex;align-items:center;gap:8px}
+  .rul-desk .rul-analysis .rul-dial .rul-row {display:grid;flex:none;gap:0;line-height:1.45;font-size:13px;min-width:6em}
+  .rul-desk .rul-analysis .rul-dial input {flex:1;min-width:64px}
+  .rul-desk .rul-analysis .rul-dials {gap:5px}
+}

@@ -1,0 +1,120 @@
+.jmac{container:jmac / inline-size;margin-top:12px;color:#203d60;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+.jmac .jmac-top,.jmac .jmac-row,.jmac button,.jmac [role=status],.jmac .jmac-count{display:flex;align-items:center;justify-content:center;gap:6px}
+.jmac .jmac-top{justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.jmac .jmac-top strong{color:#18365a;font-size:17px}
+.jmac .jmac-side,.jmac .jmac-floor{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);gap:10px}
+.jmac .jmac-side{width:min(100%,360px);margin:auto}
+.jmac .jmac-floor{align-items:center;gap:12px 18px;margin-top:10px}
+.jmac .jmac-row{flex-wrap:wrap}
+.jmac .jmac-grid,.jmac .jmac-two{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.jmac .jmac-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jmac .jmac-art{position:relative;margin:auto;width:min(100%,376px);border-radius:15px;background:linear-gradient(#d7f1fe,#f5fbff)}
+.jmac .jmac-art>svg{display:block;width:100%;height:auto;border-radius:inherit}
+.jmac .jmac-icon{display:block;flex:none;width:34px;height:34px}
+.jmac button{min-width:44px;min-height:46px;border:1.5px solid #a9c4e5;border-radius:11px;padding:7px 9px;background:#fff;color:#244e92;font-size:15px;font-weight:600;line-height:1.4;touch-action:manipulation}
+.jmac button:enabled:hover{border-color:#345cc1;box-shadow:0 2px 5px #26479720}
+.jmac button:enabled:active{transform:translateY(1px)}
+.jmac button:focus-visible{outline:3px solid #204ac0;outline-offset:2px;z-index:3}
+.jmac button[aria-pressed=true],.jmac button[aria-current=step]{color:#1945a7;background:#e1ebff;border-color:#4066c8;box-shadow:inset 0 0 0 1px #4066c8}
+.jmac button.jmac-primary{color:white;background:#315ad7;border-color:#224abf}
+.jmac button.jmac-primary:enabled:hover{background:#2449b8}
+.jmac button.jmac-stack{flex-direction:column;gap:3px;padding:6px 2px}
+.jmac .jmac-small,.jmac .jmac-top button{font-size:14px}
+.jmac .jmac-small{color:#445e7f;text-align:center}
+.jmac [role=status]{align-items:flex-start;justify-content:flex-start;padding:9px 11px;min-height:4.2em;margin-top:12px;background:#ebf2ff;color:#284878;border-radius:11px}
+.jmac [role=status][data-done=true]{background:#def6ef;color:#0f644d}
+.jmac [role=status] svg{margin-top:3px}
+.jmac .jmac-on{position:absolute;padding:0;transform:translate(-50%,-50%);min-height:44px;min-width:44px}
+.jmac button.jmac-on:enabled:active{transform:translate(-50%,-48%)}
+.jmac .jmac-pin{position:absolute;right:0;top:-5px;border:2px solid #fff;border-radius:50%;background:#047353;color:white;padding:2px}
+.jmac .jmac-pin[data-miss=true]{background:#a94a16}
+.jmac .jmac-boat button{background:transparent;border:0}
+.jmac .jmac-boat button:hover{background:#ffffff99}
+.jmac .jmac-boat .jmac-icon{width:100%;height:auto}
+.jmac .jmac-boat button[aria-pressed=true]{background:#ecfff8;border:1.5px solid #168667;box-shadow:none}
+.jmac .jmac-count{min-height:24px;gap:4px}
+.jmac .jmac-count i{width:4px;height:18px;transform:rotate(8deg);background:#116c5d;border-radius:4px}
+.jmac .jmac-list button{color:#244663}
+.jmac .jmac-list button:disabled{opacity:1;background:#f3f7fd;border-style:dashed}
+.jmac .jmac-list .jmac-want{color:#2354ce}
+.jmac .jmac-list button:disabled .jmac-want{color:#546b86}
+.jmac .jmac-map{background:#d6eed7}
+.jmac .jmac-map .jmac-on{background:#fff;color:#163961;border-radius:50%;border:2px solid #42706a;box-shadow:0 3px 0 #18385336}
+.jmac .jmac-map .jmac-on[aria-pressed=true]{border-color:#1c57b5;box-shadow:0 0 0 4px #ffe170}
+.jmac .jmac-map .jmac-spot{position:absolute;bottom:91%;pointer-events:none;width:100%;height:auto}
+.jmac .jmac-map .jmac-spot .jmac-icon{width:100%;height:auto}
+.jmac .jmac-symbol{width:25px;height:25px}
+.jmac .jmac-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-block:6px;border-block:3px dashed #8ca4c9}
+.jmac .jmac-strip button{padding:4px 0;border-radius:7px}
+.jmac .jmac-strip svg{width:33px}
+.jmac .jmac-car-controls{grid-template-columns:48px 1fr 48px}
+.jmac .jmac-car-controls button{padding-inline:4px}
+.jmac .jmac-slot{font-weight:650;text-align:center;color:#214f90}
+.jmac .jmac-ruler{background:#fff5da}
+.jmac .jmac-slot-tools button{font-size:14px;padding-inline:4px}
+.jmac .jmac-counter{background:#fff;border-radius:10px;border:1px solid #cbdcf5;padding:7px}
+.jmac .jmac-counter b{color:#164a92}
+.jmac .jmac-receipt{padding:8px 10px;background:#fff;border:1.5px dashed #a7bfdd;border-radius:11px;display:grid;gap:5px}
+.jmac .jmac-mini{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;min-height:39px}
+.jmac .jmac-mini svg{color:#3d689c}
+.jmac .jmac-track{flex:1;display:flex;gap:3px;align-items:center;color:#687f9a}
+.jmac .jmac-track i{height:2px;min-width:1px;flex:1;background:#afc5d8;border-radius:8px}
+.jmac .jmac-track[data-sound=true] i{background:#0b8468}
+.jmac .jmac-private{background:#f5e3c1}
+.jmac .jmac-private button.jmac-on{background:#fffaf0;color:#65401f;line-height:1.2;box-shadow:0 2px 4px #7f521530;border:1.6px solid #ae7041;font-size:14px;flex-direction:column;padding:3px;gap:2px}
+.jmac .jmac-private .jmac-icon{height:30px;width:30px}
+.jmac .jmac-private button[aria-pressed=true]{color:#225777;background:#f1fffb;border-style:dashed;border-color:#458573;box-shadow:none}
+.jmac .jmac-dialog{padding:9px 10px;background:#fdf2d4;color:#634222;border-radius:11px;min-height:65px}
+.jmac .jmac-path{font-weight:600;word-break:break-all;color:#254974;overflow-wrap:anywhere;font-size:15px}
+.jmac .jmac-browser{padding:10px;border:1px solid #c1d4e6;border-radius:13px;background:#edf5fe;display:grid;gap:8px;width:min(100%,360px);margin:auto}
+.jmac .jmac-browser .jmac-row{justify-content:flex-start}
+.jmac .jmac-browser .jmac-back{padding:5px 7px}
+.jmac .jmac-file svg{width:38px;height:38px;stroke-width:1.7px}
+.jmac .jmac-file.jmac-folder svg{color:#965c19;fill:#ffd068}
+.jmac .jmac-preview{min-height:95px;display:grid;align-content:center;justify-items:center;gap:4px;background:white;border-radius:10px}
+.jmac .jmac-preview svg{width:74px}
+.jmac .jmac-record{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;min-height:68px;padding:5px 7px;border:1.5px dashed #b3c7e0;border-radius:11px;background:#fff;color:#4e6688}
+.jmac .jmac-record[data-found=true]{border-style:solid;background:#ecfaf2;color:#155b4f;border-color:#63ad92}
+.jmac .jmac-record span{font-size:14px;overflow-wrap:anywhere}
+.jmac .jmac-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:auto;width:min(100%,246px);background:#214667;border-radius:17px;padding:11px}
+.jmac .jmac-panel button{aspect-ratio:1;padding:0;background:#e9f2fa;border:1px solid #fff;position:relative}
+.jmac .jmac-panel button[aria-pressed=true]{background:#ffca55;color:#654212;border:2px solid white;box-shadow:none}
+.jmac .jmac-panel button:focus-visible{outline-color:#fff29b}
+.jmac .jmac-panel button[data-chosen=true]::after{content:"";position:absolute;inset:4px;border:3px dashed #2450af;border-radius:7px}
+.jmac .jmac-panel button[aria-pressed=false] svg{opacity:.17}
+.jmac .jmac-chip{display:grid;gap:5px;align-items:center;text-align:center;justify-items:center}
+.jmac .jmac-model{display:grid;grid-template-columns:repeat(3,17px);gap:2px;padding:5px;background:#28527a;border-radius:8px}
+.jmac .jmac-model i{height:17px;border-radius:4px;background:#edf6ff}
+.jmac .jmac-model i[data-lit=true]{background:#ffca55;border-radius:50%;border:1px solid #fff7d0}
+.jmac .jmac-terminal{display:grid;justify-items:center;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:370px;width:100%;margin:auto}
+.jmac .jmac-flow{border-radius:10px;padding:8px 6px;display:flex;align-items:center;gap:5px;font-size:14px;background:#eef3fb;color:#496284}
+.jmac .jmac-flow[data-active=true]{background:#dbedff;color:#174899;font-weight:650}
+@container jmac (min-width:540px){
+  .jmac .jmac-floor{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+}
+@container jmac (max-width:340px){
+  .jmac .jmac-top strong{font-size:16px}
+  .jmac button{font-size:14px;padding:5px 6px}
+  .jmac .jmac-top button{padding-inline:6px}
+  .jmac .jmac-panel{padding:6px;gap:3px;border-radius:12px}
+  .jmac .jmac-terminal{gap:5px}
+  .jmac .jmac-model{grid-template-columns:repeat(3,14px)}
+  .jmac .jmac-model i{height:14px}
+  .jmac .jmac-chip{font-size:14px}
+  .jmac [role=status]{font-size:15px;min-height:5.7em}
+  .jmac .jmac-strip{gap:0}
+}
+@container jmac (max-width:270px){
+  .jmac .jmac-strip svg{width:30px}
+  .jmac .jmac-boat .jmac-pin{width:20px;height:20px;top:-3px}
+  .jmac .jmac-grid,.jmac .jmac-two{gap:4px}
+  .jmac .jmac-top button svg{display:none}
+  .jmac .jmac-private .jmac-icon{height:24px;width:24px}
+  .jmac .jmac-private button.jmac-on{font-size:13px}
+  .jmac .jmac-flow{padding:7px 4px}
+  .jmac .jmac-record{grid-template-columns:44px minmax(0,1fr)}
+  .jmac .jmac-path{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .jmac button{transition:none}
+}

@@ -23,8 +23,32 @@ test('从目录筛选动手课、直接操作、重置并回到学习路径',asy
   await expect(page.locator('[data-skill="physics-loop"]')).toBeVisible()
 })
 
+test('按年级和年龄选择动手课，链接可重开，年级与学科也能直接搜索',async({page})=>{
+  await page.setViewportSize({width:320,height:710})
+  await page.goto('./#/labs')
+  const year=page.getByLabel('筛选年级')
+  await year.selectOption('1')
+  await expect(page.getByLabel('筛选学段')).toHaveValue('小学')
+  await page.getByLabel('筛选学科').selectOption('math')
+  await expect(page).toHaveURL(/grade=1/)
+  await page.reload()
+  await expect(year).toHaveValue('1')
+  await expect(year.locator('option:checked')).toContainText('6–7 岁')
+  await expect(page.locator('a.try-activity[href*="math-add?"]')).toBeVisible()
+  const ids=await page.locator('.try-activity').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')))
+  await page.getByRole('button',{name:'清除筛选'}).click()
+  await page.getByLabel('搜索动手课').fill('一年级数学')
+  await expect(page.locator('.try-activity')).toHaveCount(ids.length)
+  expect(await page.locator('.try-activity').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')))).toEqual(ids)
+  expect(await page.evaluate(()=>document.body.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+  await page.getByRole('button',{name:'清除筛选'}).click()
+  await page.getByLabel('筛选学段').selectOption('高中')
+  await expect(year).toHaveCount(0)
+  await expect(page).not.toHaveURL(/grade=/)
+})
+
 test('全校每节动手课都能按需加载、重置且不撑宽页面',async({page},info)=>{
-  test.setTimeout(240000)
+  test.setTimeout(Math.max(240000,labIndex.size*1600))
   if(info.project.name==='phone')await page.setViewportSize({width:320,height:750})
   const failures:string[]=[]
   page.on('pageerror',e=>failures.push(page.url()+' '+e.message))

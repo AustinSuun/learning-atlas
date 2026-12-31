@@ -11,7 +11,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同样以元音结尾，casa 和 café 为什么一个重在前面，一个重在后面？",
     body: "先找书面重音符号，á、é、í、ó、ú 会指出重读音节。没有符号时，普通多音节词以元音、单独的 n 或 s 收尾，通常重读倒数第二个音节。其他单个辅音收尾通常重读最后一个。",
-    example: "casa 分成 ca-sa，结尾是 a，重读 ca。papel 分成 pa-pel，结尾是 l，重读 pel。café 已标出 é，直接重读 fé。",
+    example: "casa 分成 ca-sa，末尾是元音 a，重读 ca。papel 分成 pa-pel，末尾是辅音 l，重读 pel。再看 ca-fé。若只看结尾的元音，可能会误读成前一拍重。因为 é 上已经有记号，应直接重读 fé。",
     quiz: ["teléfono 分成 te-lé-fo-no，哪一个音节重读？", "lé", "fo", "no", "é 上的符号直接标明 lé 重读。fo 是机械套用元音结尾规则的结果，no 只是处在词尾。先找书面标记可以避免这两种误读。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 2 音节、重音及拼读规则"],
@@ -31,7 +31,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "casa 的开头和 queso 的开头为什么能读出同样的辅音？",
     body: "要拼出清辅音 /k/，接 a、o、u 时常写 c，接 e、i 时常写 qu。que、qui 里的 u 通常不发音。把 ca、que、qui、co、cu 当作一组读。",
-    example: "casa 的 ca 里，c 后面跟 a。queso 的 que 里，qu 后面跟 e。若只写 ce，多数地区会读出类似 /s/ 或 /θ/ 的辅音，失去原来的 /k/。",
+    example: "先读 casa 开头的 ca，再读 queso 开头的 que。两次的辅音都是 /k/。若把 que 改写成 ce，c 这时常读 /s/ 或 /θ/，取决于地区。若写成 cue，如 cuento 开头，u 也参与发音。只有先看清元音，再选 c 或 qu，才能准确写出这一组音。",
     quiz: ["表示“十五”的词读音以 /ki/ 开头。选择符合拼读规则的写法。", "quince", "cince", "cuince", "要让 /k/ 直接接 i，在这里写 qui。ci 的辅音通常不是 /k/，cui 又让 u 参与发音。quince 开头的 u 不单独读出。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 1 字母及发音规则"],
@@ -50,7 +50,7 @@ export const senior: Lesson[] = [
     minutes: 3,
     hook: "分别问同学和初次见面的老师“在这里学习吗”，动词为什么会换词尾？",
     body: "不少地区和熟悉的同龄人交谈可用 tú，正式场合对一位听者常用 usted。两者都能指对方，动词形式不同。用 estudiar（学习）练习，tú estudias，usted estudia。有的地区还常用 vos。",
-    example: "问熟悉的同学 ¿Tú estudias aquí? 你在这里学习吗？礼貌地问一位成年人，改成 ¿Usted estudia aquí? 问号一头一尾，开头的倒问号别漏掉。",
+    example: "在使用 tú 的地区，问熟悉的同龄伙伴“你学西班牙语吗”，可以说 ¿Tú estudias español? 在正式登记场合问一位访客，改说 ¿Usted estudia español? 两句都在问面前的一人。把 tú 换成 usted 时，estudias 的 s 也要跟着去掉。",
     quiz: ["hablar 是说话，tú 配 hablas，usted 配 habla。接待员正式询问一位访客是否说西班牙语，哪句与称呼和变位都相符？", "¿Usted habla español?", "¿Usted hablas español?", "¿Tú hablas español?", "正式询问选 usted，后面配 habla。hablas 要配 tú。整句用 tú 虽然语法成立，却换成了本题没有要求的熟悉称呼。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 5 主格、宾格与与格代词"],
@@ -69,8 +69,8 @@ export const senior: Lesson[] = [
     needs: ["spanish-person"],
     minutes: 4,
     hook: "听见一句 Soy de Lima. 能判断说话人此刻就站在利马吗？",
-    body: "ser 能说明身份和来源。说自己用 soy，熟悉的你用 eres，他、她或您用 es，我们用 somos，他们或你们各位用 son。ser 后接 de 和地名，常表示来自哪里。主语清楚时可以省去代词。",
-    example: "Soy estudiante. 我是学生。Soy de Lima. 我来自利马。两位同伴一起介绍自己，就说 Somos de Lima. 这些话没有交代此刻所在地点。",
+    body: "ser 能说明身份和来源。yo（我）用 soy，tú（你）用 eres，él、ella 或 usted（他、她或您）用 es。nosotros（我们）用 somos，ellos、ellas 或 ustedes（他们、她们或各位）用 son。ser 后接 de 和地名，常表示来自哪里。主语清楚时可以省去代词。",
+    example: "Soy estudiante.（我是学生。）和 Soy de Bogotá.（我来自波哥大。）可以分别填进登记表的“身份”和“来自哪里”。若和一位同乡一起报来处，只把开头的 Soy 改成 Somos，写 Somos de Bogotá. 城市没有变，动词已经把同乡算进来了。",
     quiz: ["你和朋友一起向新同学介绍“我们来自北京”。哪句说准了人数和来源？", "Somos de Pekín.", "Soy de Pekín.", "Somos estudiantes.", "somos 指我们，de Pekín 点出来处。soy 只指我。estudiantes 说明学生身份，没有说来自哪个城市。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 8 陈述式现在时"],
@@ -89,8 +89,8 @@ export const senior: Lesson[] = [
     needs: ["spanish-identity"],
     minutes: 4,
     hook: "Ana es de Lima. 和 Ana está en Lima. 哪句告诉你现在能去哪里找她？",
-    body: "说明人或物在哪里，通常用 estar 加 en 和地点。记住 estoy、estás、está、estamos、están 分别配我、你、他或您、我们、他们或你们各位。说出身则用 ser 加 de。",
-    example: "Ana es de Lima. 安娜来自利马。Ana está en Madrid. 安娜现在在马德里。先找动词，再看后面是 de 引出来源还是 en 引出位置，两句话可以同时成立。",
+    body: "说明人或物在哪里，通常用 estar 加 en 和地点。先按人称配好动词。yo estoy，tú estás，él、ella 或 usted 配 está，nosotros estamos，ellos、ellas 或 ustedes 配 están。说出身则用 ser 加 de。",
+    example: "Luis es de Sevilla. 路易斯来自塞维利亚。Luis está en Lisboa. 路易斯在里斯本。若要写出他的家乡，找 de 后的地名。若要到他所在的城市见面，找 está en 后的地名。明天他去了别处，第二句要更新，第一句仍然成立。",
     quiz: ["El libro 是这本书，la mochila 是书包。要说“这本书在书包里”，该选哪句？", "El libro está en la mochila.", "El libro es de la mochila.", "El libro están en la mochila.", "书的当前位置用 está en。es de 不能表达这里的“在里面”，están 又要求复数主语，和单数 el libro 不配。"],
     refs: [
       ["spanish-secondary", "必修Ⅱ · 第 24 页 · 语法知识 6 SER 和 ESTAR 的主要区别"],
@@ -130,7 +130,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "名字换成“我们”，estudia 后面还要保留 a 吗？",
     body: "把 hablar（说）去掉 -ar，留下 habl。给 yo、tú、él 或 ella、nosotros、ellos 依次加 -o、-as、-a、-amos、-an。usted 和 ustedes 分别借用第三人称单数、复数的形式。西班牙常用的 vosotros 配 -áis。",
-    example: "estudiar 是学习，去掉 -ar 得 estudi。写“我学习”，加 -o 得 estudio。写“我们学习”，加 -amos 得 estudiamos。把元音 i 保留在词干里。",
+    example: "拿 cantar（唱歌）试一次。去掉 -ar，词干是 cant-。Yo canto. 我唱歌。换成我们，写 Nosotros cantamos. 若我站在观众席上介绍台上的几位男生，改为 Ellos cantan. 都有好几个人，-amos 和 -an 的区别在于说话的人是否也在唱。",
     quiz: ["trabajar（工作）也按这组规则变化。补全“他们在这里工作”。Ellos ___ aquí.", "trabajan", "trabajas", "trabajamos", "ellos 表示他们，去掉 -ar 后加 -an。trabajas 表示你工作，trabajamos 表示我们工作。先看谁做动作再配词尾。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 8 陈述式现在时"],
@@ -149,7 +149,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同伴只回答 En la biblioteca. 你能反推出他刚才被问了什么吗？",
     body: "询问地点用 dónde，询问时间用 cuándo。它们在这里都带书面重音。写直接问句时，在疑问部分两端加 ¿ 和 ?。先想对方要提供哪类信息，再选问词。",
-    example: "¿Dónde estudias? 你在哪里学习？回答 En la biblioteca. 在图书馆。¿Cuándo estudias? 你什么时候学习？回答 Por la tarde. 在下午。",
+    example: "假设你们在聊练习安排。En casa.（在家。）落在地点栏，适合回答 ¿Dónde practicas?（你在哪里练习？）Por la mañana.（上午。）落在时间栏，适合回答 ¿Cuándo practicas?（你什么时候练习？）两句都保留 practicas（你练习），只换开头的问词，想得到的信息就不同了。",
     quiz: ["对方回答 El lunes. 已知这表示周一。你想问“你什么时候工作”，该写什么？", "¿Cuándo trabajas?", "¿Dónde trabajas?", "¿Quién trabaja?", "周一提供时间，选 cuándo。dónde 要求地点，quién 问的是谁在工作。这里根据回答的信息种类就能排除它们。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 7 疑问词"],
@@ -168,7 +168,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "看到 mapa 以 a 结尾，就能直接说 una mapa 吗？",
     body: "记名词时一起记语法性。说普通的一个物品，阳性用 un，阴性用 una。双方已经知道是哪一个时，可分别用 el 和 la。许多名词有常见词尾规律，遇到例外就按词典来。",
-    example: "una mesa 是一张桌子，再次指这张桌子就说 la mesa。mapa 虽以 a 收尾，通常是阳性，所以一张地图说 un mapa，那张地图说 el mapa。",
+    example: "una mesa 是一张桌子，再次指这张桌子就说 la mesa。换成 problema（问题），词尾虽然也是 a，词典却标阳性。第一次提出一个问题，说 un problema。双方已经知道谈的是哪一个，就说 el problema。",
     quiz: ["foto（照片）是阴性。刚打开一个陌生信封，想说“里面有一张照片”，该在 Hay ___ foto. 中填什么？", "una", "un", "la", "第一次引入一张未特指的照片，阴性单数选 una。un 用于阳性，la 则把它当成对方已经能辨认的那一张。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 22 页 · 词汇知识 2 冠词、名词、形容词和代词的性数变化"],
@@ -188,8 +188,8 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "两张地图和两支铅笔，为什么不都直接在最后加 s？",
     body: "先看结尾。普通非重读元音后常加 -s，许多辅音后加 -es。以 z 结尾时常把 z 改成 c 再加 -es。定冠词 el、la 也分别改为 los、las。",
-    example: "el mapa 变 los mapas。el papel（一张纸）变 los papeles。el lápiz（铅笔）先把 z 改成 c，再接 -es，写 los lápices。",
-    quiz: ["la luz 是灯光。要把“那盏灯”变成复数“那些灯”，应选哪项？", "las luces", "las luzes", "la luces", "luz 以 z 结尾，复数换成 luces。luzes 还保留了 z。名词变为复数后，阴性定冠词也必须改成 las。"],
+    example: "el mapa 以非重读元音 a 结尾，加 s 得 los mapas。el reloj（钟）以辅音 j 结尾，加 es 得 los relojes。el lápiz（铅笔）先把 z 改成 c，再接 -es，写 los lápices。三次都把 el 换成了复数 los。",
+    quiz: ["la luz 可以指一盏灯。把“那盏灯”变成复数“那些灯”，应选哪项？", "las luces", "las luzes", "la luces", "luz 以 z 结尾，复数换成 luces。luzes 还保留了 z。名词变为复数后，阴性定冠词也必须改成 las。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 22 页 · 词汇知识 2 冠词、名词、形容词和代词的性数变化"],
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 4 名词、形容词和代词的性数一致"],
@@ -208,7 +208,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同一盒彩笔涂出的红色，为什么有 rojo、roja、rojos、rojas 四种写法？",
     body: "用 rojo（红色的）练习性数一致。它通常跟在名词后。阳性单数保留 rojo，阴性单数改 roja，复数再加 s。遇到 verde 这种不分阴阳的词，仍要留意复数。",
-    example: "el libro rojo 是那本红书。la carpeta roja 是那个红文件夹。改成“那些红文件夹”，名词和颜色词一起添 s，得到 las carpetas rojas。",
+    example: "el coche rojo 是那辆红车。换成阴性名词 camiseta（短袖衫），写 la camiseta roja。改成“那些红色短袖衫”，同时调整冠词、名词和颜色词，得到 las camisetas rojas。若换成绿色，写 las camisetas verdes，也要保留复数词尾。",
     quiz: ["mochila（书包）是阴性。给“那些红书包”选一个标签。", "las mochilas rojas", "las mochilas rojos", "las mochilas roja", "mochilas 是阴性复数，rojas 同时标出了阴性和复数。rojos 用的是阳性形式，roja 只适合阴性单数。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 4 名词、形容词和代词的性数一致"],
@@ -227,7 +227,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "书桌两边各有一支笔，先指我手里的，再指你旁边的，该怎么说？",
     body: "先按说话视角区分距离。近处常用 este、esta，稍远或靠近听者常用 ese、esa。再看名词的性和数，复数分别写 estos、estas、esos、esas。",
-    example: "libro 是阳性。我手边这本书说 este libro，你手边那本书说 ese libro。若改成我手里两张阴性的照片，就用 estas fotos。",
+    example: "面对面坐着，桌上有一张纸。纸在我手边，我说 esta hoja（这张纸）。把纸推到你面前，我改说 esa hoja（那张纸）。若仍在你那边再添一张，改成 esas hojas（那些纸）。先移动位置，再增加数量，看看每一步换了哪些字母。",
     quiz: ["说话人指向听者手边、离自己稍远的几张卡片。tarjeta 是阴性。怎样表达“那些卡片”？", "esas tarjetas", "estas tarjetas", "esos tarjetas", "稍远选 ese 这一组，阴性复数选 esas。estas 把卡片拉到说话人近处，esos 则错配为阳性。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 4 名词、形容词和代词的性数一致"],
@@ -246,7 +246,7 @@ export const senior: Lesson[] = [
     minutes: 3,
     hook: "一个人带了两本书，“我的”也要跟着变复数吗？",
     body: "放在名词前的 mi 和 tu 分别表示我的、你的。所指物品是复数时，改为 mis 和 tus。这里数的是物品。tu 作物主词时不带重音符号，重读代词 tú 才表示“你”。",
-    example: "我的铅笔是 mi lápiz，我的几支铅笔是 mis lápices。换成询问你的几支铅笔，写 tus lápices。主人一直只有一人。",
+    example: "我手里有一支铅笔，说 mi lápiz。多添一支，物品变成复数，说 mis lápices。把这几支铅笔都送给你，我再指着它们说 tus lápices。铅笔数量没再变，改变的是主人。",
     quiz: ["libretas 是多本笔记本。要在物品标签上写“你的几本笔记本”，选哪组？", "tus libretas", "tu libretas", "mis libretas", "物品属于听者，选 tu 这一组。libretas 是复数，要添 s。mis 的数量合适，物主却成了说话人自己。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 22 页 · 词汇知识 2 冠词、名词、形容词和代词的性数变化"],
@@ -264,8 +264,8 @@ export const senior: Lesson[] = [
     needs: ["spanish-plural"],
     minutes: 4,
     hook: "“我喜欢这首歌”和“我喜欢这些歌”里，我都没有变，动词为什么变了？",
-    body: "把 gustar 暂时理解为“令某人喜欢”。me 表示令我喜欢，te 表示令你喜欢。真正决定动词单复数的是后面的事物。一个事物或一个动词原形常配 gusta，多个事物配 gustan。",
-    example: "Me gusta la canción. 我喜欢这首歌。变成多首，写 Me gustan las canciones. 若喜欢的是唱歌这项活动，用原形 cantar，写 Me gusta cantar.",
+    body: "先把 gustar 理解成“令某人喜欢”。me 表示令我喜欢，te 表示令你喜欢。在本课句型中，后面那件让人喜欢的事物才是语法主语。单数名词或一个动词原形常配 gusta，复数名词配 gustan。",
+    example: "Me gusta el dibujo.（我喜欢这幅画。）多加几幅，写 Me gustan los dibujos. 再改成喜欢“画画”这项活动，写 Me gusta dibujar. 动作整体算一件事。若转过来问朋友 ¿Te gusta dibujar?，只换喜欢的人，动词仍配 dibujar。",
     quiz: ["los deportes 是多项运动。想问一个熟悉的朋友“你喜欢运动吗”，该怎么说？", "¿Te gustan los deportes?", "¿Te gusta los deportes?", "¿Me gustan los deportes?", "los deportes 是复数，配 gustan。喜欢运动的是听者，所以用 te。gusta 没有与复数配合，me 又把问题换成了询问自己。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 8 陈述式现在时"],
@@ -285,7 +285,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "比较两个书包的价钱，哪一个名字放在 más 前面？",
     body: "先把要说明的对象放在前面，接 ser 的合适形式，再用 más 加形容词和 que 引出比较对象。表示程度更低时可把 más 改为 menos。形容词跟前面的主语配合。",
-    example: "caro 是贵的，la mochila 是书包，el bolso 是手提包。La mochila es más cara que el bolso. 书包比手提包贵。cara 跟前面的 mochila 配合。",
+    example: "la mochila 是书包，el bolso 是手提包，caro 是贵的。书包卖三十欧元，手提包卖二十欧元。要说前者更贵，先写 La mochila es，再把 caro 改成与 mochila 一致的 cara，最后加上比较对象，写 La mochila es más cara que el bolso.",
     quiz: ["la mesa 是桌子，la silla 是椅子，alto 表示高。按“桌子比椅子更高”选句。", "La mesa es más alta que la silla.", "La silla es más alta que la mesa.", "La mesa es menos alta que la silla.", "mesa 先出现，más alta 说明它更高，que 后面放椅子。交换两个名词会调换比较方向，改用 menos 也会反转原意。"],
     refs: [
       ["spanish-secondary", "必修Ⅱ · 第 24 页 · 语法知识 7 比较级"],
@@ -304,7 +304,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同伴问 ¿A qué hora?，回答时直接照搬 Son las tres. 合适吗？",
     body: "¿Qué hora es? 问现在几点。回答一点用 Es la una. 其他整点常用 Son las 加数词。¿A qué hora? 问在几点做某事，简答用 A la una. 或 A las 加数词。y media 表示再过半小时。",
-    example: "Son las tres y media. 现在三点半。问 ¿A qué hora estudias? 你几点学习？把时刻放进约定，答 A las tres y media. 在三点半。",
+    example: "现在分针指着 6，时针在 2 和 3 之间。别人看着钟问 ¿Qué hora es? 你答 Son las dos y media.（现在两点半。）换成拿着活动表问 ¿A qué hora empieza?（几点开始？）同一个时刻简答 A las dos y media. 若改在一点开始，写 A la una.，换回单数。",
     quiz: ["海报写 Visita a la una y media. 表示参观约在几点？", "一点半", "一点整", "两点半", "una 是一，y media 增加半小时，合起来是一点半。删掉 y media 才是一点整。两点半要说 a las dos y media。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 6 表示时间、地点、方式的常用介词"],
@@ -324,7 +324,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "Voy a visitar el museo. 里有两个动词，哪个需要跟着“我们”变化？",
     body: "表达打算时用 ir 的现在时加 a，再接计划做的动词原形。说自己用 voy，熟悉的你用 vas，他或她用 va，我们用 vamos，他们用 van。中间的 a 要保留。",
-    example: "visitar 表示参观。Voy a visitar el museo. 我打算参观博物馆。换成我们一起去，写 Vamos a visitar el museo. 后面的 visitar 不动。",
+    example: "visitar 表示参观。说 Voy a visitar el museo.（我打算参观博物馆。）时，先把 Voy、a、visitar 分成三张卡。改说“我们打算参观博物馆”，只换第一张，写 Vamos a visitar el museo. 若把 visitar 也改成 visitamos，就把人称标在了两个动作词上。",
     quiz: ["comprar 表示买。补全“他们打算买票”。Ellos ___ las entradas.", "van a comprar", "van comprar", "van a compran", "ellos 配 van，后接 a 和原形 comprar。漏掉 a 会破坏这个结构，compran 又把计划中的动作额外变了位。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 8 陈述式现在时"],
@@ -344,7 +344,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "“穿过公园去拍照”里，一个短语讲路线，另一个讲目的，介词应该一样吗？",
     body: "这一课只分两种常见用途。表示沿着或经过某片区域，用 por 引出路径。表示为了做某件事，用 para 接动词原形。先在脑中画路线，再圈出行动的目的。",
-    example: "Camino por el parque para sacar fotos. 我穿过公园去拍照。por el parque 说明人走过哪里，para sacar fotos 说明为什么要走这一趟。",
+    example: "Camino por el centro para sacar fotos. 我在市中心走，为了拍照。por el centro 这段可以标到地图上。若临时决定改为买面包，路没变，只换掉表示目的的部分，写 Camino por el centro para comprar pan. 目的告诉别人为什么出发，没说面包已经买到了。",
     quiz: ["pasear 是散步，conocer la ciudad 是了解这座城市。补全“我们沿街散步，为了了解这座城市”。Paseamos ___ las calles ___ conocer la ciudad.", "por，para", "para，por", "por，por", "las calles 是经过的街道，填 por。conocer 是行动的目的，填 para。对调会把路径和目的混在一起，两处都用 por 则没有表达题设中的目的。"],
     refs: [
       ["spanish-secondary", "必修Ⅳ · 第 24 页 · 语法知识 5 归纳介词的用法"],
@@ -364,7 +364,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "同样是“看见”，为什么 Veo a Ana. 多一个 a，而 Veo la mesa. 中没有？",
     body: "动词直接指向某个具体的人时，通常要在这个人前面放 a。指向普通无生命物品时通常不加。a 遇到阳性单数定冠词 el 要合写成 al。先用 ver（看见）练习。",
-    example: "Veo a la profesora. 我看见那位女老师。换成 el profesor 就写 Veo al profesor. 换成普通物品 la puerta（门），写 Veo la puerta.",
+    example: "我看见一扇门，写 Veo la puerta. 现在看见的是那位女老师，先在 la profesora 前加 a，写 Veo a la profesora. 换成那位男老师 el profesor，还要把 a 和 el 合写成 al，得到 Veo al profesor.",
     quiz: ["你在门口看见那位男同学 el alumno。补全 Veo ___ alumno.", "al", "el", "a el", "alumno 指一个确定的人，需要 a。再和 el 合为 al。只用 el 少了标记，写 a el 又没完成缩合。"],
     refs: [
       ["spanish-secondary", "必修Ⅲ · 第 24 页 · 语法知识 2 及物动词和代词式动词"],
@@ -383,7 +383,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "问 ¿Compras las entradas? 回答时能把长长的“这些票”换成一个短词吗？",
     body: "遇到只有一个变位动词的普通陈述句，可用直接宾语代词代替已知物品，放到动词前。阳性单数用 lo，阴性单数用 la。复数分别用 los 和 las。",
-    example: "Compro las entradas. 我买这些票。entradas 是阴性复数，换成 las，移到 compro 前，写 Las compro. 如果买的是 el mapa，就说 Lo compro.",
+    example: "Compro las entradas.（我买这些票。）las 跟在名词前，是冠词。用一个代词替换整组 las entradas，把它放到 compro 前，写 Las compro. 此时 Las 自己就代替了这些票。换成 el mapa，阳性单数代词用 lo，写 Lo compro.",
     quiz: ["los libros 是这些书。把 Ana guarda los libros. 改成“安娜收好它们”，应该怎么写？", "Ana los guarda.", "Ana las guarda.", "Ana guarda los.", "libros 是阳性复数，代词用 los，放在 guarda 前。las 把书当成阴性，留在句末的 los 也不能在这里独立替代整组宾语。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 5 主格、宾格与与格代词"],
@@ -402,7 +402,7 @@ export const senior: Lesson[] = [
     minutes: 4,
     hook: "把十份资料交给一位老师，为什么仍然用单数 le？",
     body: "递送东西时把物品和接收者分开。指一位第三人称接收者用 le，多位用 les。代词放在普通陈述句的变位动词前，后面可以再加 a 引出具体的人。收件人的数量和资料份数要分别看。",
-    example: "Le doy diez copias a Ana. 我给安娜十份复印件。换成安娜和路易斯两位收件人，写 Les doy una copia a Ana y a Luis. 即使只有一份，接收者仍是两个。",
+    example: "Le doy diez copias a Ana. 我给安娜十份复印件。把十份减到两份，仍说 Le doy dos copias a Ana. 再让安娜和路易斯一起接收这两份，改说 Les doy dos copias a Ana y a Luis. 前一次只改份数，后一次才需要改接收者代词。",
     quiz: ["envío 是我发送。要说“我给这些学生发一张地图”，补出 ___ envío un mapa a los estudiantes.", "Les", "Le", "Lo", "los estudiantes 是多位接收者，选 Les。Le 只表示一位。Lo 能代替阳性单数物品，却没有指出本题要补的收件人。"],
     refs: [
       ["spanish-secondary", "必修Ⅰ · 第 23 页 · 语法知识 5 主格、宾格与与格代词"],
@@ -421,7 +421,7 @@ export const senior: Lesson[] = [
     minutes: 5,
     hook: "visito 和 visitó 只有一个重音符号的差别，为什么人和时间都换了？",
     body: "把昨天发生并已结束的事件当成一个整体，可以用简单过去时。规则 -ar 动词去掉 -ar，说我做了加 -é，说他、她做了加 -ó，说他们做了加 -aron。重音符号是拼写的一部分。",
-    example: "Ahora visito el museo. 现在我参观博物馆。Ayer visité el museo. 昨天我参观了博物馆。换成安娜，写 Ayer Ana visitó el museo. 先定时间再选人称。",
+    example: "用 cantar（唱歌）做三张日记卡。Hoy canto.（今天我唱歌。）Ayer canté.（昨天我唱了歌。）Ayer Ana cantó.（昨天安娜唱了歌。）先读 canté 和 cantó，重音都在最后，元音不同提示做事的人不同。再比较 canto 和 cantó，只差一个重音符，时间和人称却都变了。",
     quiz: ["comprar 是买。昨天路易斯买了票，补全 Ayer Luis ___ las entradas.", "compró", "compro", "compré", "Luis 是第三人称单数，简单过去时用 -ó。compro 没有重音符号，表示我现在买。compré 虽为过去时，主语却是我。"],
     refs: [
       ["spanish-secondary", "必修Ⅱ · 第 24 页 · 语法知识 2 陈述式简单过去时"],

@@ -63,7 +63,15 @@ export function Row({item,desc=false,href}:{item:End,desc?:boolean,href?:string}
 
 let find: ReturnType<typeof searchIndex>
 let fullText=false
+const destinations=[
+  {terms:['家长','陪学','家长陪学','陪学小记','家长陪伴'],heading:'家长陪学',href:link('me','family'),description:'看看这一课怎么问，记下孩子的原话'},
+  {terms:['错题','错题本','待复习','复习错题','重做错题'],heading:'再试一试',href:link('me','practice',{mode:'review'}),description:'打开上次留下的练习，每轮最多五道'},
+  {terms:['复习已会','温习已会','温习','巩固练习'],heading:'温习已会',href:link('me','practice',{mode:'learnt'}),description:'从已会的课里选出一组练习'},
+  {terms:['动手课','互动课','互动实验'],heading:'动手课',href:link('labs'),description:'按年级、学科和关键词找活动'},
+]
 function matchMap(q:string){
+  const destination=destinations.find(d=>d.terms.includes(q.trim()))
+  if(destination)return {...destination,points:[],subject:undefined,age:'',major:undefined}
   const scope=courseScope(q)
   if(!scope)return
   const {subject,stage,grade}=scope
@@ -121,12 +129,12 @@ export function SearchBox({value,onClose}:{value:string,onClose:()=>void}){
         }}/>
       {q&&<button aria-label="清空关键词" className="icon" onClick={()=>{setQ('');setActive(0);list.current?.parentElement?.querySelector('input')?.focus()}}><X size={18}/></button>}
     </div>
-    <p className="tiny" aria-live="polite">{initial?'试试这些问题':jump?'直接进入课程，或选择一个知识点':results.length+' 个相关结果'+(quick?' · 当前匹配标题、目标与关键词':'')}</p>
+      <p className="tiny" aria-live="polite">{initial?'试试这些问题':jump?'description' in jump?'直接打开':'直接进入课程，或选择一个知识点':results.length+' 个相关结果'+(quick?' · 当前匹配标题、目标与关键词':'')}</p>
     <div className="search-results" ref={list}>
       {jump&&<div className={active===0?'highlight':''} onMouseMove={()=>setActive(0)}>
         <a href={jump.href} className="result-row" onClick={onClose}>
           {jump.subject?<Mark id={jump.subject}/>:<Compass size={20}/>}
-          <span className="grow"><strong>{jump.heading}</strong><small>{jump.age&&jump.age+' · '}{jump.points.length} 个知识点</small></span>
+            <span className="grow"><strong>{jump.heading}</strong><small>{'description' in jump?jump.description:(jump.age?jump.age+' · ':'')+jump.points.length+' 个知识点'}</small></span>
           <ArrowRight size={18}/>
         </a>
       </div>}
@@ -134,7 +142,7 @@ export function SearchBox({value,onClose}:{value:string,onClose:()=>void}){
         <Row item={end}/>
       </div>)}
       {limit<results.length&&<button className="btn ghost wide" onClick={()=>more(limit+30)}>显示更多</button>}
-      {results.length===0&&<Empty title="还没找到合适的路径" text="试试更短的词，比如「向量」「电路」或「阅读」。"><a className="btn soft" href={link('goals')} onClick={onClose}>浏览学习目标 <ArrowRight size={16}/></a></Empty>}
+        {hits===0&&<Empty title="还没找到合适的路径" text="试试更短的词，比如「向量」「电路」或「阅读」。"><a className="btn soft" href={link('goals')} onClick={onClose}>浏览学习目标 <ArrowRight size={16}/></a></Empty>}
     </div>
     <div className="find-hint">↑ ↓ 选择　 ↵ 打开路径　 Esc 关闭</div>
   </Popup>

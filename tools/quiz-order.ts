@@ -1,6 +1,8 @@
 // Run from the repository root with npx tsx tools/quiz-order.ts [--json] [--strict].
 // Inspect the assembled pack only. A detection asks for review, not an automatic edit.
 import { content } from '../content/index.ts'
+import { guides } from '../content/coaching.ts'
+import { orderContexts } from './quiz-contexts.ts'
 import type { Lesson } from '../src/model.ts'
 
 type Finding = {
@@ -177,6 +179,12 @@ function literal(s: string) {
 // Restrict each reviewed distinction to a particular stem and ordered answer pair.
 // Any other equivalent choice, including a second distractor with the same value, stays visible.
 function reviewedPair(id: string, question: string, correct: string, distractor: string) {
+  // 三个分数等值，但只有一项的分子、分母互质。
+  if(id==='math-reduce:2'&&question==='纸袋里 16 支铅笔有 6 支红色。三个人都写了红铅笔所占的分数，谁写成了最简分数？'){
+    return [['$3/8$','$6/16$'],['$3/8$','$12/32$'],['$6/16$','$12/32$']].some(([a,b])=>correct===a&&distractor===b)
+  }
+  // 需要八位数字串。首月的 0 必须保留。
+  if(id==='psychology-chunk:2'&&question.includes('按先月后日、各写两位'))return correct==='01250501'&&distractor==='1250501'
   // 12/30 reduces to 2/5. The numbers 2 and 5 are coprime. 6/15 still has the factor 3.
   if (id === 'math-reduce' && question === '把 $12/30$ 约成最简分数得到什么？') {
     return correct === '$2/5$' && distractor === '$6/15$'
@@ -188,7 +196,7 @@ function reviewedPair(id: string, question: string, correct: string, distractor:
 
 const questions = new Map<string, string>()
 const add = (id:string, kind:Finding['kind'], where:string, detail:string) => findings.push({id,kind,where,detail})
-function audit({ id, quiz }: Lesson) {
+function audit({ id, quiz }: Pick<Lesson,'id'|'quiz'>) {
   if (!Array.isArray(quiz) || quiz.length !== 5 || quiz.some(s => typeof s !== 'string' || !normalized(s))) {
     add(id, 'invalid', '整题', '需有题干、一个正确答案、两个干扰项和解析')
     return
@@ -199,7 +207,7 @@ function audit({ id, quiz }: Lesson) {
   else questions.set(normalized(question), id)
   for (const [i, s] of quiz.entries()) {
     const hits = [...s.matchAll(position)].filter(match =>
-      args.has('--all-hits') || !reviewed[id]?.some(phrase => {
+      args.has('--all-hits') || ![...reviewed[id]??[],...orderContexts[id]??[]].some(phrase => {
         const at = s.indexOf(phrase)
         return at >= 0 && at <= match.index && match.index + match[0].length <= at + phrase.length
       }))
@@ -218,11 +226,15 @@ function audit({ id, quiz }: Lesson) {
       const x=literal(a), y=literal(b)
       if ((x && y && x.unit===y.unit && x.top*y.bottom===y.top*x.bottom) ||
           (unquote(a) && unquote(a)===unquote(b))) {
-        if (i===0 && j===1 && !args.has('--all-hits') && reviewedPair(id, question, a, b)) continue
+        if (!args.has('--all-hits') && reviewedPair(id, question, a, b)) continue
         add(id, 'equivalent', at, detail)
         continue
       }
       // A copied clause plus an extra condition may make both choices defensible.
+      // 此题专门考查表头缺单位，干扰项有意省去单位。
+      if(!args.has('--all-hits')&&id==='design-table'&&question.includes('数字用分钟记录')&&a==='借阅时长（分钟）'&&b==='借阅时长')continue
+      // 词元重复出现时仍要查表，故意漏一次 2 的短答案是干扰项。
+      if(!args.has('--all-hits')&&id==='cs-embedding:2'&&question.includes('输入编号依次为 2、0、2')&&a==='(2,3)、(1,0)、(2,3)'&&b==='(2,3)、(1,0)')continue
       if (i===0 && [ [a,b], [b,a] ].some(([short,long]) =>
         short.length>=3 && !/^\s*[0-9、,\s]+$/u.test(short) && long.startsWith(short) && /^[，、,（(。]/u.test(long.slice(short.length)))
       ) add(id, 'overlap', at, detail)
@@ -230,17 +242,22 @@ function audit({ id, quiz }: Lesson) {
   }
 }
 
-for (const l of content.lessons) audit(l)
+const exercises=content.lessons.flatMap(({id,quiz})=>{
+  const result=[{id,quiz}]
+  if(guides[id])result.push({id:id+':2',quiz:guides[id][3]})
+  return result
+})
+for (const q of exercises) audit(q)
 const ids = new Set(findings.map(f=>f.id))
 if (args.has('--json')) {
   console.log(JSON.stringify({
-    checked: content.lessons.length,
+    checked: exercises.length,
     affected: ids.size,
     findings,
-    lessons: content.lessons.filter(l=>ids.has(l.id)).map(({id, quiz})=>({id,quiz})),
+    lessons: exercises.filter(l=>ids.has(l.id)),
   },null,2))
 } else {
   for (const f of findings) console.log([f.id,f.kind,f.where,f.detail].join('\t'))
-  console.log('已检查 '+content.lessons.length+' 题，'+ids.size+' 题共 '+findings.length+' 处待核。')
+  console.log('已检查 '+exercises.length+' 题，'+ids.size+' 题共 '+findings.length+' 处待核。')
 }
 if (args.has('--strict') && findings.length) process.exitCode=1
