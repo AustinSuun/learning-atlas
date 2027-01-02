@@ -86,59 +86,97 @@ function connect(pairs:Pair[],columns:Cell[][],incoming:Map<Cell,Cell[]>,pitch:n
 
 const year=(l:Lesson)=>grades(l)?.[0]??0
 
+// 同列按相邻分支的重心排序。让第 i 个节点落在 i + 留白 行，
+// 留白从上到下不递减即可避免重叠。用相邻块合并求最接近期望位置的留白，
+// 无须枚举空位的排列，也不依赖位掩码能容纳的行数。
+function arrangeRows(columns:Cell[][],incoming:Map<Cell,Cell[]>,outgoing:Map<Cell,Cell[]>,rows:number,subject:boolean){
+  for(let pass=0;pass<4;pass++){
+    for(const col of pass%2?[...columns].reverse():columns){
+      // 首列从顶部开始，后续分支逐渐以相邻先修的位置为主。
+      const order=col.map((n,anchor)=>{
+        let weight=subject?Math.max(.4,4/(n.col+1)**1.5):.4
+        let sum=anchor*weight
+        for(const t of [...incoming.get(n)??[],...outgoing.get(n)??[]]){
+          const strength=1/(t.col-n.col)**2
+          sum+=t.row*strength
+          weight+=strength
+        }
+        return {n,aim:sum/weight,weight,anchor}
+      }).sort((a,b)=>(subject?year(a.n.l)-year(b.n.l):0)||a.aim-b.aim||a.anchor-b.anchor)
+      const blocks:{start:number,sum:number,weight:number}[]=[]
+      for(const [i,{aim,weight}] of order.entries()){
+        const block={start:i,sum:(aim-i)*weight,weight}
+        while(blocks.length){
+          const prior=blocks.at(-1)!
+          if(prior.sum/prior.weight<=block.sum/block.weight)break
+          block.start=prior.start
+          block.sum+=prior.sum
+          block.weight+=prior.weight
+          blocks.pop()
+        }
+        blocks.push(block)
+      }
+      for(const [k,block] of blocks.entries()){
+        const offset=subject&&col===columns[0]?0:Math.max(0,Math.min(rows-col.length,Math.round(block.sum/block.weight)))
+        const end=blocks[k+1]?.start??order.length
+        for(let i=block.start;i<end;i++)order[i].n.row=i+offset
+      }
+    }
+  }
+}
+
 /**
- * 每学段都执行一次拓扑分层。只有前置已经排到左侧的节点才能进入下一列。
- * 年级是同一批候选的排序和留白依据，绝不凭年级自动添加依赖。
+ * 学段内按最长先修链分层。同层全部放在一列，年级只影响列内顺序。
+ * 跨学段的先修已在左边，无须在新学段中再占一列。
  */
-export function placeNodes(lessons:Lesson[],folded:ReadonlySet<Stage>=new Set(),dense=false,pitch=stepY):Layout{
-  const edge=dense?10:pad
+export function placeNodes(lessons:Lesson[],folded:ReadonlySet<Stage>=new Set(),subject=false,pitch=stepY):Layout{
+  const edge=subject?10:pad
   const members=new Map(lessons.map(l=>[l.id,l]))
-  const ord=new Map(lessons.map((l,i)=>[l.id,i]))
-  const depth=new Map<string,number>()
-  const effective=new Map<string,number>()
+  const ranks=new Map<string,{stage:number,depth:number}>()
   const opening=new Set<string>()
-  function rank(l:Lesson):number{
-    if(depth.has(l.id))return depth.get(l.id)!
+  function rank(l:Lesson):{stage:number,depth:number}{
+    const existing=ranks.get(l.id)
+    if(existing)return existing
     if(opening.has(l.id))throw Error('先修循环 '+l.id)
     opening.add(l.id)
-    const p=l.needs.map(k=>members.get(k)).filter(x=>!!x)
-    const d=1+Math.max(0,...p.map(rank))
-    effective.set(l.id,Math.max(stages.indexOf(l.stage),...p.map(n=>effective.get(n.id)!)))
-    depth.set(l.id,d)
+    const parents=l.needs.map(k=>members.get(k)).filter(x=>!!x).map(rank)
+    const stage=Math.max(stages.indexOf(l.stage),...parents.map(p=>p.stage))
+    const depth=Math.max(0,...parents.filter(p=>p.stage===stage).map(p=>p.depth+1))
+    const position={stage,depth}
+    ranks.set(l.id,position)
     opening.delete(l.id)
-    return d
+    return position
   }
-  lessons.forEach(rank)
+  const sections=stages.map(()=>[] as Lesson[][])
+  for(const l of members.values()){
+    const {stage,depth}=rank(l)
+    const layers=sections[stage]
+    if(!layers[depth])layers[depth]=[]
+    layers[depth].push(l)
+  }
   const byId=new Map<string,Cell>(),columns:Cell[][]=[],groups:Group[]=[]
-  const cap=dense?5:4
   for(const [index,stage] of stages.entries()){
-    const items=lessons.filter(l=>effective.get(l.id)===index)
-    if(!items.length)continue
+    const layers=sections[index]
+    if(!layers.length)continue
+    const count=layers.reduce((sum,layer)=>sum+layer.length,0)
     const first=columns.length
     const hidden=folded.has(stage)
     if(hidden){
-      const cell={l:items[0],x:0,y:0,col:first,row:0,folded:true,span:items.length,stage}
+      const cell={l:layers[0][0],x:0,y:0,col:first,row:0,folded:true,span:count,stage}
       columns.push([cell])
-      for(const l of items)byId.set(l.id,cell)
+      for(const layer of layers)for(const l of layer)byId.set(l.id,cell)
     }else{
-      const waiting=new Set(items)
-      const splitGrades=dense&&items.length>=12&&(stage==='小学'||stage==='初中')
-      const capacity=dense&&items.length===6?6:cap
-      while(waiting.size){
+      for(const layer of layers){
         const col=columns.length
-        const next=Array.from(waiting).filter(l=>l.needs.every(k=>!members.has(k)||byId.has(k)))
-        if(!next.length)throw Error('无法为学段排序 '+stage)
-        next.sort((a,b)=>year(a)-year(b)||rank(a)-rank(b)||ord.get(a.id)!-ord.get(b.id)!)
-        const batch=next.filter(l=>!splitGrades||year(l)===year(next[0])).slice(0,capacity)
-        columns.push(batch.map((l,row)=>{
+        layer.sort((a,b)=>year(a)-year(b))
+        columns.push(layer.map((l,row)=>{
           const cell={l,x:0,y:0,col,row,folded:false,span:1,stage}
           byId.set(l.id,cell)
-          waiting.delete(l)
           return cell
         }))
       }
     }
-    groups.push({stage,col:first,last:columns.length-1,folded:hidden,count:items.length})
+    groups.push({stage,col:first,last:columns.length-1,folded:hidden,count})
   }
   const edges=new Map<string,Pair>(),incoming=new Map<Cell,Cell[]>(),outgoing=new Map<Cell,Cell[]>()
   for(const l of lessons)for(const k of l.needs){
@@ -153,44 +191,7 @@ export function placeNodes(lessons:Lesson[],folded:ReadonlySet<Stage>=new Set(),
     outgoing.get(a)!.push(b)
   }
   const rows=Math.max(1,...columns.map(c=>c.length))
-  // 最多五行，逐列试排所有空位。优先对齐相邻列的直接依赖，兼顾跨列连线。
-  // 种子节点略靠上，让窄屏首屏也能看到第一条完整路径。
-  const anchors=new Map<Cell,number>()
-  for(const col of columns)for(const [i,n] of col.entries()){
-    const desired=dense&&n.col<=2?i:i+Math.floor((rows-col.length)/2)
-    anchors.set(n,desired)
-    n.row=desired
-  }
-  for(let pass=0;pass<5;pass++){
-    for(const col of pass%2?[...columns].reverse():columns){
-      const penalties=col.map(n=>{
-        const neighbors=[...incoming.get(n)??[],...outgoing.get(n)??[]]
-        return Array.from({length:rows},(_,r)=>{
-          const deviation=Math.abs(anchors.get(n)!-r)
-          const strength=dense&&n.col===0?(anchors.get(n)===0?30:2):dense&&n.col<=2?1.5:.42
-          let cost=deviation*strength+r*.03
-          for(const t of neighbors){
-            const d=Math.abs(t.row-r)
-            const weight=1/Math.abs(t.col-n.col)
-            cost+=weight*(d+Math.sign(d)*.65)
-          }
-          return cost
-        })
-      })
-      let best=Infinity,position:number[]=[]
-      const draft:number[]=[]
-      function trial(i:number,mask:number,cost:number){
-        if(cost>=best)return
-        if(i===col.length){best=cost;position=[...draft];return}
-        for(let r=0;r<rows;r++)if(!(mask&1<<r)){
-          draft[i]=r
-          trial(i+1,mask|1<<r,cost+penalties[i][r])
-        }
-      }
-      trial(0,0,0)
-      col.forEach((n,i)=>n.row=position[i])
-    }
-  }
+  arrangeRows(columns,incoming,outgoing,rows,subject)
   const nodes=columns.flat().sort((a,b)=>a.col-b.col||a.row-b.row)
   for(const n of nodes){
     n.x=pad+half+n.col*stepX

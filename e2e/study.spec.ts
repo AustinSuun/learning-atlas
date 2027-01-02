@@ -45,6 +45,14 @@ test('首页和小学数学科技树可以分年级、收起、放大和按箭�
   await expect(page).toHaveURL(/grade=1/)
   await expect(carry).toContainText('6–7 岁')
   await expect(page.locator('[data-skill="math-ratio"]')).toHaveCount(0)
+  if(info.project.name==='phone'){
+    await expect.poll(()=>page.locator('.board-window').evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      const full=[...el.querySelectorAll('.skill[aria-label*="，一年级"]')].map(n=>n.getBoundingClientRect())
+        .filter(n=>n.left>=r.left&&n.right<=r.left+el.clientWidth&&n.top>=r.top&&n.bottom<=r.top+el.clientHeight)
+      return new Set(full.map(n=>n.left)).size
+    })).toBeGreaterThanOrEqual(2)
+  }
   await button(page,'适应全图').click()
   await button(page,'还原大小').click()
   if(info.project.name==='desktop'){

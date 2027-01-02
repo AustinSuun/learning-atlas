@@ -1,6 +1,6 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import type {PointerEvent,MouseEvent,ReactNode} from 'react'
-import { ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Check, Clock3, Crosshair, Crown, Flag, FoldHorizontal, GraduationCap, LockKeyhole, Maximize, Minus, Plus, RotateCcw, Scan, SlidersHorizontal, SkipForward, UnfoldHorizontal, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Check, Clock3, Crosshair, Crown, Flag, FoldHorizontal, GraduationCap, LockKeyhole, Maximize, Minus, Plus, RotateCcw, Scan, SlidersHorizontal, SkipForward, UnfoldHorizontal, X } from 'lucide-react'
 import type {RoutePlan} from './graph'
 import {endpoints} from './graph'
 import {ageHint,ages,gradeLabel,years,ageLabel,includesGrade} from './ages'
@@ -45,7 +45,9 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,navigation,
   const chosen=selected&&board.byId.has(selected)?selected:subject?'':focusId
   const lesson=chosen?school.points.get(chosen):undefined
   const atYear=grade&&board.nodes.find(n=>n.l.subject===subject&&includesGrade(n.l,grade))
-  const initial=atYear||(route&&(known.size||route.skipped.length)?board.byId.get(focusId):undefined)
+  // 窄屏能放下两列，定位年级时让起始列和下一列都完整露出。
+  const initial=atYear?{x:atYear.x+(screen.size.w<530?stepX/2:0),y:atYear.y}
+    :route&&(known.size||route.skipped.length)?board.byId.get(focusId):undefined
   const {viewport,view,size,zoom,side,top,across,natural,minimum,maximum,center,changeZoom,fitAll,snapshot,restore,onScroll,onKeyDown}=useTreeView({
     board,subject:!!subject,reset:ids,start:group&&group.col>1?group.col-1:0,initial,
   },screen)
@@ -163,8 +165,12 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,navigation,
     choose(id)
     locate(id,natural)
   }
-  const mapScale=Math.min((compact?96:subject?190:145)/board.width,(subject?24:44)/board.height)
-  const overflow=board.width*zoom>size.w+3||board.height*zoom>size.h+3
+  const overflowX=board.width*zoom>size.w+3,overflowY=board.height*zoom>size.h+3
+  const vertical=overflowY&&(!overflowX||subject&&size.w>760)
+  const pageHeight=Math.max(pitch*zoom,size.h-pitch*zoom)
+  // 小地图横纵分别缩放，长列也有足够的拖动范围。
+  const miniWidth=Math.min(compact?96:subject?190:145,Math.max(96,board.width/stepX*15))
+  const miniHeight=subject?24:Math.max(16,Math.min(44,miniWidth*board.height/board.width))
   const bars=board.groups
   const legend=<div className="key">
         <span><i className="green"/>已会</span>
@@ -208,19 +214,21 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,navigation,
     })}
   </>,[board,wires,focus,known,route,chosen,target,subject,zoom,size])
   const miniContent=useMemo(()=><>
-    {board.lines.map(w=><path key={w.a+w.b} d={w.line} fill="none" stroke="#bcc9de" strokeWidth={1/mapScale}/>)}
+    {board.lines.map(w=><path key={w.a+w.b} d={w.line} fill="none" stroke="#c9d4e8" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>)}
     {board.nodes.map(n=><rect key={n.l.id} x={n.x-83} y={n.y-28} width={166} height={56} rx="14"
       fill={known.has(n.l.id)?'#1b9b73':n.l.id===chosen?'#305ce5':'#93a5c7'}/>)}
-  </>,[board,mapScale,known,chosen])
-  const miniMap=overflow&&<div className="mini-position">
-        <button aria-label="查看左侧分支" title="查看左侧分支" disabled={view.x<=1} onClick={()=>viewport.current?.scrollBy({left:-stepX*zoom*Math.max(1,across-1),behavior:'smooth'})}><ChevronLeft size={16}/></button>
-        <svg aria-hidden="true" width={board.width*mapScale} height={Math.max(13,board.height*mapScale)} viewBox={'0 0 '+board.width+' '+board.height} preserveAspectRatio="none" onPointerDown={miniPan} onPointerMove={miniPan}>
+  </>,[board,known,chosen])
+  const miniMap=(overflowX||overflowY)&&<div className="mini-position">
+        {overflowX&&<button aria-label="查看左侧分支" title="查看左侧分支" disabled={view.x<=1} onClick={()=>viewport.current?.scrollBy({left:-stepX*zoom*Math.max(1,across-1),behavior:'smooth'})}><ChevronLeft size={16}/></button>}
+        {vertical&&<button aria-label="查看上方分支" title="查看上方分支" disabled={view.y<=1} onClick={()=>viewport.current?.scrollBy({top:-pageHeight,behavior:'smooth'})}><ChevronUp size={16}/></button>}
+        <svg aria-hidden="true" width={miniWidth} height={miniHeight} viewBox={'0 0 '+board.width+' '+board.height} preserveAspectRatio="none" onPointerDown={miniPan} onPointerMove={miniPan}>
           <title>点击或拖动小地图快速定位</title>
           {miniContent}
           <rect x={view.x/zoom} y={view.y/zoom} width={Math.min(board.width,size.w/zoom)} height={Math.min(board.height,size.h/zoom)}
-            fill="#345eee18" stroke="#486de8" strokeWidth={1.5/mapScale}/>
+            fill="#345eee18" stroke="#486de8" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
         </svg>
-        <button aria-label="查看右侧分支" title="查看右侧分支" disabled={board.width*zoom-size.w-view.x<2} onClick={()=>viewport.current?.scrollBy({left:stepX*zoom*Math.max(1,across-1),behavior:'smooth'})}><ChevronRight size={16}/></button>
+        {vertical&&<button aria-label="查看下方分支" title="查看下方分支" disabled={board.height*zoom-size.h-view.y<2} onClick={()=>viewport.current?.scrollBy({top:pageHeight,behavior:'smooth'})}><ChevronDown size={16}/></button>}
+        {overflowX&&<button aria-label="查看右侧分支" title="查看右侧分支" disabled={board.width*zoom-size.w-view.x<2} onClick={()=>viewport.current?.scrollBy({left:stepX*zoom*Math.max(1,across-1),behavior:'smooth'})}><ChevronRight size={16}/></button>}
       </div>
   return <div className={'tech'+(maxed?' full-tree':'')+(compact||zoom<.91?' compact-board':'')+(overview?' overview':'')+(tiny?' tiny-graph':'')}>
     <div className="tech-top">
@@ -266,8 +274,8 @@ function Board({items,subject,stage,grade,route,target,onFull,isFull,navigation,
           </div>
         </div>
       </div>
-      {overview&&subject&&<TreeOverview board={board} x={side-view.x} y={top-view.y} zoom={zoom} size={size} hot={hot}
-        jump={x=>{choose('');center(x,board.height/2,natural)}}/>}
+      {overview&&subject&&<TreeOverview board={board} stage={stage} x={side-view.x} y={top-view.y} zoom={zoom} size={size} hot={hot}
+        jump={(x,y)=>{choose('');center(x,y,natural)}}/>}
       {!subject&&miniMap}
     </div>
     {subject&&<div className="board-help">

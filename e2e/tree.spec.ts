@@ -8,6 +8,14 @@ const windowOf=(page:Page)=>page.locator('.board-window')
 const zoom=(page:Page)=>page.locator('.zoom-value').evaluate(el=>parseInt(el.textContent!))
 const position=(page:Page)=>windowOf(page).evaluate(el=>[el.scrollLeft,el.scrollTop])
 
+async function expectEntireTree(page:Page){
+  await expect.poll(()=>windowOf(page).evaluate(el=>{
+    const {left,top}=el.getBoundingClientRect()
+    const r=el.querySelector('.tech-graph')!.getBoundingClientRect()
+    return r.left>=left-1&&r.top>=top-1&&r.right<=left+el.clientWidth+1&&r.bottom<=top+el.clientHeight+1
+  })).toBe(true)
+}
+
 async function open(page:Page,route=''){
   await page.goto('./#/'+route)
   await expect(windowOf(page)).toBeVisible()
@@ -80,7 +88,11 @@ test('滚轮或双指以指向处为中心缩放，退出全屏保留视野',asy
   const viewer=windowOf(page)
   const phone=info.project.name==='phone'
   if(!phone){
-    await viewer.evaluate(n=>n.scrollTo(2400,0))
+    const start=await viewer.evaluate(el=>{
+      el.scrollTo(Math.round((el.scrollWidth-el.clientWidth)*.7),0)
+      return el.scrollLeft
+    })
+    expect(start).toBeGreaterThan(0)
     const underMouse=()=>page.locator('.tech-graph').evaluate(el=>{
       const rect=el.getBoundingClientRect()
       return (570-rect.x)*el.clientWidth/rect.width
@@ -94,10 +106,11 @@ test('滚轮或双指以指向处为中心缩放，退出全屏保留视野',asy
     expect(Math.abs(await underMouse()-origin)).toBeLessThan(2)
     await page.mouse.wheel(0,150)
     await expect.poll(()=>zoom(page)).toBe(defaultZoom)
-    await expect.poll(async()=>(await position(page))[0]).toBeCloseTo(2400,0)
+    await expect.poll(async()=>Math.abs((await position(page))[0]-start)).toBeLessThan(2)
   }
   await button(page,'还原大小').click()
-  const initial=phone?[1700,58]:[2100,15]
+  const initial=await viewer.evaluate(el=>[Math.round((el.scrollWidth-el.clientWidth)*.6),Math.round((el.scrollHeight-el.clientHeight)*.35)])
+  expect(Math.min(...initial)).toBeGreaterThan(0)
   await viewer.evaluate((el,[x,y])=>el.scrollTo(x,y),initial)
   await expect.poll(()=>position(page)).toEqual(initial)
   await button(page,'全屏查看').click()
@@ -147,13 +160,17 @@ test('滚轮或双指以指向处为中心缩放，退出全屏保留视野',asy
 
 test('适应全图后折叠会重新适配，目标路径全屏后依然看到末端',async({page})=>{
   await open(page)
+  const reading=await zoom(page)
   await button(page,'适应全图').click()
-  await expect.poll(()=>zoom(page)).toBeLessThan(35)
-  await expect.poll(()=>windowOf(page).evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(1)
+  await expectEntireTree(page)
+  const fitted=await zoom(page)
+  expect(fitted).toBeLessThan(reading)
   await button(page,'收起小学阶段').click()
-  await expect.poll(()=>zoom(page)).toBeGreaterThanOrEqual(50)
+  await expect.poll(()=>zoom(page)).toBeGreaterThan(fitted)
+  await expectEntireTree(page)
   await button(page,'展开小学阶段').click()
-  await expect.poll(()=>zoom(page)).toBeLessThan(35)
+  await expect.poll(()=>zoom(page)).toBe(fitted)
+  await expectEntireTree(page)
   const tree=windowOf(page)
   await tree.focus()
   await page.keyboard.press('0')
@@ -161,7 +178,8 @@ test('适应全图后折叠会重新适配，目标路径全屏后依然看到�
   await page.keyboard.press('=')
   await expect.poll(()=>zoom(page)).toBe(112)
   await page.keyboard.press('f')
-  await expect.poll(()=>zoom(page)).toBeLessThan(35)
+  await expect.poll(()=>zoom(page)).toBe(fitted)
+  await expectEntireTree(page)
   await open(page,'plan/cs-fit')
   await button(page,'适应全图').click()
   await button(page,'收起高中阶段').click()
@@ -190,7 +208,13 @@ test('全图可点开分支，小地图可拖到远处，展开后保留年级�
     await node.hover()
     await expect(page.locator('.zoom-peek')).toContainText('凑十')
     await button(page,'放大查看五年级').click()
-    await expect.poll(async()=>(await position(page))[0]).toBeGreaterThan(2000)
+    await expect.poll(()=>windowOf(page).evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return [...el.querySelectorAll('.skill[aria-label*="，五年级"]')].some(node=>{
+        const {left,right,top,bottom}=node.getBoundingClientRect()
+        return left>=r.left&&right<=r.left+el.clientWidth&&top>=r.top&&bottom<=r.top+el.clientHeight
+      })
+    })).toBe(true)
   }else{
     const rect=await windowOf(page).boundingBox()
     await page.touchscreen.tap(rect!.x+rect!.width*.74,rect!.y+rect!.height*.28)
@@ -206,8 +230,58 @@ test('全图可点开分支，小地图可拖到远处，展开后保留年级�
   await page.locator('.grade-switch button').filter({hasText:'五年级'}).click()
   await expect(page.locator('.grade-switch button[aria-pressed=true]')).toContainText('五年级')
   const before=await position(page)
-  expect(before[0]).toBeGreaterThan(0)
+  expect(Math.max(...before)).toBeGreaterThan(0)
   await button(page,'收起所有阶段').click()
   await button(page,'展开所有阶段').click()
   await expect.poll(()=>position(page)).toEqual(before)
+})
+
+test('高中哲学同层并排，工程技术的长列可直达末行并进入课程',async({page},info)=>{
+  await open(page,'map/philosophy?tab=graph&stage=all')
+  const cells=(stage:string)=>page.locator('.skill[aria-label*="，'+stage+'，"]')
+  const layers=(stage:string)=>cells(stage).evaluateAll(els=>{
+    const columns:Record<number,string[]>={}
+    for(const el of els as HTMLElement[]){
+      const ids=columns[el.offsetLeft]??=[]
+      ids.push(el.dataset.skill!)
+    }
+    return Object.values(columns)
+  })
+  await expect.poll(async()=>(await layers('高中')).map(col=>col.length)).toEqual([17,6,1])
+  await open(page,'map/engineering?tab=graph&stage=大学')
+  await expect.poll(async()=>(await layers('大学'))[0]?.length).toBeGreaterThanOrEqual(88)
+  const column=(await layers('大学'))[0]
+  const last=column.at(-1)!
+  const node=page.locator('[data-skill="'+last+'"]')
+  await expect(node).not.toBeInViewport()
+  if(info.project.name==='desktop'){
+    await button(page,'查看下方分支').click()
+    await expect.poll(async()=>(await position(page))[1]).toBeGreaterThan(300)
+    await expect(button(page,'查看上方分支')).toBeEnabled()
+  }
+  await button(page,'适应全图').click()
+  await expectEntireTree(page)
+  await expect(node).toBeInViewport({ratio:.98})
+  await button(page,'还原大小').click()
+  const fraction=await node.evaluate(el=>{
+    const frame=el.closest('.tech-graph')!.getBoundingClientRect()
+    const r=el.getBoundingClientRect()
+    return (r.left+r.width/2-frame.left)/frame.width
+  })
+  const mini=await page.locator('.mini-position > svg').boundingBox()
+  expect(mini!.width).toBeGreaterThanOrEqual(90)
+  const x=mini!.x+fraction*mini!.width,y=mini!.y+mini!.height-.5
+  if(info.project.name==='phone')await page.touchscreen.tap(x,y)
+  else{
+    await page.mouse.move(x,mini!.y+4)
+    await page.mouse.down()
+    await page.mouse.move(x,y,{steps:6})
+    await page.mouse.up()
+  }
+  await expect(node).toBeInViewport({ratio:1})
+  await button(page,'收起大学阶段').click()
+  await button(page,'展开大学阶段').click()
+  await expect(node).toBeInViewport({ratio:1})
+  await node.click()
+  await expect(page).toHaveURL(new RegExp('#/plan/'+last+'$'))
 })

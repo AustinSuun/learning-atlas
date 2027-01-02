@@ -1,35 +1,41 @@
 import {useMemo} from 'react'
-import {gradeLabel,years} from './ages'
-import type {Layout} from './layout'
-import {stepX,tileHeight} from './layout'
+import {gradeLabel,grades,years} from './ages'
+import type {Cell,Layout} from './layout'
+import {tileHeight} from './layout'
+import type {Stage} from './model'
 import type {Size} from './treeView'
 import {symbol} from './skillIcons'
 import {stageColors,tint} from './ui'
-import type {Stage} from './model'
 
-type Band={label:string,stage:Stage,left:number,right:number}
-
-// 只为同一年级的连续列标注年级，混排的前置列仍按真实学段标注。
-function bandsFor(board:Layout){
-  const labels=new Map<number,Band>()
-  for(const {l,x,col,stage,folded} of board.nodes){
-    const label=!folded&&stage===l.stage&&typeof l.grade==='number'?years[l.grade]||stage:stage
-    const prior=labels.get(col)
-    if(!prior)labels.set(col,{label,stage,left:x-stepX/2,right:x+stepX/2})
-    else if(prior.label!==label)prior.label=stage
-  }
-  const bands:Band[]=[]
-  for(const band of labels.values()){
-    const prev=bands.at(-1)
-    if(prev&&prev.label===band.label&&prev.stage===band.stage)prev.right=band.right
-    else bands.push(band)
-  }
-  return bands
+// 年级可能横跨多列。跳到离该年级重心最近的实际课程，避免落进空白。
+function destinations(board:Layout,active?:Stage|''){
+  return board.groups.flatMap(({stage,folded})=>{
+    if(folded)return []
+    const byGrade=!active||stage===active
+    const groups=new Map<number,Cell[]>()
+    for(const cell of board.nodes){
+      if(cell.stage!==stage)continue
+      const range=byGrade&&cell.l.grade&&cell.l.stage===stage?grades(cell.l):undefined
+      const [start,end]=range??[0,0]
+      for(let g=start;g<=end;g++){
+        if(!groups.has(g))groups.set(g,[])
+        groups.get(g)!.push(cell)
+      }
+    }
+    return [...groups].sort(([a],[b])=>a-b).map(([g,nodes])=>{
+      const x=nodes.reduce((sum,n)=>sum+n.x,0)/nodes.length
+      const y=nodes.reduce((sum,n)=>sum+n.y,0)/nodes.length
+      const distance=(n:Cell)=>(n.x-x)**2+(n.y-y)**2
+      const target=nodes.reduce((a,b)=>distance(a)<=distance(b)?a:b)
+      return {label:g?years[g]:stage,stage,target}
+    })
+  })
 }
 
-type Props={board:Layout,zoom:number,x:number,y:number,size:Size,hot:string,jump:(x:number)=>void}
-export function TreeOverview({board,zoom,x,y,size,hot,jump}:Props){
-  const bands=useMemo(()=>bandsFor(board),[board])
+type Props={board:Layout,stage?:Stage|'',zoom:number,x:number,y:number,size:Size,hot:string,jump:(x:number,y:number)=>void}
+export function TreeOverview({board,stage,x,y,size,hot,jump,zoom}:Props){
+  const links=useMemo(()=>destinations(board,stage),[board,stage])
+  const vertical=y<26&&x>=100
   const node=board.byId.get(hot)
   const point=node&&!node.folded?node.l:undefined
   const peek=point&&symbol(point)
@@ -38,15 +44,12 @@ export function TreeOverview({board,zoom,x,y,size,hot,jump}:Props){
   const above=freeBelow<115&&py>size.h/2
   const peekY=freeBelow>=115?y+board.height*zoom+15:py+(above?-1:1)*(tileHeight*zoom/2+9)
   return <div className="zoom-overlay">
-    {y>=46&&bands.map(band=>{
-      const center=(band.left+band.right)/2
-      const w=(band.right-band.left)*zoom
-      const left=center*zoom+x
-      if(w<59||left<27||left>size.w-27)return null
-      return <button key={band.left} className="zoom-band" aria-label={'放大查看'+band.label}
-        style={{...tint(stageColors[band.stage]),left,top:y-42,width:Math.min(w-6,145)}}
-        onClick={()=>jump(center)}>{band.label}</button>
-    })}
+    {(y>=26||vertical)&&links.length>0&&<div role="group" aria-label="放大查看"
+      className={'zoom-links'+(vertical?' vertical':'')}
+      style={vertical?{right:size.w-x+10}:{top:Math.max(1,y-42)}}>
+      {links.map(({stage,label,target})=><button key={label} className="zoom-band" aria-label={'放大查看'+label}
+        style={tint(stageColors[stage])} onClick={()=>jump(target.x,target.y)}>{label}</button>)}
+    </div>}
     {node&&point&&peek?<div className="zoom-peek" aria-hidden="true" style={{
       ...tint(peek.color),left:Math.max(8,Math.min(size.w-248,x+node.x*zoom-120)),
       top:peekY,transform:above?'translateY(-100%)':undefined,

@@ -118,9 +118,13 @@
 .tiny-graph .tech-graph .skill:hover,.tiny-graph .tech-graph .skill:focus-visible{background:#3159e9}
 .tiny-graph .skill:is(:hover,:focus-visible) .skill-emblem{color:white}
 .zoom-overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.zoom-band{position:absolute;height:30px;transform:translateX(-50%);font-weight:600;white-space:nowrap;font-size:13px;border-radius:7px;
+.zoom-links{position:absolute;display:flex;gap:6px;max-width:calc(100% - 16px);left:50%;transform:translateX(-50%);overflow:auto;scrollbar-width:thin;pointer-events:auto}
+.zoom-links.vertical{flex-direction:column;max-height:calc(100% - 18px);top:50%;left:auto;transform:translateY(-50%)}
+.zoom-band{height:30px;min-width:72px;padding-inline:12px;flex:none;font-weight:600;white-space:nowrap;font-size:13px;border-radius:7px;
   color:color-mix(in srgb,var(--accent) 74%,#102853);background:color-mix(in srgb,var(--accent) 8%,white);pointer-events:auto;cursor:zoom-in}
+.zoom-band:focus-visible{outline-offset:-2px}
 .zoom-band:hover{background:color-mix(in srgb,var(--accent) 16%,white)}
+@media(max-width:760px){.zoom-links{gap:4px}.zoom-band{font-size:12px;min-width:48px;padding-inline:5px}}
 .zoom-peek{position:absolute;display:flex;align-items:center;gap:10px;width:240px;line-height:1.45;border-radius:12px;
   background:white;padding:11px 13px;border:1px solid #d5e1f5;box-shadow:0 5px 18px #173a7f21}
 .zoom-peek small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
